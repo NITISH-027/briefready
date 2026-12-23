@@ -1,0 +1,195 @@
+{
+  "id": "web_app",
+  "label": "Web app",
+  "description": "A login-based product people use in a browser.",
+  "order": 2,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The business and the ask"
+    },
+    {
+      "id": "B",
+      "title": "Users and accounts"
+    },
+    {
+      "id": "C",
+      "title": "Data"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Launch and failures"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the business is and what it sells",
+      "default": "Take the business name and one line from the request, and confirm the wording with the client.",
+      "question": "In one line, what does the business sell, and to whom?",
+      "deliverable": "One-line business description"
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "The one job the app does",
+      "default": "One core task done end to end, with everything else listed as a later release.",
+      "question": "What is the single task a user must be able to finish in the first version?",
+      "deliverable": "Statement of the core task"
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "Which screens or flows exist",
+      "default": "Sign in, the core task, a list of past work, and settings.",
+      "question": "Which screens do you expect, and what does a user do on each one?",
+      "deliverable": "Screen and flow list"
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "Visual direction",
+      "default": "Clean and modern, one accent colour, designed desktop first and usable on a phone.",
+      "question": "Which two products look closest to what you want, and what do you like about them?",
+      "deliverable": "Visual direction note with two references"
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "Who signs up, and how",
+      "default": "Invite only: an admin creates each account by email. No public sign-up in the first version.",
+      "question": "Who signs up, and do they sign themselves up or does someone invite them?",
+      "deliverable": "Sign-up flow"
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "What each user type can do",
+      "default": "Two roles: an admin who sees everything and a member who sees only their own records.",
+      "question": "Which user types exist, and what can each one see and change?",
+      "deliverable": "Roles and permissions list"
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "How an account is recovered",
+      "default": "Password reset by email link; the admin can also re-invite an account.",
+      "question": "What should happen when someone cannot log in?",
+      "deliverable": "Account recovery flow"
+    },
+    {
+      "id": "B8",
+      "section": "B",
+      "decision": "Who can act on another person's data",
+      "default": "Nobody sees another member's records; support access needs a written request.",
+      "question": "Can anyone see another person's records, and under what circumstances?",
+      "deliverable": "Access rules"
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Where the data lives",
+      "default": "A managed database in the client's own cloud account, in the region nearest their users.",
+      "question": "Whose account should the database live in, and does the data have to stay in a particular country?",
+      "deliverable": "Database in the client's account"
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Who owns the data, and how it is exported",
+      "default": "The client owns the data; a CSV export of every table is included.",
+      "question": "Who owns the data, and does the client need to export it at any time?",
+      "deliverable": "CSV export"
+    },
+    {
+      "id": "C11",
+      "section": "C",
+      "decision": "What data must not be stored",
+      "default": "No card numbers and no identity documents are stored; payments are handled by a provider.",
+      "question": "Is there any data you do not want stored, or that you must keep for a set period?",
+      "deliverable": "Data retention note"
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "A fixed price for the first release, with later releases quoted separately.",
+      "question": "What budget range are you working to for the first version?",
+      "deliverable": "Fixed price for the first release"
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Native mobile apps, integrations with third-party systems, and bulk data migration are not included.",
+      "question": "Is there anything you expect that is not in the screen list?",
+      "deliverable": "Out-of-scope list"
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds of changes on the screens and two on the copy; further rounds are billed hourly.",
+      "question": "How many rounds of changes do you expect to need?",
+      "deliverable": "Stated rounds of changes"
+    },
+    {
+      "id": "D15",
+      "section": "D",
+      "decision": "What happens after sign off",
+      "default": "Thirty days of bug fixes after launch; new features and support after that are a separate monthly agreement.",
+      "question": "What support do you expect in the first month after launch?",
+      "deliverable": "After-launch support terms"
+    },
+    {
+      "id": "D16",
+      "section": "D",
+      "decision": "What happens if a payment fails mid transaction",
+      "default": "The payment provider retries and notifies the customer; the app records the failed attempt and shows the customer what to do next.",
+      "question": "If a payment fails partway through, what should the customer see and who is told?",
+      "deliverable": "Payment failure handling"
+    },
+    {
+      "id": "E17",
+      "section": "E",
+      "decision": "What date it must be live",
+      "default": "Launch six weeks after the screen list is agreed and the accounts are created.",
+      "question": "What date does it need to be live, and what depends on that date?",
+      "deliverable": "Launch date"
+    },
+    {
+      "id": "E18",
+      "section": "E",
+      "decision": "What happens when a third-party service breaks",
+      "default": "The app shows a clear message and keeps working for everything that does not need the broken service; failures are logged.",
+      "question": "Which outside services will this depend on, and what should happen when one is down?",
+      "deliverable": "Dependency and downtime note"
+    },
+    {
+      "id": "F19",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "Done when every screen in the list works for both roles, the export runs, and the client has completed one real task end to end.",
+      "question": "What has to be true on the last day for you to call this finished?",
+      "deliverable": "Written definition of done"
+    },
+    {
+      "id": "F20",
+      "section": "F",
+      "decision": "Who signs it off, and on which devices and browsers",
+      "default": "One named person signs off in writing, after a check on current Chrome, Safari and Firefox plus one phone.",
+      "question": "Who signs it off, and which devices and browsers must be checked?",
+      "deliverable": "Sign-off and device check"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "note": "The plan's own example (Figure 1), with the model output recorded so the run can be shown without an API key. Spans and flags only: no statuses here. The statuses come from api/status_engine.py at request time, which is why this file reproduces Table 1.",
+  "project_type": "website",
+  "source_text": "Hi, need a website for my bakery\n\n3 or 4 pages, modern look\n\nquickly, budget friendly",
+  "items": [
+    { "id": "A1", "span": "my bakery", "vague": false },
+    { "id": "A2", "span": null, "vague": false },
+    { "id": "A3", "span": "3 or 4 pages", "vague": true },
+    { "id": "A4", "span": "modern", "vague": true },
+    { "id": "B5", "span": null, "vague": false },
+    { "id": "B6", "span": null, "vague": false },
+    { "id": "B7", "span": null, "vague": false },
+    { "id": "C8", "span": "quickly", "vague": true },
+    { "id": "C9", "span": null, "vague": false },
+    { "id": "C10", "span": null, "vague": false },
+    { "id": "D11", "span": "budget friendly", "vague": true },
+    { "id": "D12", "span": null, "vague": false },
+    { "id": "D13", "span": null, "vague": false },
+    { "id": "D14", "span": null, "vague": false },
+    { "id": "D15", "span": null, "vague": false },
+    { "id": "E16", "span": null, "vague": false },
+    { "id": "E17", "span": null, "vague": false },
+    { "id": "F18", "span": null, "vague": false },
+    { "id": "F19", "span": null, "vague": false },
+    { "id": "F20", "span": null, "vague": false }
+  ]
+}

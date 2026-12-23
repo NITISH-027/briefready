@@ -1,0 +1,179 @@
+{
+  "id": "mobile_app",
+  "label": "Mobile app",
+  "description": "An app installed from the App Store or Play Store.",
+  "order": 3,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The business and the ask"
+    },
+    {
+      "id": "B",
+      "title": "Platforms and store listing"
+    },
+    {
+      "id": "C",
+      "title": "Accounts and data"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Launch"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the business is and what it sells",
+      "default": "Take the business name and one line from the request, and confirm the wording with the client.",
+      "question": "In one line, what does the business sell, and who is it for?",
+      "deliverable": "One-line business description"
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "The one job the app does",
+      "default": "One core task done end to end, with everything else listed as a later release.",
+      "question": "What is the single thing a user must be able to do in the first version?",
+      "deliverable": "Statement of the core task"
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "Which screens exist",
+      "default": "Sign in, the core task, a list of past items, and settings.",
+      "question": "Which screens do you expect, and what does a user do on each one?",
+      "deliverable": "Screen list"
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "Visual direction",
+      "default": "Clean and modern, one accent colour, thumb reach first, and the client's existing brand colours where they have them.",
+      "question": "Which two apps look closest to what you want, and what do you like about them?",
+      "deliverable": "Visual direction note with two references"
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "Which platforms are built",
+      "default": "One codebase shipped to both iOS and Android, with iOS built and tested first.",
+      "question": "Do you need iOS, Android or both, and which one first?",
+      "deliverable": "Platform build for iOS and Android"
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "Who owns the store developer accounts",
+      "default": "The client owns the Apple and Google developer accounts and pays their fees; the build is submitted under those accounts.",
+      "question": "Do you already have developer accounts for the App Store and Play Store, and whose name are they in?",
+      "deliverable": "Store listings under the client's accounts"
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Who writes the store listing text and screenshots",
+      "default": "We draft the listing text and screenshots from the app itself; the client approves them before submission.",
+      "question": "Who writes the store description and supplies the screenshots?",
+      "deliverable": "Store listing copy and screenshots"
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "Who signs up, and how",
+      "default": "Email sign-up with a verification code. No social login in the first version.",
+      "question": "Who signs up, and how should they sign in?",
+      "deliverable": "Sign-up and sign-in"
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "What each user type can do",
+      "default": "Two roles: an admin and a normal user who sees only their own items.",
+      "question": "Which user types exist, and what can each one do?",
+      "deliverable": "Roles and permissions list"
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "What the app does with no connection",
+      "default": "The last loaded list stays readable offline; anything that changes is queued and sent when the connection returns.",
+      "question": "What should the app do when the phone has no internet?",
+      "deliverable": "Offline behaviour"
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "A fixed price for the first release on both stores, with later releases quoted separately.",
+      "question": "What budget range are you working to?",
+      "deliverable": "Fixed price for the first release"
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "A web dashboard, tablet layouts, push notification campaigns and analytics dashboards are not included.",
+      "question": "Is there anything you expect that is not in the screen list?",
+      "deliverable": "Out-of-scope list"
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds of changes before submission; further rounds are billed hourly.",
+      "question": "How many rounds of changes do you expect to need?",
+      "deliverable": "Stated rounds of changes"
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What happens after sign off",
+      "default": "Thirty days of crash and bug fixes after release, including any store rejection fixes; new features are separate.",
+      "question": "What support do you expect in the first month after release?",
+      "deliverable": "After-release support terms"
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "What date it must be live",
+      "default": "Submission four weeks after content and accounts are ready, plus up to a week for store review.",
+      "question": "What date does it need to be live, and what happens on that date?",
+      "deliverable": "Release date"
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "What happens if a store rejects the build",
+      "default": "We fix the rejection reason and resubmit; the review time is not counted against the build schedule.",
+      "question": "Has anything been rejected by a store before, and is there a launch date that cannot move?",
+      "deliverable": "Rejection handling note"
+    },
+    {
+      "id": "F17",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "Done when both builds are live on the stores, the core task works on a current iPhone and a current Android phone, and the client has used it themselves.",
+      "question": "What has to be true on the last day for you to call this finished?",
+      "deliverable": "Written definition of done"
+    },
+    {
+      "id": "F18",
+      "section": "F",
+      "decision": "Which devices and versions are checked, and who signs it off",
+      "default": "The two most recent major versions of iOS and Android on one phone each; one named person signs off in writing.",
+      "question": "Which phones and system versions must be checked, and who signs it off?",
+      "deliverable": "Device check and sign-off"
+    }
+  ]
+}

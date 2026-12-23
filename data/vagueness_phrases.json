@@ -1,0 +1,2058 @@
+{
+  "version": "1.0",
+  "written": "2026-12-22",
+  "note": "Hand-written short phrases for training the vagueness classifier. Each phrase is a span the size of what the model returns for one checklist decision. Labels are about the wording only: 'vague' means the span names an intention without settling the decision, 'specific' means a person could build from it. These are my own phrases, written to cover the shapes a client uses; they are not collected client messages, and the README and CLASSIFIER.md say so.",
+  "label_rule": "vague = needs a definition before anyone can build (pace words, taste words, open quantities, open scope, price adjectives). specific = carries a value a person can act on (a date, a count, a colour, a named file or account, a named person, a stated range or ceiling).",
+  "phrases": [
+    {
+      "text": "quickly",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "as soon as possible",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "asap",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "soon",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "in a few weeks",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "in a week or two",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "within a few weeks",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "fast",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "as fast as you can",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "urgent",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "by next month sometime",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "in the near future",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "shortly",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "in a couple of weeks",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "within a reasonable time",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "promptly",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "as early as possible",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "sometime next month",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "before the season starts",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "as soon as it is ready",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "in the next few months",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "around the end of the year",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "in a month or so",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "we need it fast",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "at the earliest",
+      "label": "vague",
+      "category": "duration"
+    },
+    {
+      "text": "in two weeks",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "in 14 days",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "by 15 January 2027",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "launch on 3 March",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "live before 1 April",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "within 30 days of sign off",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "by Friday 9 January",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "in three weeks",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "on 20 February 2027",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "in 10 working days",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "within 6 weeks",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "go live on 12 December",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "by the end of March 2027",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "in 45 days",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "two weeks from today",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "by 30 September 2026",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "on 5 June 2027",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "within one month",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "in 21 days",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "launch 2 January 2027",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "by 17 August 2026",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "in eight weeks",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "before 31 December 2026",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "by 14 February 2027",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "within 5 days of approval",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "live on 1 October 2026",
+      "label": "specific",
+      "category": "duration"
+    },
+    {
+      "text": "3 or 4 pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a few pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "some pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "several products",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "around 5 products",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a handful of photos",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a couple of sections",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "5 to 7 pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "maybe 10 items",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "roughly 20 products",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "about 4 or 5 pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a small catalogue",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "plenty of photos",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "many products",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a number of pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "two or three pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "lots of content",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a range of products",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "8 or so photos",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a dozen or so products",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "between 4 and 6 pages",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "various items",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "some photos and text",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "a few testimonials",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "and so on",
+      "label": "vague",
+      "category": "quantity"
+    },
+    {
+      "text": "4 pages",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "6 pages",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "12 products",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "one page",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "8 photos",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "3 testimonials",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "two pages",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "5 pages",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "40 photos",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "24 products",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "4 sections",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "7 pages",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "15 photos",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "2 forms",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "three pages",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "9 products",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "30 photos",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "6 testimonials",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "1 page",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "five pages",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "18 products",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "12 photos",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "4 product categories",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "three sections",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "8 team members",
+      "label": "specific",
+      "category": "quantity"
+    },
+    {
+      "text": "modern",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "modern look",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "clean like Apple",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "nice and clean",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "professional",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "stylish",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "sleek design",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "minimal",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "simple and clean",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "attractive",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "eye-catching",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "premium feel",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "like our competitor's site",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "similar to the last one",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "a modern feel",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "something classy",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "bold and modern",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "fresh and modern",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "make it pop",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "a clean design",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "good looking",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "warm and friendly",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "corporate looking",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "the usual style",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "whatever looks best",
+      "label": "vague",
+      "category": "visual"
+    },
+    {
+      "text": "blue and white, logo is a hexagon",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "use our logo file logo.svg",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "brand colours #0A5C36 and #F2F2F2",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "two references: stripe.com and linear.app",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "one accent colour, our red #C8102E",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "photos of the shop interior we already have",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "headings in Poppins, body in Inter",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "black and white only, no colour",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "our existing brochure as the style guide",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "same look as our Instagram grid",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "three columns on desktop, one on mobile",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "logo at 120px wide top left",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "green buttons, white text, 18px body text",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "a hero photo of the team, full width",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "our Pantone 342C green",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "the design from our 2025 brochure",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "two references: oatly.com and monzo.com",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "white background, one product photo per row",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "serif headings, sans body, 16px minimum",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "our brand deck page 4",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "photo grid of 3 columns with 8px gaps",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "navy and cream, our logo in gold",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "full width photos, no carousel",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "the colours from our shopfront sign",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "two reference sites: gumroad.com and baremetrics.com",
+      "label": "specific",
+      "category": "visual"
+    },
+    {
+      "text": "budget friendly",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "cheap",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "affordable",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "reasonable budget",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "not too expensive",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "within our budget",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "a fair price",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "low cost",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "cost effective",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "good value",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "we have a limited budget",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "something affordable",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "as cheap as possible",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "competitive pricing",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "we can work something out",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "not a big budget",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "modest budget",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "value for money",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "price sensitive",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "around the usual rate",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "whatever is standard",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "we will pay the market rate",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "tight budget",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "reasonable cost",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "let's discuss the price",
+      "label": "vague",
+      "category": "budget"
+    },
+    {
+      "text": "under 20k",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "budget is 25000 rupees",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "we can pay 40,000 total",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "maximum 1500 dollars",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "between 20,000 and 30,000 rupees",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "budget 60k including hosting",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "we have 1.2 lakh approved",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "50,000 rupees fixed",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "not more than 80,000",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "budget is 35,000 rupees",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "up to 2000 USD",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "we approved 75k for this",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "under 45,000 rupees, paid in two parts",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "budget of 18,000 for the site",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "we can do 90,000 maximum",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "fixed price 25k",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "1000 dollars total",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "budget 55,000 plus GST",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "we have 3 lakh for the year",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "under 12,000 rupees",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "25k to 40k range",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "budget set at 65,000",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "we can stretch to 70k",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "12,000 rupees for the first phase",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "budget 2.5 lakh",
+      "label": "specific",
+      "category": "budget"
+    },
+    {
+      "text": "and some extras",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "a few more things",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "etc",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "whatever else is needed",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "the usual pages",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "all the standard stuff",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "a few extra features",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "some add-ons later",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "and more",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "a couple of other things",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "if possible a blog",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "maybe a shop later",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "some integrations",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "whatever makes sense",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "the full package",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "everything a website needs",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "plus some small things",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "a few tweaks",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "some extra pages",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "as needed",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "and such",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "any other pages you think",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "a bit more content",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "small changes throughout",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "something like a booking system",
+      "label": "vague",
+      "category": "scope"
+    },
+    {
+      "text": "five pages plus a contact form",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "four pages: Home, About, Menu, Contact",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "Home, Services, Gallery, Contact and a blog index",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "six pages and no shop",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "three pages: Home, Menu, Contact",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "no blog, no shop, four pages",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "Home, About, Team, Services, Contact",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "two pages: Home and Contact",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "plus a contact form that emails us",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "five pages and one booking form",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "a page per service, eight services",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "Home, Portfolio, Services, About, Contact",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "four pages and a WhatsApp button",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "three pages plus a menu PDF download",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "Home, Shop, Cart, Checkout",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "no ecommerce, no login, five pages",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "five pages and a newsletter signup",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "one landing page and a thank you page",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "four pages plus an FAQ section",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "Home, About, Products, Blog, Contact",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "three pages, no contact form",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "six pages plus two service pages",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "Home and a single pricing page",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "four pages and a Google Map embed",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "five pages, one form, no blog",
+      "label": "specific",
+      "category": "scope"
+    },
+    {
+      "text": "we will send content later",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we have some photos",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "use stock photos",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "professional photos",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we will write something",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "our logo is somewhere",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "you can use whatever text",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we have a logo",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "photos from the internet",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "good copy",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "nice writing",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "content is ready",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we have brand stuff",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "you handle the text",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "some photos on our phone",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we will get photos done",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "the logo needs a refresh",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "use our old brochure text",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "copy from our Instagram",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we have everything",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "text is mostly done",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "photos are fine",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we can share assets",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "standard copy",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "our own content",
+      "label": "vague",
+      "category": "content"
+    },
+    {
+      "text": "we will send the text by 5 January",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we have 40 photos from our photographer",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "use the copy in brief.docx",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "our designer sends logo.ai and logo.svg",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "text is in the attached Google Doc",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we have 12 product photos at 3000px",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "the copy is in copy-final-v3.docx",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "our logo is logo-2026.svg, we own it",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we will write the text ourselves",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "you write the text, we approve it",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we have 60 photos in this Drive folder",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "use licensed stock from Unsplash",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "the text is on our current site, reuse it",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "logo files are with our printer, we will send them",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we have 8 team photos and a shop photo",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "copy comes from our 2025 brochure, page 2",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we supply text and photos, no stock",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "the photographer delivers 25 shots on 10 January",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "our logo is a red circle with the word Maya",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "text in both English and Tamil, we provide both",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we have product photos on a white background",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "the copy is in the Notion page I shared",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we own the logo, the designer will send the AI file",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "you can write the copy, we will review in one round",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "photos are on our Instagram, 30 of them",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "my bakery",
+      "label": "specific",
+      "category": "content"
+    },
+    {
+      "text": "we need hosting sorted",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "use our domain",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we have a domain somewhere",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "sort out the hosting",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "you can keep the logins",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we will deal with the domain later",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "the usual hosting",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "cheap hosting",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we have an account with someone",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "put it on our server",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we will give access later",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "our IT guy handles that",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "domain is with a friend",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "keep the logins with you",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we will sort accounts later",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "hosting as usual",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "some hosting provider",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we will send the domain details",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "whoever needs access can have it",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we have an old site somewhere",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "the domain is registered",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "manage it for us",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "we will share logins",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "hosting is taken care of",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "no idea about the domain",
+      "label": "vague",
+      "category": "launch"
+    },
+    {
+      "text": "the domain mayabakery.in is on GoDaddy in our name",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "hosting should be on our Hostinger account",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "we own example.com, renews 3 March",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "put it in our Cloudflare account",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "the domain is maya.in, registered with BigRock",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "hosting in our own Render account",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "we will pay for hosting on our card",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "domain and hosting in our name, we pay",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "the domain is with Namecheap, login is with our accountant",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "we want all logins handed to us at the end",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "you keep a collaborator login we can remove",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "one admin login for Priya, priya@maya.in",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "our AWS account, we add you as a user",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "domain expiring 12 August 2027, on GoDaddy",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "hosting on Vercel under our team",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "we need the logins in our password manager",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "give us the admin login and remove your access",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "domain registered 2019 with GoDaddy, auto renew on",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "hosting is on our own VPS, IP 203.0.113.10",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "we keep the domain, you get a collaborator account",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "login should be info@maya.in only",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "we pay GoDaddy yearly, the domain is ours",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "hand over the domain transfer code at the end",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "our developer will keep the GitHub repo",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "two logins: Priya and Ravi, both admin",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "make it work on all devices",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "all browsers",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "test it properly",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "we will check it",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "our team will review",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "the usual browsers",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "mobile friendly",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "make sure it is fast",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "test on everything",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "someone from our side will approve",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "we will sign off",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "when it looks good",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "once everyone is happy",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "our manager approves",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "all the important devices",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "standard browsers",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "the payment thing",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "payments should work",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "we will use Razorpay or something",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "sort out payments",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "no payments for now maybe",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "we might add payments",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "whatever payment is easy",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "customers should be able to pay",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "we will decide on payments",
+      "label": "vague",
+      "category": "signoff"
+    },
+    {
+      "text": "test on iPhone 13 and a Redmi Note 12",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "Chrome and Safari only",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "we check on our Windows laptop and two Android phones",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "Priya Menon signs off, priya@maya.in",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "sign off by email from our director",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "test on iPhone SE and Chrome on Windows 11",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "Firefox, Chrome and Safari, desktop only",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "our marketing lead Meera signs off",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "payments through our Razorpay account, no card data on the site",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "take payments by UPI only",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "no payments, contact form only",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "we have a Stripe account already",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "Razorpay account is ours, key comes from us",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "if payment fails, show an error and a phone number",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "sign off in writing by the owner, Ravi Kumar",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "test on one iPhone and one Android, current versions",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "no login for customers, one admin login",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "one admin user, no public accounts",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "we approve in a call and confirm by email",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "payments by Razorpay, refunds handled by us",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "test Chrome, Edge and Safari on desktop",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "iPhone 12 and Samsung A54",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "done when the site is live and forms reach info@maya.in",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "customer logins for 3 staff only",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "contact form sends to john@example.com",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "info@maya.in",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "orders@thebakery.co",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "https://mayabakery.in",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "www.maya.in",
+      "label": "specific",
+      "category": "launch"
+    },
+    {
+      "text": "+91 98470 12345",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "call 9847012345",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "WhatsApp on 9847012345",
+      "label": "specific",
+      "category": "signoff"
+    },
+    {
+      "text": "reply to nikhil@maya.in",
+      "label": "specific",
+      "category": "content"
+    }
+  ]
+}
