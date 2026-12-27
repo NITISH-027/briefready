@@ -45,7 +45,7 @@ def test_a11y_all_four_stations(base_url, desktop_page):
     page.locator(".stage-annotate").wait_for(timeout=15000)
     all_violations.extend(run_axe(page, "annotate"))
 
-    page.get_by_role("button", name="Check this request").click()
+    page.get_by_role("button", name="Resolve open items").click()
     page.locator(".stage-resolve").wait_for(timeout=10000)
     all_violations.extend(run_axe(page, "resolve"))
 

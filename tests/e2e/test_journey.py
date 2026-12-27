@@ -38,7 +38,7 @@ def test_full_journey_paste_to_send(base_url, desktop_page):
     assert tally_cells.count() >= 3
 
     # 03 RESOLVE
-    page.get_by_role("button", name="Check this request").click()
+    page.get_by_role("button", name="Resolve open items").click()
     page.locator(".stage-resolve").wait_for(timeout=10000)
 
     # Answer one open row by hand

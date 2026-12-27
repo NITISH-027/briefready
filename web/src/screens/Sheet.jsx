@@ -1029,7 +1029,7 @@ function LetterSheet({
               </label>
             ) : null}
             <button type="button" className="key-primary" onClick={() => onGo(mode === 'resolve' ? 'send' : 'resolve')}>
-              {mode === 'resolve' ? 'Continue to send' : 'Check this request'}
+              {mode === 'resolve' ? 'Continue to send' : 'Resolve open items'}
             </button>
           </div>
         </div>

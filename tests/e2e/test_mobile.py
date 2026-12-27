@@ -26,10 +26,10 @@ def test_mobile_stations_no_horizontal_scroll(base_url, mobile_page):
     # 02 ANNOTATE
     page.locator(".stage-annotate").wait_for(timeout=15000)
     assert_no_overflow("annotate")
-    assert page.get_by_role("button", name="Check this request").is_visible()
+    assert page.get_by_role("button", name="Resolve open items").is_visible()
 
     # 03 RESOLVE
-    page.get_by_role("button", name="Check this request").click()
+    page.get_by_role("button", name="Resolve open items").click()
     page.locator(".stage-resolve").wait_for(timeout=10000)
     assert_no_overflow("resolve")
     assert page.get_by_role("button", name="Continue to send").is_visible()
