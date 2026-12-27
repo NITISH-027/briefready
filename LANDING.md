@@ -43,7 +43,7 @@ web/src/main.jsx              "/" -> Landing, "/app" -> the tool
 6. **Four screens.** Paste, Review, Brief, Questions as four cream frames with mono
    captions, then "Open the tool" to `/app`.
 7. **Limits, closing and footer.** The four "what it does not do" lines, then a closing
-   band with the hero's two calls to action, then the three-item footer (no account;
+   band with the hero's two calls to action, then the three-item footer (no sign-up;
    18 kinds of work, 303 decisions; built by Nitish Prabagaran) and the optional credit line.
 
 The header carries two section links, "How it works" (`#how`) and "What you get" (`#what`).

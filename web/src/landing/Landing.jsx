@@ -111,7 +111,7 @@ const CLAIMS = [
 ]
 
 const FOOTER = [
-  'no account, nothing stored',
+  'no sign-up, only what you save',
   '18 kinds of work, 303 decisions',
   'built by Nitish Prabagaran',
 ]
@@ -620,7 +620,7 @@ export default function Landing() {
               see it on a real request
             </a>
           </div>
-          <p className="l-end-note">No account, nothing stored. One sheet, one session.</p>
+          <p className="l-end-note">No sign-up, only what you save. One sheet, one session.</p>
         </div>
       </section>
       </main>
