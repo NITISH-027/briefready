@@ -92,7 +92,7 @@
       "default": "A change to an outside system is out of scope; we fix breakage within thirty days of launch at no charge.",
       "question": "Which of these systems changes often, and who should fix it when one does?",
       "deliverable": "Change and breakage note",
-      "label": "SYSTEM DRIFT"
+      "label": "CHANGE OWNER"
     },
     {
       "id": "C8",
@@ -110,7 +110,7 @@
       "default": "No passwords, card numbers or identity documents in logs; the run log keeps the record id and the outcome only.",
       "question": "Is there anything that must never appear in a log or a file?",
       "deliverable": "Logging rules",
-      "label": "LOG LIMITS"
+      "label": "NEVER LOG"
     },
     {
       "id": "D10",
