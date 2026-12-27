@@ -1,0 +1,349 @@
+{
+  "id": "data_analysis",
+  "label": "Data and analytics",
+  "description": "Dashboards, reports and analysis over someone's data.",
+  "order": 14,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The data and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The questions"
+    },
+    {
+      "id": "C",
+      "title": "The output"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Handover"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What decision the analysis has to support",
+      "default": "One named decision the output will be used to make, agreed before work starts.",
+      "question": "What decision will you make with this?",
+      "deliverable": "Named decision",
+      "settles": {
+        "any": [
+          "decide",
+          "decision",
+          "find out",
+          "understand",
+          "see (?:which|what|where)",
+          "track",
+          "improve",
+          "reduce",
+          "grow",
+          "report to"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "What data exists, and where it lives",
+      "default": "A named list of sources with the export path for each, supplied before work starts.",
+      "question": "Where does the data live: exports, sheets, an ad account, a CRM?",
+      "deliverable": "Named data sources",
+      "settles": {
+        "any": [
+          "excel",
+          "csv",
+          "sheet",
+          "google sheet",
+          "database",
+          "sql",
+          "crm",
+          "zoho",
+          "tally",
+          "meta",
+          "google ads",
+          "api",
+          "export",
+          "attribution"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "How much data, and over what period",
+      "default": "A named row count or date range, agreed before work starts.",
+      "question": "How many rows or months of data is it?",
+      "deliverable": "Data volume",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:row|rows|record|records|review|reviews|customer|customers|month|months|year|years|file|files)\\b",
+          "12,?000",
+          "thousand",
+          "lakh"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "Whether the data can be shared, and what must be removed",
+      "default": "Personal data is removed or masked before it leaves the client's systems.",
+      "question": "Does this data contain customer names or contact details that must be removed?",
+      "deliverable": "Privacy handling",
+      "settles": {
+        "any": [
+          "personal",
+          "pii",
+          "name",
+          "names",
+          "email",
+          "phone",
+          "anonym",
+          "mask",
+          "gdpr",
+          "confidential",
+          "sensitive",
+          "no personal"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "Which questions the output must answer",
+      "default": "A named list of questions, agreed before work starts.",
+      "question": "What are the three questions this has to answer?",
+      "deliverable": "Question list",
+      "settles": {
+        "any": [
+          "question",
+          "questions",
+          "want to know",
+          "need to see",
+          "how many",
+          "which",
+          "top",
+          "growth",
+          "trend",
+          "compare",
+          "breakdown"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "How often it must refresh",
+      "default": "A named cadence: a one-off report, or a dashboard refreshed on a stated schedule.",
+      "question": "Is this a one-off, or should it update monthly?",
+      "deliverable": "Refresh cadence",
+      "settles": {
+        "any": [
+          "one[- ]off",
+          "once",
+          "monthly",
+          "weekly",
+          "daily",
+          "refresh",
+          "live",
+          "update",
+          "every month",
+          "real time"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Who reads the output",
+      "default": "One named reader and what they need to see first, agreed before work starts.",
+      "question": "Who will look at this, and what do they need first?",
+      "deliverable": "Named reader",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "What form the output takes",
+      "default": "A named deliverable: a dashboard, a written report, or a spreadsheet that updates.",
+      "question": "Do you want a dashboard, a written report, or a sheet?",
+      "deliverable": "Output form",
+      "settles": {
+        "any": [
+          "dashboard",
+          "report",
+          "sheet",
+          "spreadsheet",
+          "deck",
+          "pdf",
+          "chart",
+          "slides",
+          "summary"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Which tool it is built in",
+      "default": "The named tool, chosen for whether the client can maintain it afterwards.",
+      "question": "Which tool should this live in: Power BI, Looker Studio, Excel, something else?",
+      "deliverable": "Named tool",
+      "settles": {
+        "any": [
+          "power bi",
+          "looker",
+          "tableau",
+          "metabase",
+          "excel",
+          "google sheet",
+          "superset",
+          "python",
+          "streamlit",
+          "notion",
+          "dashboard tool"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Which accounts and access are needed",
+      "default": "Read-only access to the named sources, in the client's own accounts.",
+      "question": "Can you give read-only access to these accounts, or export the data?",
+      "deliverable": "Access list",
+      "settles": {
+        "any": [
+          "access",
+          "login",
+          "read only",
+          "export",
+          "share",
+          "admin",
+          "account",
+          "credentials",
+          "api key"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range, agreed before work starts.",
+      "question": "What is your budget for this?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per month",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When it is needed",
+      "default": "A named date for the first version, agreed before work starts.",
+      "question": "When do you need the first version?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|month|months)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "next week",
+          "monthly"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds on the first version. Further rounds are quoted.",
+      "question": "How many rounds of changes should I plan for?",
+      "deliverable": "Round count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:round|rounds|revision|revisions)\\b",
+          "revisions?",
+          "changes",
+          "iterations?"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "The analysis described only. Collecting new data, cleaning beyond the named sources, and ongoing updates are separate.",
+      "question": "Is there anything here you expect that is not in the data you have?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the",
+          "collect",
+          "new data"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "Who maintains it afterwards",
+      "default": "The client owns the file and maintains it, or a maintenance arrangement is quoted separately.",
+      "question": "Once it is built, who keeps it running?",
+      "deliverable": "Maintenance owner",
+      "settles": {
+        "any": [
+          "maintain",
+          "maintenance",
+          "update it",
+          "we will",
+          "i will",
+          "you maintain",
+          "support"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "What counts as done",
+      "default": "The named questions are answered, the output is delivered in the agreed tool, and the client confirms in writing.",
+      "question": "How will we agree this is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "handover",
+          "accept"
+        ]
+      }
+    }
+  ]
+}

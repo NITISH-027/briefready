@@ -74,7 +74,9 @@ def test_comparison_and_summary_maths():
     summary = agreement.summarise([result], ["A1", "A2", "A3"])
     assert summary["agree"] == 2 and summary["rows"] == 3
     assert summary["rate"] == pytest.approx(2 / 3, abs=1e-4)
-    assert summary["per_item"][1] == {"item": "A2", "agree": 0, "total": 1, "rate": 0.0}
+    assert summary["per_item"][1] == {
+        "item": "A2", "project_type": None, "agree": 0, "total": 1, "rate": 0.0,
+    }
     report = agreement.format_report(summary)
     assert "Disagreements (1)" in report and "R01  A2" in report
 
@@ -170,3 +172,48 @@ def test_the_api_key_is_sent_as_a_bearer_token(stub_server):
     finally:
         mod.post_check = original
     assert seen["key"] == "s3cret"
+
+
+def test_a_set_can_mix_checklists_and_each_item_is_counted_in_its_own():
+    """Real client work is not all one kind, so a set may carry a checklist per
+    request. The same item id means different decisions in each, and the report
+    must not merge them."""
+
+    data = {
+        "version": "1.0",
+        "written": "2026-12-27",
+        "project_type": "website",
+        "label_rules": {"Confirmed": "x", "Unclear": "y", "Missing": "z"},
+        "items": [],
+        "requests": [
+            {"id": "R1", "text": "a website", "project_type": "website", "items": ["A1", "A2"],
+             "labels": {"A1": "Confirmed", "A2": "Missing"}},
+            {"id": "R2", "text": "a mobile app", "project_type": "mobile_app", "items": ["A1", "A2"],
+             "labels": {"A1": "Unclear", "A2": "Missing"}},
+        ],
+    }
+    assert agreement.validate_set(data) == []
+
+    first = agreement.compare(data["requests"][0], {"A1": "Confirmed", "A2": "Missing"},
+                              ["A1", "A2"], "website")
+    second = agreement.compare(data["requests"][1], {"A1": "Unclear", "A2": "Missing"},
+                               ["A1", "A2"], "mobile_app")
+    summary = agreement.summarise([first, second], ["A1", "A2"])
+
+    a1 = [entry for entry in summary["per_item"] if entry["item"] == "A1"]
+    assert {entry["project_type"] for entry in a1} == {"website", "mobile_app"}
+    assert all(entry["total"] == 1 for entry in a1)
+    assert summary["rate"] == 1.0
+
+
+def test_a_request_without_labels_for_its_own_items_is_refused():
+    data = {
+        "version": "1.0", "written": "2026-12-27", "project_type": "website",
+        "label_rules": {"Confirmed": "x", "Unclear": "y", "Missing": "z"},
+        "requests": [
+            {"id": "R1", "text": "a website", "project_type": "website", "items": ["A1", "A2"],
+             "labels": {"A1": "Confirmed"}},
+        ],
+    }
+    problems = agreement.validate_set(data)
+    assert any("missing labels for A2" in problem for problem in problems)

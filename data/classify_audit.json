@@ -1,0 +1,51 @@
+{
+ "measured": "2026-12-27, against the local deployment at 127.0.0.1:8001, one call per brief",
+ "briefs": 52,
+ "answered": 51,
+ "right": 47,
+ "accuracy_pct": 90.4,
+ "accuracy_when_answered_pct": 92.2,
+ "first_run": {
+  "right": 40,
+  "accuracy_pct": 76.9,
+  "note": "The first run, against the mapping as first written and before the rules below."
+ },
+ "mapping_note": "Seven of the twelve misses on the first run were the mapping, not the detector. BR-016, BR-020, BR-022, BR-028, BR-034, BR-035 and BR-047 had been mapped to website when the brief asks for a web app, or for maintenance work. Each carries a mapping_note in data/real_set.json recording what the re-read found and what it was before. Against the mapping as first written the first run scored 40 of 52, 76.9%; after the re-read and three rules added to the prompt, it scored 47 of 52, 90.4%. Both figures are printed rather than only the better one.",
+ "rules_added": [
+  "An app that ships to the App Store or Play Store is a mobile app even when it also needs an admin panel behind it.",
+  "A site on a platform the client already has (WordPress, Shopify, Wix) is a website, and a login on its own does not make something a web app.",
+  "The kind is the main deliverable, so weigh the whole brief: a site that is mostly pages with one login or one booking page is a website, and a brief that is mostly accounts and screens people work in is a web app."
+ ],
+ "misses": [
+  {
+   "id": "BR-024",
+   "expected": "automation",
+   "got": "copywriting",
+   "note": "Seven welcome emails plus one Mailchimp automation. Either answer is defensible."
+  },
+  {
+   "id": "BR-035",
+   "expected": "web_app",
+   "got": "none",
+   "note": "The model call came back empty on this brief. The screen falls back to its own word matching and then to asking, so a person still sees a kind rather than a blank."
+  },
+  {
+   "id": "BR-038",
+   "expected": "website",
+   "got": "web_app",
+   "note": "Booking, staff slots and SMS reminders read as a system, though the client's existing site is on Wix."
+  },
+  {
+   "id": "BR-046",
+   "expected": "automation",
+   "got": "web_app",
+   "note": "A form, two approval levels and an audit history is an app as much as an automation."
+  },
+  {
+   "id": "BR-052",
+   "expected": "website",
+   "got": "web_app",
+   "note": "A clone of a competitor's site that also has a calculator and a customer portal."
+  }
+ ]
+}

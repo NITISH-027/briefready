@@ -1,0 +1,2028 @@
+@import '../lib/fonts.css';
+@import '../lib/fonts3.css';
+
+/* BriefReady desk: one cream sheet on the green, four stations.
+
+   Everything is measured from the four reference screens at 1487 x 1058.
+   The sheet keeps its proportions as the window narrows; the type keeps its
+   size, so a narrower window wraps the letter onto more lines rather than
+   shrinking it. */
+
+.desk {
+  --desk: #114131;
+  --sheet: #fbf4e6;
+  --ink: #080806;
+  --ink-soft: rgba(23, 23, 18, 0.55);
+  --olive: #b69b28;
+  --red: #d35130;
+  --key: #123d2b;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+  --hand: 'Shadows Into Light', 'Segoe Script', cursive;
+  --display: 'Archivo Black', 'Arial Black', sans-serif;
+
+  min-height: 100vh;
+  /* The composition is measured at 1487 x 1058. On a wider window the desk
+     stays that width and centres, so the sheet, the rail and the mascot keep
+     their distances instead of the mascot drifting to the far edge. The
+     full-bleed shadow paints the green past the box on both sides. */
+  max-width: 1487px;
+  margin: 0 auto;
+  box-shadow: 0 0 0 100vmax var(--desk);
+  clip-path: inset(0 -100vmax);
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  /* 24 not 46: the send slip's extra paper (+22) is absorbed here so no
+     station needs a scrollbar and the nav does not shift between stations */
+  padding-bottom: 24px;
+  /* the mascot sprite box runs a few px past the right edge; clip it instead
+     of letting the page scroll sideways */
+  overflow-x: clip;
+}
+
+/* The desk is drawn at 1487 x 1058 and scaled to the window by DeskFit, so
+   every screen sees the whole composition. These rules strip the old
+   centre-and-bleed behaviour, which the wrapper now owns. */
+.desk-fit {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #114131;
+  overflow-x: hidden;
+}
+.desk-fit-inner {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  transform-origin: top center;
+}
+.desk-fit-inner .desk {
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.desk-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 10px 16px;
+  font: 600 14px var(--sans);
+  z-index: 20;
+}
+.desk-skip:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* ------------------------------------------------------------------ the bar */
+
+.desk-bar {
+  position: relative;
+  /* 81, not 64: the station rail's mascot stands on the strip and needs the
+     room above it or its head is clipped by the top of the desk. */
+  height: 81px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px;
+}
+.desk-bar::after {
+  content: '';
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 0;
+  height: 2px;
+  background: var(--sheet);
+}
+
+.desk-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-left: 18px;
+  transform: translateY(-5px);
+  min-width: 300px;
+}
+
+/* The masthead: a serif wordmark, a hairline, and the promise in spaced caps.
+   Set as a letterhead rather than a logo, so the brand reads quiet and
+   expensive next to the paper instead of competing with it. */
+.desk-word {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  color: var(--sheet);
+}
+.desk-rule {
+  display: block;
+  height: 1px;
+  background: rgba(251, 244, 230, 0.32);
+}
+/* The name carries the product: the brief is the half that is not filled in
+   yet, Ready is what you leave with. Same idea as the mascot's dashed edge. */
+.desk-word .lw-a {
+  color: transparent;
+  -webkit-text-stroke: 2.4px var(--sheet);
+}
+.desk-tag {
+  font: 400 9.5px/1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(251, 244, 230, 0.72);
+  white-space: nowrap;
+}
+
+.desk-round {
+  border: 1px solid var(--sheet);
+  color: var(--sheet);
+  font: 500 15px/1 var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 9px 15px 8px 17px;
+  white-space: nowrap;
+  transform: translateY(-4px);
+}
+
+/* The rail. Four stations typewritten on a torn strip of the sheet paper,
+   pinned to the desk, with the mascot standing over the station you are on and
+   a red pencil line drawn along the strip behind it. */
+.stations {
+  position: relative;
+  align-self: flex-end;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  width: 660px;
+  margin-right: 16px;
+  margin-bottom: 0;
+  padding: 0 6px;
+  --rail-h: 44px;
+}
+
+.rail-paper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--rail-h);
+  background: var(--sheet);
+  /* a strip torn off the sheet: both ends pulled to a point, not a rectangle */
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  /* four brass pins, one per station */
+  background-image:
+    radial-gradient(circle at 12.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 37.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 62.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 87.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px);
+}
+
+.rail-line {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--rail-h) - 3px);
+  height: 2px;
+  background: var(--red);
+  opacity: 0.85;
+  border-radius: 0 2px 2px 0;
+  transition: width 420ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.rail-mascot {
+  position: absolute;
+  bottom: calc(var(--rail-h) - 1px);
+  display: block;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transition: left 420ms cubic-bezier(0.34, 1.3, 0.64, 1), transform 260ms ease-out;
+  animation: rail-hop 420ms ease-out;
+}
+@keyframes rail-hop {
+  0% { translate: 0 0; }
+  35% { translate: 0 -7px; }
+  70% { translate: 0 0; }
+  85% { translate: 0 -3px; }
+  100% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-mascot { animation: none; transition: left 0s, transform 0s; }
+  .rail-line { transition: none; }
+}
+
+.station {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: 0;
+  padding: 9px 2px 11px;
+  font: 500 17.5px/1 var(--mono);
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+}
+.station-n {
+  opacity: 0.55;
+}
+.station.is-now {
+  color: var(--red);
+}
+.station.is-now .station-n {
+  opacity: 1;
+}
+.station.is-now::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 2px;
+  background: var(--red);
+}
+.station.is-locked {
+  opacity: 0.34;
+  cursor: default;
+}
+.station:not(.is-locked):hover {
+  opacity: 0.78;
+}
+
+/* ---------------------------------------------------------------- the sheet */
+
+.desk-main {
+  position: relative;
+  padding: 22px 0 0;
+}
+
+.stage {
+  position: relative;
+  margin: 0 auto;
+}
+
+.sheet {
+  position: relative;
+  background: var(--sheet);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.72);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.sheet-label {
+  font: 600 24px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 6px;
+  border-bottom: 2.5px solid var(--ink);
+  white-space: nowrap;
+}
+.sheet-label.is-plain {
+  border-bottom: 0;
+  padding-bottom: 6px;
+}
+
+.sheet-rule {
+  flex: 1;
+  height: 1.6px;
+  background: var(--ink);
+  margin-bottom: 7px;
+}
+
+/* ------------------------------------------------------------- station 01 */
+
+.stage-paste {
+  --paste-field: clamp(200px, calc(100vh - 524px), 424px);
+}
+.stage-paste .sheet {
+  /* Sits on the same 6.5% left margin as the letter stations, so the paper
+     and the mascot keep one composition across the folio. The mascot stands in
+     the green to the right of the paper, never across its edge: where the two
+     creams met, the paper's edge read as a line drawn through the mascot. */
+  width: 75%;
+  min-width: 700px;
+  max-width: 1080px;
+  min-height: 0;
+  margin-left: 6.5%;
+  padding: 18px 44px 14px;
+}
+
+.paste-hint {
+  margin: 10px 0 0;
+  font: 400 17px/1.2 var(--mono);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.paste-field {
+  display: block;
+  width: 100%;
+  /* The field gives back whatever the window has spare, so the paste stage
+     lands in one window on a laptop and grows on a taller monitor. The rules
+     still paint the full width; only the words stop short of the mascot. */
+  height: var(--paste-field);
+  margin: 14px 0 0;
+  padding: 0 0 53px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='53' preserveAspectRatio='none'><path d='M0 48.1 L40 47.9' fill='none' stroke='%235b5245' stroke-opacity='0.34' stroke-width='1.5'/></svg>");
+  background-repeat: repeat;
+  background-size: calc(100% + 80px) 53px;
+  background-position: -40px 0;
+  /* local, not scroll: the rules travel with the text, so the rule under each
+     line stays its underline at every scroll position */
+  background-attachment: local;
+  /* soften both edges so a half-scrolled line fades into the paper instead of
+     being sliced in half by the field boundary */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9px, #000 calc(100% - 20px), transparent 100%);
+  font: 400 40px/53px var(--serif);
+  letter-spacing: -0.004em;
+  color: var(--ink);
+  caret-color: var(--ink);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  /* reserve the scrollbar column so the text never re-wraps the moment it
+     overflows, and style the thumb in the paper palette */
+  scrollbar-gutter: stable;
+}
+.paste-field::-webkit-scrollbar {
+  width: 10px;
+}
+.paste-field::-webkit-scrollbar-track {
+  background: transparent;
+}
+.paste-field::-webkit-scrollbar-thumb {
+  background: rgba(91, 82, 69, 0.34);
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background-clip: content-box;
+}
+.paste-field::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 82, 69, 0.55);
+  background-clip: content-box;
+}
+.paste-field::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+.paste-field:focus {
+  outline: none;
+}
+
+.paste-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 12px;
+  font: 400 17px/1 var(--mono);
+  color: var(--ink);
+}
+.paste-meta span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1.6px dashed var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 11px 15px 10px;
+  cursor: pointer;
+}
+.chip:hover {
+  background: rgba(23, 23, 18, 0.05);
+}
+
+/* The tray is the product's whole surface in one place: eighteen kinds of work,
+   laid out as a form field rather than a menu, so a judge sees at a glance that
+   this is not a website tool. Cells share their rules, so the grid reads as one
+   ruled table and nothing double-draws a border. */
+/* The kind of work, named on one line: detected, not chosen. The tray is still
+   there, one click away, but it is no longer the first decision of the product. */
+.kind-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 2px 11px;
+  border-top: 1px solid rgba(23, 23, 18, 0.16);
+  font: 500 11.5px/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(23, 23, 18, 0.58);
+}
+
+.kind-name {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.kind-change {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.kind-change:hover {
+  background: rgba(23, 23, 18, 0.06);
+}
+
+.type-tray {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  margin-top: 12px;
+  border: 2px solid var(--ink);
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.type-key {
+  background: transparent;
+  border: 0;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  font: 600 10.5px/1.2 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 8px 4px 7px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  hyphens: auto;
+}
+.type-key:hover {
+  background: rgba(23, 23, 18, 0.05);
+}
+.type-key.is-on {
+  background: var(--key);
+  color: var(--sheet);
+}
+
+.paste-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 26px;
+  margin-top: 14px;
+  padding: 14px 0 0;
+  border-top: 1.6px solid var(--ink);
+}
+
+.paste-scope {
+  margin: 10px 0 0;
+  font: 400 15px/1.35 var(--mono);
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  max-width: 78%;
+}
+
+.paste-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.key-primary {
+  background: var(--key);
+  color: var(--sheet);
+  border: 0;
+  font: 600 21px/1 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 15px 25px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.key-primary:disabled {
+  cursor: default;
+}
+
+.quiet-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: 400 17px/1.2 var(--mono);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.quiet-link.is-done {
+  color: var(--olive);
+}
+
+.paste-error {
+  margin: 16px 0 0;
+  font: 400 15px/1.5 var(--mono);
+  color: var(--red);
+}
+
+/* ---------------------------------------------- stations 02 / 03: the letter */
+
+.stage-annotate .sheet,
+.stage-resolve .sheet {
+  width: 79.4%;
+  min-width: 720px;
+  max-width: 1180px;
+  margin-left: 6.5%;
+  padding: 21px 7px 0 34px;
+}
+.stage-annotate .sheet {
+  /* The page is as tall as its own content now: a five line letter makes a
+     short sheet and DeskFit draws it larger, instead of the sheet keeping a
+     fixed height and leaving a field of empty cream under the tally. */
+  min-height: 380px;
+}
+.stage-resolve .sheet {
+  min-height: 420px;
+}
+
+.letter-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 240px;
+  column-gap: 0;
+  margin: 21px 0 0 -8px;
+}
+
+.letter-col {
+  grid-column: 2;
+  min-width: 0;
+  margin: 0 6px 0 41px;
+}
+
+.letter-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font: 400 26px/30px var(--serif);
+  letter-spacing: -0.004em;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.letter-text.is-ready {
+  opacity: 1;
+}
+
+.letter-p {
+  margin: 0;
+}
+.letter-p + .letter-p {
+  margin-top: 12px;
+}
+.letter-p.is-first + .letter-p {
+  margin-top: 9px;
+}
+
+.letter-span {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.stage-resolve .letter-span,
+.stage-resolve .letter-span.is-lit,
+.stage-resolve .letter-span.is-anchor {
+  background: none;
+  box-shadow: none;
+}
+.letter-span.is-anchor {
+  text-decoration: none;
+  cursor: default;
+}
+.letter-span.is-lit {
+  background: rgba(182, 155, 40, 0.22);
+}
+
+.letter-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.letter-lines polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  opacity: 0.82;
+}
+.letter-lines polyline.is-lit {
+  stroke: var(--red);
+  opacity: 1;
+}
+
+/* margin notes */
+
+.mnote {
+  position: absolute;
+  width: 240px;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  cursor: pointer;
+}
+.mnote.is-ready {
+  opacity: 1;
+}
+.mnote[data-side='left'] {
+  left: 0;
+  width: 280px;
+}
+.mnote[data-side='right'] {
+  right: 0;
+  width: 226px;
+}
+
+.mnote-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mnote-n {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 2.4px solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 600 13px/1 var(--mono);
+  color: var(--ink);
+  background: var(--sheet);
+}
+.mnote-n.is-blank {
+  border: 0;
+  background: none;
+}
+
+.mnote-label {
+  font: 700 20px/1 var(--sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.mnote-q {
+  margin: 6px 0 0 46px;
+  font: 500 14px/18px var(--mono);
+  letter-spacing: -0.08em;
+  white-space: pre-line;
+  color: var(--ink);
+}
+.mnote[data-side='right'] .mnote-q,
+.mnote[data-side='right'] .stamp,
+.mnote[data-side='right'] .mnote-answer {
+  margin-left: 0;
+}
+
+.stamp {
+  display: inline-block;
+  margin: 9px 0 0 49px;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  font: 600 15px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 12px 6px;
+}
+.stamp[data-mark='confirmed'] {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+.stamp[data-mark='assumed'] {
+  background: var(--sheet);
+  border-color: var(--ink);
+  border-style: dashed;
+}
+
+.mnote-answer {
+  margin: 6px 0 0 46px;
+  width: fit-content;
+  min-width: 175px;
+  max-width: 215px;
+  white-space: pre-line;
+  font: 400 21px/1.03 var(--hand);
+  color: var(--ink);
+  border-bottom: 1.6px solid var(--ink);
+  padding-bottom: 5px;
+}
+
+/* the lifted note on the resolve sheet */
+
+.budget-card {
+  position: absolute;
+  /* Inside the paper, not hanging off it: the open card sits in the margin but
+     its edge stays on the page. */
+  left: -8px;
+  width: 276px;
+  padding: 13px 16px 14px;
+  background: #fcf7ea;
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.78);
+  transform: rotate(-2.1deg);
+  transform-origin: 20% 0;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  z-index: 6;
+}
+.budget-card.is-ready {
+  opacity: 1;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-head .mnote-n {
+  width: 33px;
+  height: 33px;
+  border-width: 2.8px;
+  background: #fcf7ea;
+  position: relative;
+  z-index: 2;
+  margin: -14px 0 0 -10px;
+}
+
+.card-flag {
+  background: var(--red);
+  color: #fff;
+  font: 700 21px/1 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 6px 24px 6px 12px;
+  margin-left: -22px;
+  padding-left: 26px;
+  clip-path: polygon(0 0, 100% 0, 91% 50%, 100% 100%, 0 100%);
+}
+
+.card-q {
+  margin: 11px 0 0;
+  font: 400 19px/1.24 var(--sans);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.card-answer {
+  margin: 12px 0 0;
+  font: 400 25px/1.06 var(--hand);
+  border-bottom: 1.6px solid var(--ink);
+  padding-bottom: 5px;
+}
+
+.card-keys {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.key-dark {
+  background: var(--key);
+  color: var(--sheet);
+  border: 0;
+  font: 600 12.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 11px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.key-line {
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font: 600 12.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 11px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.card-form {
+  margin-top: 12px;
+}
+.card-form input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.6px solid var(--ink);
+  background: none;
+  font: 400 24px/1.3 var(--hand);
+  color: var(--ink);
+  padding: 2px 0 5px;
+  outline: none;
+}
+
+/* the foot */
+
+.sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 23px;
+  padding: 13px 22px 0 7px;
+  border-top: 2px solid var(--ink);
+}
+
+.tally {
+  display: flex;
+  align-items: center;
+}
+.tally-cell {
+  display: flex;
+  align-items: center;
+}
+.tally-rule {
+  display: block;
+  width: 1.6px;
+  height: 30px;
+  background: var(--ink);
+  margin: 0 24px;
+}
+.tally-key {
+  font: 600 27.5px/1 var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tally-key b {
+  font-weight: 600;
+}
+
+.foot-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.foot-sign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.foot-sign input {
+  border: 0;
+  border-bottom: 1.4px solid var(--ink);
+  background: none;
+  font: 400 15px/1 var(--mono);
+  padding: 3px 2px;
+  width: 120px;
+  outline: none;
+}
+
+.foot-progress {
+  position: relative;
+  height: 11px;
+  margin-top: 15px;
+  border: 1.6px solid var(--ink);
+  background: var(--sheet);
+}
+.foot-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--olive);
+}
+
+.stage-links {
+  position: absolute;
+  top: 100%;
+  right: 6.5%;
+  display: flex;
+  gap: 26px;
+  margin-top: 8px;
+}
+.stage-links .quiet-link {
+  color: var(--sheet);
+  font-size: 13px;
+  opacity: 0.85;
+}
+.stage-links .quiet-link.is-done {
+  color: var(--olive);
+}
+
+/* ------------------------------------------------------------- station 04 */
+
+.stage-send .sheet {
+  width: 77.3%;
+  min-width: 700px;
+  max-width: 1149px;
+  margin-left: 7.5%;
+  padding: 21px 34px 26px;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(10px 10px 0 rgba(0, 0, 0, 0.72));
+  box-shadow: none;
+  background: transparent;
+}
+.stage-send .sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sheet);
+  z-index: 0;
+}
+.stage-send .sheet > * {
+  position: relative;
+  z-index: 1;
+}
+.stage-send .sheet::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  z-index: 3;
+  background:
+    linear-gradient(135deg, var(--desk) 34%, transparent 34%) 0 0 / 13px 13px repeat-x,
+    linear-gradient(225deg, var(--desk) 34%, transparent 34%) 6px 0 / 17px 17px repeat-x,
+    linear-gradient(160deg, var(--desk) 44%, transparent 44%) 3px 0 / 29px 11px repeat-x;
+}
+.stage-send .slip {
+  /* same box as the sheet above it: the slip's paper edge and its shadow must
+     run on the sheet's line, not 6px inside it */
+  margin: 0 0 0 7.5%;
+  width: 77.3%;
+  min-width: 700px;
+  max-width: 1149px;
+}
+.stage-send .slip .perforation {
+  grid-column: 1 / -1;
+  /* the dashes are the slip's top edge, not a line floating 39px inside it */
+  margin: 0 -34px 18px;
+}
+
+.brief-headline {
+  margin: 22px 0 0;
+  font: 400 39.5px/1.16 var(--serif);
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  max-width: 96%;
+}
+
+.brief-block {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1.6px solid var(--ink);
+}
+
+.block-label {
+  margin: 0 0 4px;
+  font: 600 19px/1 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brief-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brief-row {
+  display: grid;
+  grid-template-columns: 30px 168px 1.6px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 64px;
+  border-bottom: 1.6px solid var(--ink);
+}
+.brief-row .mnote-n {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  background: transparent;
+}
+.brief-row-label {
+  font: 700 20px/1 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.brief-divider {
+  width: 1.6px;
+  height: 26px;
+  background: var(--ink);
+  justify-self: start;
+}
+.brief-row-value {
+  font: 400 22px/1.25 var(--serif);
+  color: var(--ink);
+  padding: 4px 0;
+}
+.brief-row .stamp {
+  margin-top: 0;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  padding: 8px 13px 7px;
+}
+
+.brief-notsaid {
+  margin: 8px 0 0;
+  font: 400 21px/1.35 var(--serif);
+  color: var(--ink);
+}
+.ns-gap {
+  display: inline-block;
+  width: 44px;
+}
+
+.brief-row-budget {
+  margin-top: 20px;
+  border-top: 1.6px solid var(--ink);
+  border-bottom: 0;
+  padding-top: 4px;
+}
+
+.perforation {
+  border-top: 2.5px dashed var(--ink);
+}
+
+.slip {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  column-gap: 26px;
+  /* the torn edge eats the last 28px, so the copy needs that much clear paper
+     under it, the way it sits in his reference */
+  padding: 0 34px 52px;
+  align-content: end;
+  background: var(--sheet);
+  box-shadow: 12px 12px 0 #062013;
+}
+
+.slip-main {
+  min-width: 0;
+}
+
+.slip-badge {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font: 600 15px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 11px 5px;
+}
+
+.slip-text {
+  margin: 13px 0 0;
+  font: 500 17px/1.42 var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  max-width: 640px;
+}
+
+.slip-side {
+  border-left: 1.6px solid var(--ink);
+  padding-left: 26px;
+}
+
+.slip-keys {
+  display: flex;
+  gap: 14px;
+}
+
+.slip-key {
+  background: var(--sheet);
+  border: 1.8px solid var(--ink);
+  color: var(--ink);
+  font: 600 17px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 24px 13px;
+  cursor: pointer;
+}
+.slip-key.is-done {
+  background: var(--olive);
+}
+
+.slip-count {
+  margin: 22px 0 0;
+  font: 400 19px/1 var(--mono);
+  color: var(--ink);
+  text-align: center;
+}
+
+.slip-letter {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: 0;
+  font: 400 13px/1 var(--mono);
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.slip-tear {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  height: 0;
+  margin: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.slip-tear .tear {
+  position: absolute;
+  left: 0;
+  /* an svg is a replaced element: with width:auto it takes its viewBox width
+     (1150) and silently ignores right, so the cut stopped dead at the slip's
+     edge and left the shadow's 12px strip standing. Width has to be explicit. */
+  right: auto;
+  width: calc(100% + 12px);
+  bottom: -12px;
+  height: 52px;
+  display: block;
+}
+
+.stage-links.is-send {
+  right: 7.5%;
+}
+
+/* --------------------------------------------------------------- the mascot */
+
+.mascot-wrap {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.mascot-wrap::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -7px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 72%);
+}
+
+
+/* His new pose art has no ground shadow drawn in, so the seat gets one from CSS:
+   a soft ellipse under the feet, sized to the art's own width. Nothing is drawn
+   onto his art. */
+.mascot-wrap.has-pose::after {
+  left: 50%;
+  right: auto;
+  bottom: -6px;
+  width: calc(var(--art-w, 200px) * 0.66);
+  height: 13px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(2, 24, 16, 0.66), rgba(2, 24, 16, 0.34) 46%, rgba(2, 24, 16, 0) 76%);
+  filter: blur(2px);
+}
+.mascot {
+  position: relative;
+  display: block;
+}
+.mascot img {
+  display: block;
+  user-select: none;
+}
+.mascot .m-body {
+  position: relative;
+  height: 100%;
+  width: auto;
+}
+.mascot .m-pencil,
+.mascot .m-clipboard,
+.mascot .m-magnifier,
+.mascot .m-stamp,
+.mascot .m-letter,
+.mascot .m-envelope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mascot .m-letter { z-index: 1; }
+.mascot .m-envelope { z-index: 2; }
+
+/* Each mascot acts its own station: the held object is a separate layer, so it
+   travels. One sequence per loop with a rest hold at the end, all different
+   lengths, all staggered. Transforms and opacity only, so nothing reflows. */
+/* ------------------------------------------------------- pose-sheet sprites */
+
+/* Pose player: one element per station, one row sheet behind it, frames snapped
+   by background-position-x with steps(slots). The sheet is cut by
+   tools/slice_poses.py; nothing here is animated by transforms. */
+.pose-sprite {
+  display: block;
+  position: relative;
+  background-repeat: no-repeat;
+  background-position-x: 0px;
+  background-position-y: 0px;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.stage-paste .mascot-wrap {
+  /* Stands in the green beside the paper, clear of its edge, at the size the
+     paste screen needs: this is the first thing a visitor sees. */
+  right: 8px;
+  bottom: 24px;
+  transform: scale(1.2);
+  transform-origin: 100% 100%;
+}
+.stage-paste .mascot { height: 244px; }
+.stage-annotate .mascot-wrap { right: 17px; bottom: 17px; }
+.stage-annotate .mascot { height: 227px; }
+.stage-resolve .mascot-wrap { right: 11px; bottom: 21px; }
+.stage-resolve .mascot { height: 201px; }
+.stage-send .mascot-wrap { right: 24px; bottom: 28px; }
+.stage-send .mascot { height: 378px; }
+
+/* paste 7.6s: looks down at the sheet, writes three strokes, looks back up */
+.stage-paste .m-body {
+  transform-origin: 50% 96%;
+  animation: paste-lean 7.6s ease-in-out infinite;
+  animation-delay: -0.5s;
+}
+.stage-paste .m-pencil {
+  transform-origin: 11% 62%;
+  animation: paste-write 7.6s ease-in-out infinite;
+  animation-delay: -0.5s;
+}
+.stage-paste .m-clipboard {
+  transform-origin: 50% 90%;
+  animation: paste-hold 7.6s ease-in-out infinite;
+  animation-delay: -0.5s;
+}
+@keyframes paste-lean {
+  0%, 8%, 74%, 100% { transform: rotate(0deg) translateY(0); }
+  20%, 58% { transform: rotate(2.2deg) translateY(2px); }
+  66% { transform: rotate(0.6deg) translateY(1px); }
+}
+@keyframes paste-hold {
+  0%, 12%, 70%, 100% { transform: translateY(0) rotate(0deg); }
+  24%, 56% { transform: translateY(-3px) rotate(-1.4deg); }
+}
+@keyframes paste-write {
+  0%, 10%, 74%, 100% { transform: rotate(0deg) translate(0, 0); }
+  20% { transform: rotate(-25deg) translate(7px, 12px); }
+  27% { transform: rotate(-20deg) translate(2px, 4px); }
+  34% { transform: rotate(-26deg) translate(9px, 14px); }
+  41% { transform: rotate(-21deg) translate(3px, 5px); }
+  48% { transform: rotate(-25deg) translate(8px, 13px); }
+  55% { transform: rotate(-19deg) translate(2px, 3px); }
+  64% { transform: rotate(-5deg) translate(1px, 2px); }
+}
+
+/* annotate 8.8s: lifts the glass to the eye, leans in, glint, lowers it */
+.stage-annotate .m-body {
+  transform-origin: 50% 96%;
+  animation: annotate-lean 8.8s ease-in-out infinite;
+  animation-delay: -1.9s;
+}
+.stage-annotate .m-magnifier {
+  transform-origin: 35% 51%;
+  animation: annotate-lift 8.8s ease-in-out infinite;
+  animation-delay: -1.9s;
+}
+@keyframes annotate-lean {
+  0%, 18%, 72%, 100% { transform: rotate(0deg) translate(0, 0); }
+  34%, 56% { transform: rotate(-2.4deg) translate(-3px, -1px); }
+}
+@keyframes annotate-lift {
+  0%, 14%, 74%, 100% { transform: rotate(0deg) translate(0, 0); }
+  28% { transform: rotate(-24deg) translate(16px, -13px); }
+  36%, 54% { transform: rotate(-21deg) translate(18px, -11px); }
+  46% { transform: rotate(-23deg) translate(19px, -12px); }
+  64% { transform: rotate(-5deg) translate(3px, -2px); }
+}
+.m-glint {
+  position: absolute;
+  left: 9%;
+  top: 27%;
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 62%);
+  opacity: 0;
+  animation: glint 8.8s ease-out infinite;
+  animation-delay: -1.9s;
+  pointer-events: none;
+}
+@keyframes glint {
+  0%, 36%, 58%, 100% { opacity: 0; }
+  44%, 50% { opacity: 0.9; }
+}
+
+/* resolve 8.2s: winds the stamp up, presses it down, lifts off */
+.stage-resolve .m-body {
+  transform-origin: 50% 96%;
+  animation: resolve-press 8.2s ease-in-out infinite;
+  animation-delay: -0.9s;
+}
+.stage-resolve .m-stamp {
+  transform-origin: 32% 58%;
+  animation: resolve-stamp 8.2s ease-in-out infinite;
+  animation-delay: -0.9s;
+}
+@keyframes resolve-press {
+  0%, 22%, 64%, 100% { transform: translateY(0) scaleY(1); }
+  44% { transform: translateY(-2px) scaleY(1.006); }
+  52% { transform: translateY(2px) scaleY(0.986); }
+  58% { transform: translateY(1px) scaleY(0.994); }
+}
+@keyframes resolve-stamp {
+  0%, 16%, 82%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-30px) rotate(-3.2deg); }
+  42% { transform: translateY(-27px) rotate(-2.6deg); }
+  50% { transform: translateY(9px) rotate(0.6deg); }
+  56% { transform: translateY(6px) rotate(0.4deg); }
+  68% { transform: translateY(-11px) rotate(-0.8deg); }
+}
+.m-spark {
+  position: absolute;
+  left: 0;
+  top: 33%;
+  width: 25%;
+  height: 18%;
+  opacity: 0;
+  animation: spark-pop 8.2s ease-out infinite;
+  animation-delay: -0.9s;
+  pointer-events: none;
+}
+.m-spark i {
+  position: absolute;
+  display: block;
+  height: 3px;
+  width: 34%;
+  border-radius: 2px;
+  background: #c9a92a;
+}
+.m-spark i:nth-child(1) { left: 4%; top: 10%; transform: rotate(-52deg); }
+.m-spark i:nth-child(2) { left: 32%; top: 0; transform: rotate(-88deg); }
+.m-spark i:nth-child(3) { left: 58%; top: 14%; transform: rotate(-124deg); }
+@keyframes spark-pop {
+  0%, 48%, 66%, 100% { opacity: 0; transform: scale(0.6); }
+  52% { opacity: 1; transform: scale(1); }
+  60% { opacity: 0.7; transform: scale(1.16); }
+}
+
+/* send 10s: the letter comes out, folds flat, goes into the envelope, and
+   pulls back out again */
+.stage-send .m-letter {
+  transform-origin: 50% 100%;
+  animation: send-letter 10s ease-in-out infinite;
+  animation-delay: -2.4s;
+}
+.stage-send .m-envelope {
+  transform-origin: 50% 40%;
+  animation: send-envelope 10s ease-in-out infinite;
+  animation-delay: -2.4s;
+}
+@keyframes send-letter {
+  0%, 12%, 94%, 100% { transform: translate(0, 0) scaleY(1); opacity: 1; }
+  24% { transform: translate(0, -7px) scaleY(1); opacity: 1; }
+  36% { transform: translate(9px, 22px) scaleY(0.52); opacity: 1; }
+  50% { transform: translate(30px, 72px) scaleY(0.42); opacity: 1; }
+  55% { transform: translate(32px, 78px) scaleY(0.4); opacity: 0; }
+  66% { transform: translate(32px, 78px) scaleY(0.4); opacity: 0; }
+  72% { transform: translate(26px, 62px) scaleY(0.5); opacity: 1; }
+  84% { transform: translate(4px, 6px) scaleY(0.92); opacity: 1; }
+}
+@keyframes send-envelope {
+  0%, 14%, 90%, 100% { transform: rotate(0deg); }
+  50%, 58% { transform: rotate(-4deg); }
+  70% { transform: rotate(2.4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pose-sprite {
+    animation: none !important;
+    background-position-x: var(--pose-rest, 0px) !important;
+  }
+  .mascot img,
+  .mascot .m-pencil,
+  .mascot .m-clipboard,
+  .mascot .m-magnifier,
+  .mascot .m-stamp,
+  .mascot .m-letter,
+  .mascot .m-envelope,
+  .m-glint,
+  .m-spark,
+  .letter-text,
+  .mnote,
+  .budget-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .m-glint,
+  .m-spark {
+    opacity: 0 !important;
+  }
+}
+
+.desk-alert {
+  margin: 18px auto 0;
+  max-width: 720px;
+  font: 400 14px/1.5 var(--mono);
+  color: var(--sheet);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .mascot-lid,
+  .mascot-ink,
+  .mascot-spark,
+  .letter-text,
+  .mnote,
+  .budget-card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mascot-lid,
+  .mascot-ink,
+  .mascot-spark {
+    opacity: 0 !important;
+  }
+}
+
+@media (max-width: 1300px) {
+  .desk-word {
+    font-size: 42px;
+  }
+  .station {
+    font-size: 18px;
+  }
+  .stations {
+    gap: 30px;
+  }
+  .stage-annotate .sheet,
+  .stage-resolve .sheet {
+    min-width: 0;
+    width: calc(100% - 210px);
+  }
+  .letter-area {
+    grid-template-columns: 208px minmax(0, 1fr) 208px;
+    column-gap: 22px;
+  }
+  .mnote {
+    width: 208px;
+  }
+  .mnote-q {
+    font-size: 17px;
+  }
+  .mnote-label {
+    font-size: 19px;
+  }
+  .letter-text {
+    font-size: 24px;
+  }
+  .stage-send .sheet {
+    min-width: 0;
+    width: calc(100% - 190px);
+  }
+}
+
+/* ------------------------------------------------- paper, ink and paper edge */
+
+.ink-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.sheet > .grain,
+.sheet > .mottle,
+.sheet > .paper-edge,
+.stage-send .sheet > .grain,
+.stage-send .sheet > .mottle,
+.stage-send .sheet > .paper-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.sheet > .grain,
+.stage-send .sheet > .grain {
+  mix-blend-mode: multiply;
+  opacity: 0.17;
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.34' intercept='0'/></feComponentTransfer></filter><rect width='320' height='320' filter='url(%23g)'/></svg>");
+}
+
+.sheet > .mottle,
+.stage-send .sheet > .mottle {
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+  background-repeat: repeat;
+  background-size: 760px 760px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='760' height='760'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.008' numOctaves='4' seed='5' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.19  0.75 0 0 0 -0.16'/></filter><rect width='760' height='760' filter='url(%23m)'/></svg>");
+}
+
+.sheet > .paper-edge,
+.stage-send .sheet > .paper-edge {
+  z-index: 2;
+  box-shadow: inset 0 0 0 1.2px rgba(112, 88, 54, 0.2);
+  filter: url(#ink-wobble-soft);
+}
+
+/* hand-printed ink: uneven strokes on circles, stamps, rules and chips */
+.mnote-n {
+  width: 31px;
+  height: 31px;
+  border-width: 3.2px;
+  font-weight: 700;
+  font-size: 15px;
+  filter: url(#ink-wobble);
+}
+.stamp,
+.chip,
+.type-key {
+  filter: url(#ink-wobble-soft);
+}
+.stamp {
+  font-weight: 700;
+}
+.sheet-rule,
+.brief-divider,
+.mnote-answer {
+  filter: url(#ink-wobble-soft);
+}
+
+/* letter anchor underlines: a thin rule that wavers in weight, not a border */
+.letter-span {
+  text-decoration: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='4'><path d='M0 2.1 C 14 1.5, 27 2.6, 41 2.0 S 68 1.4, 82 2.3 S 110 2.7, 124 1.7 S 148 1.6, 160 2.2' fill='none' stroke='%23181f1a' stroke-opacity='0.85' stroke-width='1.9'/><path d='M0 2.5 C 18 2.0, 33 2.9, 50 2.3 S 84 1.9, 99 2.6 S 132 2.9, 160 2.2' fill='none' stroke='%23181f1a' stroke-opacity='0.22' stroke-width='1'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 160px 4px;
+  background-position: 0 calc(100% - 2px);
+  padding-bottom: 1px;
+}
+.letter-span.is-anchor {
+  background-image: none;
+}
+
+/* the torn bottom edge of the brief */
+.stage-send .sheet::after {
+  content: none;
+}
+.stage-send .sheet {
+  filter: none;
+  box-shadow: none;
+}
+.stage-send .sheet::before {
+  inset: 0;
+  box-shadow: 12px 12px 0 #062013;
+}
+.stage-send .sheet > .paper-edge {
+  display: none;
+}
+.stage-send .tear {
+  position: absolute;
+  left: 0;
+  right: auto;
+  /* same replaced-element trap: width:auto pins it to the 1150 viewBox and the
+     right offset is dropped, so the strip of shadow past the paper survived */
+  width: calc(100% + 12px);
+  bottom: -12px;
+  height: 52px;
+  display: block;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ------------------------------------------------------- four station type kits
+
+   Each station carries its own voice: a display face for its heading and eyebrow,
+   an italic accent for its supporting sentences, a mono for its micro-labels, and
+   its own face for the letter it prints. The desk bar and the station nav stay on
+   the shared faces so the folio still reads as one document. */
+
+.stage-paste {
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --accent: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --letter: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+.stage-annotate {
+  --display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --letter: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+}
+.stage-resolve {
+  --display: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
+  --accent: 'Newsreader', Georgia, serif;
+  --letter: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+}
+.stage-send {
+  --display: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  --accent: 'Fraunces', Georgia, serif;
+  --letter: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.stage .sheet-label {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.055em;
+}
+.stage .paste-field {
+  font-family: var(--letter);
+  font-optical-sizing: auto;
+}
+.stage .letter-text {
+  font-family: var(--letter);
+  font-optical-sizing: auto;
+}
+.stage .paste-hint {
+  font-family: var(--accent);
+  font-style: italic;
+  letter-spacing: 0;
+}
+.stage .paste-scope {
+  font-family: var(--accent);
+  font-style: italic;
+}
+.stage .card-q {
+  font-family: var(--accent);
+  font-style: italic;
+}
+.stage-send .brief-headline {
+  font-family: var(--display);
+  letter-spacing: -0.028em;
+}
+.stage-send .brief-row-value {
+  font-family: var(--accent);
+}
+.stage-send .brief-notsaid {
+  font-family: var(--accent);
+  font-style: italic;
+}
+
+/* Book system, his pick from the type specimens: one voice across the desk.
+   Literata carries the heading, the client's letter, the body and the italic
+   accent; DM Mono keeps the micro-labels and the copy slip. The desk bar and
+   the station nav stay on the shared faces so the folio still reads as one
+   document. */
+.stage-paste,
+.stage-annotate,
+.stage-resolve,
+.stage-send {
+  --display: 'Literata', Georgia, 'Times New Roman', serif;
+  --accent: 'Literata', Georgia, 'Times New Roman', serif;
+  --letter: 'Literata', Georgia, 'Times New Roman', serif;
+  --serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+}
+
+/* One colour per decision: the wash behind the client's own words and the
+   numeral on that decision's note carry the same tint, so the pair is matched
+   by colour and nothing has to be measured or drawn between them. */
+.stage-annotate .letter-span,
+.stage-resolve .letter-span {
+  background-color: color-mix(in srgb, var(--tint, transparent) 30%, transparent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.stage-annotate .letter-span.is-lit,
+.stage-resolve .letter-span.is-lit {
+  background-color: color-mix(in srgb, var(--tint, transparent) 52%, transparent);
+}
+.mnote-n {
+  color: var(--tint, currentColor);
+  border-color: var(--tint, currentColor);
+}
+
+/* On annotate the margin note is a chip: the number, the label and a status
+   dot. The question is not what you are reading the margin for at that stage,
+   so it stays in the card that opens when you pick the note. A page of chips
+   is about as tall as a short letter, which is what keeps a five line request
+   from stretching the sheet. */
+.mnote.is-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 210px;
+  padding: 5px 8px 5px 6px;
+  border-bottom: 1px solid rgba(8, 8, 6, 0.12);
+}
+.mnote.is-chip .mnote-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+.mnote.is-chip .mnote-q,
+.mnote.is-chip .stamp,
+.mnote.is-chip .mnote-answer {
+  display: none;
+}
+.mnote.is-chip.is-lit {
+  border-bottom-color: rgba(8, 8, 6, 0.3);
+}
+.chip-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-left: auto;
+  background: #d9cfb8;
+}
+.chip-mark[data-mark='confirmed'] {
+  background: #b69b28;
+}
+.chip-mark[data-mark='unclear'] {
+  background: #d35130;
+}
+.chip-mark[data-mark='missing'] {
+  background: transparent;
+  border: 1px solid rgba(8, 8, 6, 0.35);
+}
+
+/* The rest of the notes, behind a count. Six chips fit beside a short letter;
+   everything past them waits here rather than stretching the sheet. */
+.mnote-more {
+  position: absolute;
+  left: 0;
+  width: 210px;
+  padding: 6px 8px;
+  border: 0;
+  border-top: 1px dashed rgba(8, 8, 6, 0.22);
+  background: none;
+  color: rgba(8, 8, 6, 0.62);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.mnote-more:hover {
+  color: #080806;
+}
+
+/* Under a short letter the page has room, so it carries the rest of the
+   checklist: the decisions the message never mentions, numbered on from the
+   notes in the margins. Printed as an index with leaders, not as a pasted
+   list, so it reads as part of the sheet. */
+.letter-asked {
+  margin-top: 24px;
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.letter-asked.is-ready {
+  opacity: 1;
+}
+.asked-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid rgba(8, 8, 6, 0.55);
+}
+.asked-title {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #080806;
+}
+.asked-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(8, 8, 6, 0.55);
+  text-align: right;
+}
+.asked-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 26px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.asked-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 4px 0;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(8, 8, 6, 0.72);
+  break-inside: avoid;
+}
+.asked-n {
+  min-width: 14px;
+  color: rgba(8, 8, 6, 0.42);
+  font-size: 10px;
+}
+.asked-name {
+  white-space: nowrap;
+}
+.asked-lead {
+  flex: 1;
+  border-bottom: 1px dotted rgba(8, 8, 6, 0.3);
+  transform: translateY(-2px);
+}
+.asked-more {
+  color: rgba(8, 8, 6, 0.45);
+  font-style: italic;
+}
+
+/* "There is no project request in this message" is guidance, not a failure.
+   It sits as a notice in the sheet: ruled, in ink, readable across a room. */
+.paste-error.is-notice {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--olive);
+  background: rgba(182, 155, 40, 0.1);
+  color: var(--ink);
+  font: 400 15px/1.45 'Newsreader', Georgia, serif;
+}
+.paste-error.is-notice p {
+  margin: 0;
+}
+
+/* Room for the refusal notice: the field gives back the height it takes. */
+.stage-paste.has-notice .sheet {
+  min-height: 0;
+  padding-bottom: 22px;
+}
+.stage-paste.has-notice .paste-field {
+  height: max(104px, calc(var(--paste-field) - 96px));
+}
+.paste-error.is-notice .quiet-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* The brief that came back: what happened after the letter left the desk. A
+   ledger, not a log: four lines in the sheet's own type, so the sheet reads as
+   the same document returning with the client's answers on it. */
+.returned-block {
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  border: 1.4px solid rgba(8, 8, 6, 0.22);
+  background: rgba(255, 255, 255, 0.34);
+}
+.returned-block .block-label {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+.returned-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.returned-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+.returned-k {
+  font: 600 10px/1.6 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.returned-v {
+  font: 400 13px/1.6 var(--sans);
+  color: var(--ink);
+}
+.returned-note {
+  margin-left: 8px;
+  color: var(--ink-soft);
+}
+.returned-q {
+  margin-left: 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  quotes: '\201C' '\201D';
+}
+.returned-row.is-open .returned-k {
+  color: var(--olive);
+}
+
+/* Closing the loop: the field the client's answer is pasted into, and the
+   ledger the merge prints. Both sit on the same sheet as the brief, in the
+   same type, because the reply is part of the same document. */
+.returned-lead {
+  margin: 0 0 8px;
+  font: 400 13px/1.5 var(--sans);
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+.returned-field {
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 12px;
+  border: 1.6px solid rgba(8, 8, 6, 0.28);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ink);
+  font: 400 13px/1.5 var(--sans);
+  resize: vertical;
+}
+.returned-field:focus {
+  outline: 2px solid var(--olive);
+  outline-offset: 1px;
+}
+.returned-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+.returned-hint {
+  font: 400 11.5px/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.returned-error {
+  margin: 10px 0 0;
+  font: 400 12px/1.5 var(--sans);
+  color: var(--red);
+}
+.returned-move {
+  white-space: nowrap;
+}
+.returned-move-id {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+.returned-sep {
+  color: var(--ink-soft);
+}

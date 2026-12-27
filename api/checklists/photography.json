@@ -1,0 +1,348 @@
+{
+  "id": "photography",
+  "label": "Photography",
+  "description": "Product, portrait and event photography.",
+  "order": 9,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The shoot and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The set"
+    },
+    {
+      "id": "C",
+      "title": "Files and finishing"
+    },
+    {
+      "id": "D",
+      "title": "Money and rights"
+    },
+    {
+      "id": "E",
+      "title": "Handover"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What is being photographed",
+      "default": "One named subject, agreed before the shoot is booked.",
+      "question": "What am I photographing?",
+      "deliverable": "Named subject",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Where the shoot happens",
+      "default": "A named place, either the client's location or a studio, agreed before booking.",
+      "question": "Where will the shoot happen?",
+      "deliverable": "Named location",
+      "settles": {
+        "any": [
+          "studio",
+          "office",
+          "shop",
+          "store",
+          "home",
+          "warehouse",
+          "location",
+          "outdoor",
+          "on site",
+          "our place",
+          "your studio"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "How many shots, and per what",
+      "default": "A named count of finished images, and what they are per item if it is a product shoot.",
+      "question": "How many finished images do you need, and per product or per person?",
+      "deliverable": "Shot count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:photo|photos|image|images|shot|shots|picture|pictures)\\b",
+          "per product",
+          "per item",
+          "per person",
+          "per look"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "The style or reference",
+      "default": "One named reference or a described look, agreed before the shoot.",
+      "question": "Do you have a photo you like the look of?",
+      "deliverable": "Style reference",
+      "settles": {
+        "any": [
+          "like (?:this|that|these)",
+          "similar to",
+          "reference",
+          "style",
+          "white background",
+          "lifestyle",
+          "https?://",
+          "\\bwww\\."
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "Props, styling and models",
+      "default": "Props and styling supplied by the client. Models are quoted separately.",
+      "question": "Who is handling props, styling and any models?",
+      "deliverable": "Styling scope",
+      "settles": {
+        "any": [
+          "prop",
+          "props",
+          "styl",
+          "model",
+          "models",
+          "wardrobe",
+          "makeup",
+          "hair",
+          "background"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "How the products or people reach the shoot",
+      "default": "Products couriered to the photographer and returned at the client's cost, or the shoot happens on site.",
+      "question": "Are the products being couriered, or am I shooting at your place?",
+      "deliverable": "Logistics",
+      "settles": {
+        "any": [
+          "courier",
+          "ship",
+          "deliver",
+          "drop off",
+          "bring",
+          "on site",
+          "pick up",
+          "return"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Backgrounds and setting",
+      "default": "A named background per shot type, agreed before the shoot.",
+      "question": "Do you want white background, lifestyle settings, or both?",
+      "deliverable": "Background list",
+      "settles": {
+        "any": [
+          "white background",
+          "plain background",
+          "lifestyle",
+          "flat lay",
+          "outdoor",
+          "in context",
+          "backdrop",
+          "seamless"
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "File formats and resolution",
+      "default": "Full-resolution JPGs plus web-sized versions, agreed before the shoot.",
+      "question": "Which formats and sizes do you need?",
+      "deliverable": "Format list",
+      "settles": {
+        "any": [
+          "jpg",
+          "jpeg",
+          "png",
+          "tiff",
+          "raw",
+          "high resolution",
+          "web size",
+          "300 ?dpi",
+          "print"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "How much retouching is included",
+      "default": "Basic colour and exposure correction on every delivered image. Heavy retouching is quoted.",
+      "question": "How much retouching do you want on each image?",
+      "deliverable": "Retouch level",
+      "settles": {
+        "any": [
+          "retouch",
+          "edit",
+          "edited",
+          "colour correct|color correct",
+          "background remov",
+          "skin",
+          "unretouched",
+          "raw"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "How the files are delivered",
+      "default": "One shared folder or download link, available for thirty days.",
+      "question": "Where should I put the finished files?",
+      "deliverable": "Delivery method",
+      "settles": {
+        "any": [
+          "drive",
+          "dropbox",
+          "we ?transfer",
+          "link",
+          "folder",
+          "download",
+          "usb",
+          "email"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range for the shoot, agreed before booking.",
+      "question": "What is your budget for the shoot?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per image",
+          "per shot",
+          "per day",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When the shoot and the delivery are needed",
+      "default": "A named shoot date and a named delivery date, agreed before booking.",
+      "question": "When do you need the shoot, and when do you need the images?",
+      "deliverable": "Shoot and delivery dates",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|month|months)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "next week",
+          "shoot date"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "Where the images may be used",
+      "default": "Client use on their own channels and website. Advertising, resale and third-party use are quoted separately.",
+      "question": "Where will these images be used: your site, ads, packaging, resale?",
+      "deliverable": "Usage rights",
+      "settles": {
+        "any": [
+          "ads?\\b",
+          "advertis",
+          "packaging",
+          "website",
+          "social",
+          "instagram",
+          "print",
+          "billboard",
+          "resale",
+          "commercial",
+          "usage",
+          "rights",
+          "licen[cs]e"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Photography and basic retouching only. Design, video and printing are separate.",
+      "question": "Is there anything here you expect that is not photography?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the photos",
+          "video",
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "What happens if the client is unhappy with the images",
+      "default": "One reshoot of the same set within thirty days if the brief was met, at the cost of the location only.",
+      "question": "What should happen if the images are not what you hoped for?",
+      "deliverable": "Reshoot rule",
+      "settles": {
+        "any": [
+          "reshoot",
+          "re-shoot",
+          "not happy",
+          "unhappy",
+          "redo",
+          "refund",
+          "revision"
+        ]
+      }
+    },
+    {
+      "id": "F16",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "The client approves the delivered set in writing and the files are in the shared folder.",
+      "question": "How will we agree the images are finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "handover",
+          "selection"
+        ]
+      }
+    }
+  ]
+}

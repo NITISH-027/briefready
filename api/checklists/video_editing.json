@@ -1,0 +1,387 @@
+{
+  "id": "video_editing",
+  "label": "Video editing",
+  "description": "Cutting someone's footage into a finished video.",
+  "order": 5,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The footage and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The cut"
+    },
+    {
+      "id": "C",
+      "title": "Delivery"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Handover"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the video is for",
+      "default": "One named use for the video, agreed before any cutting starts.",
+      "question": "Where will this video go, and what should it make someone do?",
+      "deliverable": "One-line purpose",
+      "settles": {
+        "any": [
+          "youtube",
+          "instagram",
+          "reels?",
+          "tiktok",
+          "shorts?",
+          "ad\\b|ads\\b",
+          "promo",
+          "explainer",
+          "launch",
+          "wedding",
+          "course",
+          "tutorial",
+          "testimonial",
+          "brand film",
+          "recruit"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Who it is for",
+      "default": "One named audience, from the client's own words rather than an assumption.",
+      "question": "Who is this meant to reach?",
+      "deliverable": "One-line audience",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "How long the finished video should be",
+      "default": "A single target length in minutes or seconds, agreed before the first cut.",
+      "question": "How long should the finished video be?",
+      "deliverable": "Target length",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:sec|secs|second|seconds|min|mins|minute|minutes)\\b",
+          "under a minute",
+          "one minute",
+          "reel",
+          "short form",
+          "long form"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "The style or reference for the edit",
+      "default": "One named reference or a described pace, mood and cutting style.",
+      "question": "Is there a video you like the feel of, or can you describe the pace you want?",
+      "deliverable": "Style reference or written direction",
+      "settles": {
+        "any": [
+          "like (?:this|that|these)",
+          "similar to",
+          "reference",
+          "inspo",
+          "style",
+          "vibe",
+          "edit like",
+          "https?://",
+          "\\bwww\\."
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "What footage exists, and who sends it",
+      "default": "The client sends all raw footage to one shared folder before the edit starts.",
+      "question": "What footage do you already have, and where will you put it?",
+      "deliverable": "Footage delivered, with a location",
+      "settles": {
+        "any": [
+          "footage",
+          "raw",
+          "clips?",
+          "b-?roll",
+          "files",
+          "drive",
+          "dropbox",
+          "we(?:'ll| will) (?:send|share|upload)",
+          "i(?:'ll| will) (?:send|share|upload)",
+          "recorded",
+          "shot"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "How much footage there is",
+      "default": "A rough count of hours or gigabytes, so the edit can be sized honestly.",
+      "question": "Roughly how many hours of footage is it?",
+      "deliverable": "Footage volume",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:gb|tb|gigabyte|terabyte|hours?|hrs?|clips|videos)\\b"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Music: who chooses it, and who clears it",
+      "default": "The client supplies licensed music or accepts a licensed library track chosen by the editor.",
+      "question": "Do you have a track in mind, and is it licensed for this use?",
+      "deliverable": "Music source and licence",
+      "settles": {
+        "any": [
+          "music",
+          "track",
+          "song",
+          "audio",
+          "score",
+          "sound ?track",
+          "licen[cs]e",
+          "royalty",
+          "copyright",
+          "epidemic sound",
+          "artlist"
+        ]
+      }
+    },
+    {
+      "id": "B8",
+      "section": "B",
+      "decision": "Subtitles and on-screen text",
+      "default": "Burned-in subtitles in the client's language, reviewed once by the client.",
+      "question": "Do you want subtitles, and in which language?",
+      "deliverable": "Subtitle decision and language",
+      "settles": {
+        "any": [
+          "subtitle",
+          "subtitles",
+          "captions?",
+          "srt",
+          "on[- ]screen text",
+          "text on screen",
+          "kata"
+        ]
+      }
+    },
+    {
+      "id": "B9",
+      "section": "B",
+      "decision": "Graphics, animation and effects",
+      "default": "Cuts, colour and simple titles. Anything animated or designed is quoted separately.",
+      "question": "Do you want motion graphics, animated titles or effects, or just a clean cut?",
+      "deliverable": "Effects scope",
+      "settles": {
+        "any": [
+          "animation",
+          "animated",
+          "motion graphics",
+          "effects?",
+          "transition",
+          "zoom",
+          "lower third",
+          "title card",
+          "vfx",
+          "colour grad|color grad",
+          "clean cut"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Where it will be published",
+      "default": "One named platform, because each one changes the cut, the captions and the length.",
+      "question": "Which platform is this cut for?",
+      "deliverable": "Named platform",
+      "settles": {
+        "any": [
+          "youtube",
+          "instagram",
+          "reels?",
+          "tiktok",
+          "linkedin",
+          "facebook",
+          "website",
+          "tv",
+          "screening",
+          "whatsapp",
+          "ads?\\b"
+        ]
+      }
+    },
+    {
+      "id": "C11",
+      "section": "C",
+      "decision": "Aspect ratio and how many versions",
+      "default": "One landscape master, with vertical and square versions quoted separately.",
+      "question": "Do you need one version, or the same video in vertical and square as well?",
+      "deliverable": "Ratios and version count",
+      "settles": {
+        "any": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:5",
+          "vertical",
+          "horizontal",
+          "square",
+          "landscape",
+          "portrait",
+          "aspect"
+        ]
+      }
+    },
+    {
+      "id": "C12",
+      "section": "C",
+      "decision": "When the first cut is due",
+      "default": "A named date for the first cut, agreed before the edit starts.",
+      "question": "When do you need the first cut in front of you?",
+      "deliverable": "Date for the first cut",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|hour|hours)\\b",
+          "tomorrow",
+          "tonight",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "this weekend",
+          "next week"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range for the edit, agreed before any cutting starts.",
+      "question": "What is your budget for the edit?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per video",
+          "per month",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds of changes on the first cut. Further rounds are quoted.",
+      "question": "How many rounds of changes should I plan for?",
+      "deliverable": "Round count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:round|rounds|revision|revisions|version|versions)\\b",
+          "revisions?",
+          "changes"
+        ]
+      }
+    },
+    {
+      "id": "D15",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Nothing beyond cutting the footage supplied. Shooting, scripting and design are separate.",
+      "question": "Is there anything you expect that is not in the footage or the edit?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the edit",
+          "no (?:shoot|script|design)"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "Who owns the final file and the project file",
+      "default": "The client gets the finished video. The project file stays with the editor unless bought.",
+      "question": "Do you want the project file as well, or just the finished video?",
+      "deliverable": "Handover terms",
+      "settles": {
+        "any": [
+          "project file",
+          "source file",
+          "premiere",
+          "final cut",
+          "davinci",
+          "after effects",
+          "raw file",
+          "finished video",
+          "final file"
+        ]
+      }
+    },
+    {
+      "id": "E17",
+      "section": "E",
+      "decision": "What happens if footage arrives late or is unusable",
+      "default": "The delivery date moves by the same number of days the footage is late.",
+      "question": "What should happen to the deadline if the footage reaches me late?",
+      "deliverable": "Late-footage rule",
+      "settles": {
+        "any": [
+          "if (?:the )?footage",
+          "late",
+          "delay",
+          "delayed",
+          "reshoot",
+          "unusable"
+        ]
+      }
+    },
+    {
+      "id": "F18",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "The client approves the final cut in writing, and the file is delivered in the agreed format.",
+      "question": "How will we agree the video is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "publish",
+          "upload",
+          "deliver"
+        ]
+      }
+    }
+  ]
+}

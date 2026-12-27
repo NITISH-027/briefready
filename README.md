@@ -81,21 +81,37 @@ Vercel variant (optional, and not needed): the front end is a static bundle in `
 
 ## How the status engine works
 
-The model returns two things per checklist item: a **span** and a **vague** flag. It never returns a status. Code decides, in `api/status_engine.py`:
+The model returns two things per checklist item: a **span** and a **vague** flag. It never returns a status. Code decides, in `api/status_engine.py`, and it asks two questions in this order.
+
+**1. Does the wording leave the answer open?** That is a question about the shape of the sentence, so it is answered by named rules, not by a bag of words:
+
+| rule | what it catches | example |
+| --- | --- | --- |
+| alternative | two answers offered for one slot | `3 or 4 pages` |
+| approximate | a quantity or date given approximately | `around 50,000` |
+| open count | a count with nothing enumerated behind it | `a few pages` |
+| soft value | a condition attached to a stated value | `within 3 weeks if possible` |
+| quality only | a judgement with no object named | `modern`, `load fast` |
+
+A span that names something - a number, a list, a proper noun, an object, an action the client asked for - is not vague, whatever a politeness word in the same sentence suggests. `it would be great if you can add a blog section` is a request for a blog section, so it is Confirmed. `within 3 weeks if possible` stays Unclear, because the condition is attached to the value.
+
+**2. Do the client's words settle *this* decision?** That is a question about the decision, so it is answered by the decision's own `settles` block in the checklist file. A span can be perfectly specific and still not answer the question it was found for: `get a website built for my business` is concrete, and it still does not say what the business sells. Such a row is Unclear, not Confirmed. An item with no `settles` block keeps the old behaviour, so the three checklists that have not been given one still work unchanged.
 
 ```python
-def status_for(source_text, span, vague_flag):
+def decide(source_text, span, vague_flag, item):
     offsets = find_span(source_text, span)
     if offsets is None:
         return "Missing"      # no quote in hand, no claim made
     matched = source_text[offsets[0]:offsets[1]]
-    if vague_flag or is_vague(matched):
+    if vague_flag or is_vague(matched, sentence):
         return "Unclear"      # their own word, not defined yet
-    return "Confirmed"        # a real span, specific enough to build
+    if not settles(matched, sentence, item.get("settles")):
+        return "Unclear"      # specific words, wrong decision
+    return "Confirmed"        # their words, and they answer the question
 ```
 
 - **Span check.** Exact match first, then case-insensitive, then whitespace-tolerant: the source and the span are normalised (case folded, whitespace runs collapsed) with an index map back to the original, so a quote that crosses a line break still matches and the highlight still points at the client's own characters. A span that is not found is discarded and the row falls to Missing. A span longer than 400 characters is not a quote, it is the whole message, so it is discarded too.
-- **Vagueness.** The model's flag, OR the trained classifier in `api/vagueness.py` reading the span, OR, when the classifier abstains, the fixed lexicon in code for words that name an intention without settling a decision (`modern`, `quickly`, `budget friendly`, `nice`, `some`, ...) plus a pattern for numeric alternatives (`3 or 4 pages`). None of them sees anything but the span, so a model that thinks "modern" is specific cannot make the row Confirmed. Each row reports which signal decided it.
+- **The classifier and the lexicon** in `api/vagueness.py` are still here, but they now answer only for a span with no substance at all - a span made entirely of generic words. Neither of them can knock down a sentence that states what the client wants, and neither can raise one. Each row reports which rule decided it.
 - **All Missing guard.** If every row comes back Missing the run is marked suspect: the review says the run looks wrong and offers a retry instead of presenting a full page of Missing as an answer.
 
 Every discarded span is returned to the interface and shown as a note, which is where the failure list below comes from.
@@ -112,10 +128,13 @@ download.
 - **Held-out score:** 73 of 82 held-out phrases, **89.0% accuracy** (vague recall
   97.5%, 19% of specific phrases wrongly called vague), on a stratified 60/20/20
   split with seed `20261222`.
-- **Where it sits:** exactly where the lexicon sat. `vague_signal()` asks the
-  classifier first and falls back to the lexicon when the weights file is
-  missing or the span is one the model has no evidence about. The three statuses
-  work with the file deleted, and a test proves it.
+- **Where it sits:** behind the named rules, beside the lexicon. `vague_signal()`
+  asks the classifier only for a span the rules could not read - one that names
+  nothing - and falls back to the lexicon when the weights file is missing or the
+  span is one the model has no evidence about. It is one opinion among several,
+  never the first word: a classifier that calls a named thing vague can no longer
+  knock it down. The three statuses work with the file deleted, and a test proves
+  it.
 - **Retrain:** `python scripts/train_classifier.py`, standard library only,
   deterministic.
 

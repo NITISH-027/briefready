@@ -1,0 +1,317 @@
+{
+  "source": "the freelancer sheet, all 52 briefs, unlabelled",
+  "briefs": [
+    {
+      "id": "BR-001",
+      "category": "Web Design",
+      "note": "Web Design · Restaurant website redesign",
+      "text": "Hey, we run a small family restaurant and our current website looks very old. Need a modern website with menu, photos, location, opening hours and a way for people to book tables. We like the style of premium cafe websites. We don't have professional photos yet. It should work nicely on mobile. Can you finish before our new branch opens in three weeks?"
+    },
+    {
+      "id": "BR-002",
+      "category": "E-commerce",
+      "note": "E-commerce · Shopify store for handmade candles",
+      "text": "I sell handmade candles on Instagram and want to start selling through a website. Around 18 products initially. Need product variants for size and fragrance, discount codes, payment gateway, shipping integration and order emails. I should be able to add products myself. Budget is 12k including everything and I need it live in 5 days."
+    },
+    {
+      "id": "BR-003",
+      "category": "Mobile App",
+      "note": "Mobile App · Food delivery app MVP",
+      "text": "We need an app like Swiggy but only for our town. Customer app, restaurant panel, delivery partner app and admin dashboard. Need live tracking, wallet, coupons, ratings and online payments. We have no designs or backend. Investor meeting is next month. Let us know fixed cost."
+    },
+    {
+      "id": "BR-004",
+      "category": "Branding",
+      "note": "Branding · Logo and mini brand identity",
+      "text": "Need a logo for my new organic skincare brand. Something clean, earthy but premium. Please give 3 concepts, unlimited revisions, logo files, packaging design, Instagram templates and a brand book. I can pay 2,000 because this is just starting."
+    },
+    {
+      "id": "BR-005",
+      "category": "Landing Page",
+      "note": "Landing Page · SaaS waitlist landing page",
+      "text": "We are launching a small AI tool and need one landing page with hero, features, pricing teaser, FAQ, testimonials (we don't have testimonials yet), waitlist form and email capture. We have copy in a Google Doc. Please use our existing Figma colours. Need analytics too."
+    },
+    {
+      "id": "BR-006",
+      "category": "WordPress",
+      "note": "WordPress · Coaching institute website",
+      "text": "Our coaching centre needs a website with courses, faculty profiles, student testimonials, enquiry form and results page. We want to update results every month. Also add student login where they can see attendance and marks. We already have WordPress hosting."
+    },
+    {
+      "id": "BR-007",
+      "category": "Automation",
+      "note": "Automation · Lead capture automation",
+      "text": "Every day we receive leads from website forms, Instagram and WhatsApp. Someone manually copies them into Google Sheets and follows up. Can you automate this and send an alert to our sales group? We use HubSpot free but nobody configured it properly."
+    },
+    {
+      "id": "BR-008",
+      "category": "UI/UX",
+      "note": "UI/UX · Figma redesign for fintech dashboard",
+      "text": "We have an existing dashboard with 14 screens. It feels cluttered and users are struggling to find reports. Need a full redesign in Figma, responsive desktop and tablet, components and clickable prototype. Please don't change the existing brand colours. Developer will implement separately."
+    },
+    {
+      "id": "BR-009",
+      "category": "SEO",
+      "note": "SEO · Local SEO for dental clinic",
+      "text": "We are a dental clinic in Chennai. Want to rank first on Google for dentist near me and all dental treatment keywords. We need 100% guarantee within 30 days. Website is already live. Include Google Business Profile, blogs and backlinks."
+    },
+    {
+      "id": "BR-010",
+      "category": "Video Editing",
+      "note": "Video Editing · YouTube editing package",
+      "text": "I make tech videos. Need someone to edit 12 videos every month, each around 20 to 30 minutes. Add subtitles, memes, zooms, b-roll, sound effects and thumbnail. I will send raw footage whenever ready. Payment 500 per video. Need 24-hour turnaround."
+    },
+    {
+      "id": "BR-011",
+      "category": "Web Development",
+      "note": "Web Development · Portfolio website for architect",
+      "text": "I am an architect and need a premium portfolio site. About 25 projects with image galleries, project details, about page and contact form. I want subtle animations, not too much movement. I will provide text but images are scattered across Drive folders."
+    },
+    {
+      "id": "BR-012",
+      "category": "E-commerce",
+      "note": "E-commerce · WooCommerce migration",
+      "text": "Our current store is on an old platform and has 600 products. Need migration to WooCommerce with customer accounts, order history, product variants, SEO URLs and payment integration. We cannot afford downtime. Please migrate everything without losing Google rankings."
+    },
+    {
+      "id": "BR-013",
+      "category": "Graphic Design",
+      "note": "Graphic Design · Social media creatives",
+      "text": "Need 30 Instagram posts for a real estate page. We will send property photos and details. Need different templates but same brand style. Include 10 reels covers and 5 story designs also. One round of changes per post. Can you deliver all by Monday?"
+    },
+    {
+      "id": "BR-014",
+      "category": "AI Integration",
+      "note": "AI Integration · Website chatbot",
+      "text": "We want an AI chatbot on our website that answers questions from our PDF product catalogue and company policies. It should not make up answers. If it doesn't know, it should collect the visitor's phone number. Need admin to upload new PDFs."
+    },
+    {
+      "id": "BR-015",
+      "category": "Mobile App",
+      "note": "Mobile App · Gym membership app",
+      "text": "Need Android app for our gym. Members can view plans, renew membership, book trainer slots and see workout plans. Admin should add members and mark payments. We don't need iOS now. We have an Excel sheet of members."
+    },
+    {
+      "id": "BR-016",
+      "category": "Web Development",
+      "note": "Web Development · Website bug fixes",
+      "text": "My website is broken on mobile. Header overlaps, buttons don't work and contact form sends nothing. It was built by another developer. I need these fixed quickly. I don't have source documentation but can share hosting login."
+    },
+    {
+      "id": "BR-017",
+      "category": "Copywriting",
+      "note": "Copywriting · Website copy for consulting firm",
+      "text": "We need content for 8 website pages. We help manufacturing companies improve operations. Make it sound authoritative but friendly. We have a brochure and some old website content. Include SEO keywords. We need two versions for each page so we can choose."
+    },
+    {
+      "id": "BR-018",
+      "category": "Automation",
+      "note": "Automation · Invoice processing workflow",
+      "text": "Our accounts team receives invoices as PDF attachments. Need automation to extract vendor, invoice number, date, GST and total, then add rows to Excel and flag duplicates. Some invoices are scanned. We use Outlook and OneDrive."
+    },
+    {
+      "id": "BR-019",
+      "category": "Branding",
+      "note": "Branding · Complete rebrand for a startup",
+      "text": "We are changing our company name and need a complete new identity. Logo, typography, colour palette, pitch deck, website, app icon, social templates, stationery and launch campaign. We need to announce it in 10 days. No name has been finalised."
+    },
+    {
+      "id": "BR-020",
+      "category": "Web Design",
+      "note": "Web Design · Real estate listing website",
+      "text": "Need a property listing website where agents can upload properties, users can filter by location and price, and buyers can contact agents. Add map view and save favourites. We want it similar to 99acres but simpler. Start with 100 listings."
+    },
+    {
+      "id": "BR-021",
+      "category": "Data",
+      "note": "Data · Sales dashboard",
+      "text": "We have sales data in three Excel files every month. Need a dashboard showing revenue, region performance, top products, monthly growth and sales rep performance. It should refresh when we upload new files. Management wants PDF export."
+    },
+    {
+      "id": "BR-022",
+      "category": "Web Development",
+      "note": "Web Development · Event registration website",
+      "text": "We are organising a college symposium. Need event list, registration form, team registration, payment, QR ticket and admin export. Some events have limited seats. Registration opens next Friday. We expect 1,500 students."
+    },
+    {
+      "id": "BR-023",
+      "category": "Mobile App",
+      "note": "Mobile App · Medication reminder app concept",
+      "text": "I have an idea for an app that reminds elderly people to take medicines. Need reminders, caregiver notifications, medicine schedule and simple large-text UI. Maybe add AI to read prescriptions from photos. I want a prototype to show an investor."
+    },
+    {
+      "id": "BR-024",
+      "category": "Email Marketing",
+      "note": "Email Marketing · Welcome email sequence",
+      "text": "We have a new online course. Need 7 welcome and nurture emails, designed in Mailchimp, with automation after signup. Copy should be persuasive but not too salesy. We have 2,000 subscribers from an old list but haven't emailed them for a year."
+    },
+    {
+      "id": "BR-025",
+      "category": "Web Design",
+      "note": "Web Design · NGO donation website",
+      "text": "We are a small NGO working with rural students. Need a website explaining our work, donation page, volunteer form, impact stories and annual reports. Donors should get an automatic receipt. We have a tight budget and can provide content slowly."
+    },
+    {
+      "id": "BR-026",
+      "category": "Cybersecurity",
+      "note": "Cybersecurity · Website security review",
+      "text": "Our WordPress site was hacked last month. We restored a backup but want a security audit, malware check, plugin review, hardening and a short report. Please guarantee it won't be hacked again. We can share admin access."
+    },
+    {
+      "id": "BR-027",
+      "category": "Photography",
+      "note": "Photography · Product photography",
+      "text": "Need photos for 40 jewellery products. White background images plus 2 lifestyle shots per product. We can courier products. Need edited images for website and Instagram. Please include model photos also if possible."
+    },
+    {
+      "id": "BR-028",
+      "category": "Web Development",
+      "note": "Web Development · Membership website",
+      "text": "We run a paid community. Need monthly and annual subscriptions, member-only resources, discussion area, profile page and admin controls. Existing members are in a spreadsheet. We want Stripe but most customers are in India."
+    },
+    {
+      "id": "BR-029",
+      "category": "AI Integration",
+      "note": "AI Integration · AI customer support assistant",
+      "text": "We get 200 support messages daily. Want AI to answer common questions using our help centre and create a ticket if confidence is low. We use Freshdesk. It should support English and Tamil. Need human handoff."
+    },
+    {
+      "id": "BR-030",
+      "category": "Web Design",
+      "note": "Web Design · Personal trainer website",
+      "text": "I am a fitness coach. Need a one-page site with my story, packages, client transformations, testimonials and WhatsApp booking. I don't have a logo. Can you also write the content? I need it by this weekend because I am running ads."
+    },
+    {
+      "id": "BR-031",
+      "category": "Automation",
+      "note": "Automation · WhatsApp order notifications",
+      "text": "We receive orders through a form and want customers to get WhatsApp updates when order is confirmed, packed and shipped. Admin should update status from a simple dashboard. We currently use a personal WhatsApp number."
+    },
+    {
+      "id": "BR-032",
+      "category": "Software",
+      "note": "Software · Internal employee leave tracker",
+      "text": "Need a simple internal tool for 35 employees. Employees request leave, managers approve or reject, HR sees calendar and balances. Current leave balances are in Excel. Login should use company Google accounts."
+    },
+    {
+      "id": "BR-033",
+      "category": "Print Design",
+      "note": "Print Design · Restaurant menu redesign",
+      "text": "Our menu is 8 pages and looks crowded. Need a fresh design for print and a QR version. Keep all existing dishes and prices. We may add 10 new dishes next week. Printer has specific bleed requirements but I don't know them."
+    },
+    {
+      "id": "BR-034",
+      "category": "E-commerce",
+      "note": "E-commerce · Subscription snack box store",
+      "text": "We sell healthy snack boxes. Customers should subscribe weekly or monthly, pause deliveries, change address and manage payment. Need inventory tracking and delivery slots. We have 6 products and use Razorpay today."
+    },
+    {
+      "id": "BR-035",
+      "category": "Web Development",
+      "note": "Web Development · School website and parent portal",
+      "text": "School website needs admission information, notices, gallery, staff details and contact forms. Also parents should log in to view attendance, fee status and exam marks. We have an existing ERP but it is outdated."
+    },
+    {
+      "id": "BR-036",
+      "category": "UX Research",
+      "note": "UX Research · Usability testing",
+      "text": "We have a travel booking app with 20 screens. Need 8 users to test booking flow and report where they get confused. We want recordings, findings and prioritised recommendations. We can provide the app build but not recruit users."
+    },
+    {
+      "id": "BR-037",
+      "category": "Performance",
+      "note": "Performance · Website speed optimisation",
+      "text": "Our WordPress website takes 8 seconds to load. Need it under 2 seconds on mobile. Don't redesign anything. We use many plugins and a cheap shared hosting plan. Please make the score 100 on PageSpeed."
+    },
+    {
+      "id": "BR-038",
+      "category": "Web Development",
+      "note": "Web Development · Booking system for salon",
+      "text": "Need customers to book services and choose staff member, date and time. Admin can block slots and manage services. Send reminders by SMS. We have 4 staff and 2 branches. Existing site is on Wix."
+    },
+    {
+      "id": "BR-039",
+      "category": "Presentation Design",
+      "note": "Presentation Design · Investor pitch deck",
+      "text": "We need a 12-slide pitch deck for our climate-tech startup. We have a rough 30-page document and some financial projections. Make it visually impressive and investor-ready. We pitch in 48 hours. Please also verify our market size numbers."
+    },
+    {
+      "id": "BR-040",
+      "category": "Content",
+      "note": "Content · Technical blog writing",
+      "text": "Need 8 technical blogs per month, around 2,000 words each, on cloud security. Must be original, SEO optimised and technically accurate. We want to pay per article after approval. No detailed briefs will be provided."
+    },
+    {
+      "id": "BR-041",
+      "category": "Integration",
+      "note": "Integration · CRM and accounting integration",
+      "text": "We use Zoho CRM and Tally. Sales team enters customer details twice. Want customer and invoice information synced automatically. Some fields differ between systems. Need a daily error report and retry option."
+    },
+    {
+      "id": "BR-042",
+      "category": "Web Design",
+      "note": "Web Design · Wedding photography website",
+      "text": "Need a luxury website to showcase wedding work. Gallery should load fast, have password-protected client albums and enquiry form. We have 300GB of photos and videos. I want the site to feel emotional and cinematic."
+    },
+    {
+      "id": "BR-043",
+      "category": "App Development",
+      "note": "App Development · Delivery driver app enhancement",
+      "text": "We already have a driver app. Need offline mode because drivers lose network in some areas. It should save delivery status and sync later. Also add proof-of-delivery photo. Source code is available but previous developer left."
+    },
+    {
+      "id": "BR-044",
+      "category": "Analytics",
+      "note": "Analytics · Marketing attribution report",
+      "text": "We run ads on Google and Meta. Need one report combining spend, leads, cost per lead and sales. Data currently sits in two ad accounts and a CRM. Leadership wants weekly email summaries."
+    },
+    {
+      "id": "BR-045",
+      "category": "Web Development",
+      "note": "Web Development · Multilingual tourism website",
+      "text": "Need a tourism website in English, Hindi and Tamil. Pages for 30 destinations, itineraries, booking enquiry and blog. We will translate content ourselves. Need language switcher and SEO for each language."
+    },
+    {
+      "id": "BR-046",
+      "category": "Automation",
+      "note": "Automation · Document approval workflow",
+      "text": "Our company approves purchase requests over email. Need a form, manager approval, finance approval above 50,000, status tracking and audit history. Notifications should go to Teams. We use Microsoft 365."
+    },
+    {
+      "id": "BR-047",
+      "category": "Web Development",
+      "note": "Web Development · Marketplace for tutors",
+      "text": "Build a platform where tutors create profiles, students search by subject and book sessions. Need reviews, chat and payment. We want to take 10% commission. Start with Chennai only but expand later."
+    },
+    {
+      "id": "BR-048",
+      "category": "Maintenance",
+      "note": "Maintenance · Monthly website maintenance",
+      "text": "Need someone to keep our website updated, fix bugs, update plugins, take backups and make small content changes. We don't know how many requests per month. Sometimes urgent changes come at night. Quote a monthly price."
+    },
+    {
+      "id": "BR-049",
+      "category": "AI / Data",
+      "note": "AI / Data · Customer feedback analysis",
+      "text": "We have 12,000 customer reviews in CSV files. Need sentiment analysis, common complaint themes, product-level summaries and a dashboard. Some reviews are in Tamil and English. We need the output by next week."
+    },
+    {
+      "id": "BR-050",
+      "category": "Web Design",
+      "note": "Web Design · Nonprofit campaign microsite",
+      "text": "We are launching a fundraising campaign for 30 days. Need a campaign page, progress counter, donation link, volunteer signup and share buttons. It may receive traffic from influencers. We need to launch tomorrow."
+    },
+    {
+      "id": "BR-051",
+      "category": "Software",
+      "note": "Software · Inventory management tool",
+      "text": "Small warehouse with 2,000 SKUs. Need stock in/out, low-stock alerts, barcode scanning, supplier records and monthly reports. Three staff will use tablets. We currently track everything in notebooks."
+    },
+    {
+      "id": "BR-052",
+      "category": "Web Development",
+      "note": "Web Development · Clone an existing competitor site",
+      "text": "I want a website exactly like our competitor, same layout, same text and same images, but with our logo and company name. They have a calculator and customer portal too. Can you copy it quickly?"
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "id": "graphic_design",
+  "label": "Graphic design",
+  "description": "Social creatives, templates and one-off graphics.",
+  "order": 7,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The design and the ask"
+    },
+    {
+      "id": "B",
+      "title": "What goes on it"
+    },
+    {
+      "id": "C",
+      "title": "Formats and delivery"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Handover"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the design is for",
+      "default": "One named purpose and platform for the set, agreed before design starts.",
+      "question": "What are these designs for, and where will they be posted?",
+      "deliverable": "Named purpose",
+      "settles": {
+        "any": [
+          "instagram",
+          "facebook",
+          "linkedin",
+          "post",
+          "posts",
+          "story",
+          "stories",
+          "reel",
+          "ad\\b|ads\\b",
+          "poster",
+          "banner",
+          "flyer",
+          "creative",
+          "social"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Who it is for",
+      "default": "One named audience, from the client's own words.",
+      "question": "Who should these speak to?",
+      "deliverable": "One-line audience",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "Which brand assets are supplied",
+      "default": "Logo, colours and fonts supplied by the client before design starts.",
+      "question": "Do you have the logo, colours and fonts I should use?",
+      "deliverable": "Brand assets in hand",
+      "settles": {
+        "any": [
+          "logo",
+          "colou?rs?",
+          "fonts?",
+          "brand",
+          "assets",
+          "guidelines",
+          "hex",
+          "#[0-9a-f]{3,6}"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "The style or reference",
+      "default": "One named reference or a described look, agreed before design starts.",
+      "question": "Is there a design you like the look of?",
+      "deliverable": "Style reference",
+      "settles": {
+        "any": [
+          "like (?:this|that|these)",
+          "similar to",
+          "reference",
+          "inspo",
+          "style",
+          "template",
+          "https?://",
+          "\\bwww\\."
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "How many pieces, and at what sizes",
+      "default": "A named count of pieces and their sizes, agreed before design starts.",
+      "question": "How many pieces do you need, and at which sizes?",
+      "deliverable": "Piece count and sizes",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:post|posts|creative|creatives|design|designs|image|images|banner|banners|slide|slides)\\b",
+          "1080",
+          "1:1",
+          "4:5",
+          "9:16",
+          "16:9",
+          "square",
+          "story",
+          "carousel"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "Who writes the copy on the design",
+      "default": "Copy supplied by the client. Writing it is quoted separately.",
+      "question": "Who is writing the words that go on these?",
+      "deliverable": "Copy source",
+      "settles": {
+        "any": [
+          "copy",
+          "text",
+          "caption",
+          "words",
+          "we(?:'ll| will) (?:send|give|provide)",
+          "i(?:'ll| will) (?:send|give|provide)",
+          "you write"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Who supplies the photos or imagery",
+      "default": "Photos supplied by the client, or chosen from a licensed library at cost.",
+      "question": "Where are the photos coming from?",
+      "deliverable": "Image source",
+      "settles": {
+        "any": [
+          "photo",
+          "photos",
+          "image",
+          "images",
+          "picture",
+          "pictures",
+          "stock",
+          "shoot",
+          "we(?:'ll| will) send",
+          "will send"
+        ]
+      }
+    },
+    {
+      "id": "B8",
+      "section": "B",
+      "decision": "Language and text length",
+      "default": "The language is named, and text is kept short enough to read on a phone.",
+      "question": "Which language, and roughly how much text per design?",
+      "deliverable": "Language and text length",
+      "settles": {
+        "any": [
+          "english",
+          "hindi",
+          "tamil",
+          "telugu",
+          "malayalam",
+          "kannada",
+          "bilingual",
+          "language",
+          "headline",
+          "short text",
+          "minimal text"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Which formats are delivered",
+      "default": "PNG and JPG for posting, with the editable source on request.",
+      "question": "Do you need the editable source files as well as the finished images?",
+      "deliverable": "Format list",
+      "settles": {
+        "any": [
+          "png",
+          "jpg",
+          "jpeg",
+          "psd",
+          "figma",
+          "canva",
+          "source file",
+          "editable",
+          "pdf",
+          "mp4"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Whether the copy and details are final",
+      "default": "All text and details confirmed before design, with late text changes quoted as extra rounds.",
+      "question": "Is the text final, or should I expect changes after the first draft?",
+      "deliverable": "Copy finality",
+      "settles": {
+        "any": [
+          "final",
+          "ready",
+          "draft",
+          "will send",
+          "text is",
+          "copy is",
+          "details"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range, agreed before design starts.",
+      "question": "What is your budget for this set?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per post",
+          "per design",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When it is needed",
+      "default": "A named date, agreed before design starts.",
+      "question": "When do you need these?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|hour|hours)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "tonight",
+          "next week"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds on the chosen direction. Further rounds are quoted.",
+      "question": "How many rounds of changes should I plan for?",
+      "deliverable": "Round count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:round|rounds|revision|revisions)\\b",
+          "revisions?",
+          "changes"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Design only. Posting, scheduling and ad setup are not included.",
+      "question": "Do you want me to post these too, or only design them?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the design",
+          "posting",
+          "schedule"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "Who owns the designs",
+      "default": "The client owns the finished designs on payment. Templates and source stay with the designer unless bought.",
+      "question": "Do you need the source files and full ownership, or the finished images only?",
+      "deliverable": "Ownership terms",
+      "settles": {
+        "any": [
+          "own",
+          "ownership",
+          "rights",
+          "copyright",
+          "licen[cs]e",
+          "source file",
+          "editable"
+        ]
+      }
+    },
+    {
+      "id": "F16",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "The client approves the final set in writing and the files are delivered in the agreed formats.",
+      "question": "How will we agree these are finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "handover",
+          "hand over"
+        ]
+      }
+    }
+  ]
+}

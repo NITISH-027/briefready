@@ -1,0 +1,382 @@
+{
+  "id": "seo",
+  "label": "SEO",
+  "description": "Search work: ranking, local search, technical fixes.",
+  "order": 10,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The site and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The target"
+    },
+    {
+      "id": "C",
+      "title": "The work"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Measurement and handover"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the site is and what it sells",
+      "default": "One line describing the business and its service, taken from the client's words.",
+      "question": "In one line, what do you sell, and where?",
+      "deliverable": "One-line business description",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Which site or pages the work applies to",
+      "default": "A named site address and the pages in scope, agreed before work starts.",
+      "question": "Which site is this, and which pages are in scope?",
+      "deliverable": "Site and page list",
+      "settles": {
+        "any": [
+          "https?://",
+          "\\bwww\\.",
+          "\\.(?:com|in|co|net|org|io)\\b",
+          "website",
+          "site",
+          "pages?",
+          "wordpress",
+          "shopify",
+          "wix"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "What they want to rank for",
+      "default": "A named list of search phrases, agreed before work starts.",
+      "question": "Which searches do you want to appear in?",
+      "deliverable": "Target queries",
+      "settles": {
+        "any": [
+          "keyword",
+          "rank",
+          "search",
+          "google",
+          "appear",
+          "show up",
+          "first page",
+          "top of",
+          "near me",
+          "queries?"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "The location or market they serve",
+      "default": "A named city or area, or an explicit statement that it is national.",
+      "question": "Which city or area do you serve?",
+      "deliverable": "Named market",
+      "settles": {
+        "any": [
+          "chennai",
+          "bangalore|bengaluru",
+          "mumbai",
+          "delhi",
+          "hyderabad",
+          "coimbatore",
+          "madurai",
+          "india",
+          "local",
+          "near me",
+          "city",
+          "area",
+          "nationwide",
+          "global"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "Who they are competing with",
+      "default": "Two or three named competitors, or an explicit statement that there are none known.",
+      "question": "Which two sites currently show up above you?",
+      "deliverable": "Named competitors",
+      "settles": {
+        "any": [
+          "competitor",
+          "competitors",
+          "compe(?:te|titor)",
+          "https?://",
+          "\\bwww\\.",
+          "others",
+          "no competitor"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "The current state of the site",
+      "default": "A named starting point: current traffic, ranking or a recent problem, measured not assumed.",
+      "question": "What does the site look like today: traffic, rankings, any penalty or drop?",
+      "deliverable": "Baseline measurement",
+      "settles": {
+        "any": [
+          "traffic",
+          "ranking",
+          "rank",
+          "drop",
+          "penal",
+          "hack",
+          "analytics",
+          "search console",
+          "not ranking",
+          "no traffic",
+          "zero"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Whether the site can be changed",
+      "default": "The client can give access to the site, or a developer is named who will make changes.",
+      "question": "Can I get access to change the site, or does a developer do that?",
+      "deliverable": "Change access",
+      "settles": {
+        "any": [
+          "access",
+          "admin",
+          "login",
+          "developer",
+          "ftp",
+          "cms",
+          "wordpress",
+          "i can",
+          "we can",
+          "give access"
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "On-page work included",
+      "default": "Titles, descriptions, headings and internal structure on the named pages.",
+      "question": "Do you want the page titles, descriptions and headings rewritten?",
+      "deliverable": "On-page scope",
+      "settles": {
+        "any": [
+          "on[- ]page",
+          "title",
+          "meta",
+          "description",
+          "heading",
+          "h1",
+          "content",
+          "internal link",
+          "structure",
+          "schema"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Technical work included",
+      "default": "Sitemap, indexing, speed and broken links checked and fixed where they are in the way.",
+      "question": "Do you want technical fixes: sitemap, indexing, speed, broken links?",
+      "deliverable": "Technical scope",
+      "settles": {
+        "any": [
+          "technical",
+          "sitemap",
+          "robots",
+          "index",
+          "indexing",
+          "speed",
+          "core web vitals",
+          "broken link",
+          "canonical",
+          "redirect",
+          "https",
+          "mobile friendly"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Whether new content is written",
+      "default": "Content is not written unless it is named here; writing is quoted per piece.",
+      "question": "Do you want new pages or articles written, or only the existing pages fixed?",
+      "deliverable": "Content decision",
+      "settles": {
+        "any": [
+          "content",
+          "blog",
+          "article",
+          "write",
+          "writing",
+          "new page",
+          "pages?",
+          "copy"
+        ]
+      }
+    },
+    {
+      "id": "C11",
+      "section": "C",
+      "decision": "Whether links are built",
+      "default": "No link buying. Any outreach or directory work is named separately.",
+      "question": "Do you expect backlinks as part of this?",
+      "deliverable": "Link policy",
+      "settles": {
+        "any": [
+          "backlink",
+          "link build",
+          "links",
+          "directory",
+          "outreach",
+          "guest post",
+          "citation"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range, per month or in total, agreed before work starts.",
+      "question": "What is your budget, monthly or for the whole job?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per month",
+          "monthly",
+          "retainer",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "How long the work runs",
+      "default": "A named duration in months, because ranking work is measured over months, not weeks.",
+      "question": "How long do you want this to run?",
+      "deliverable": "Duration",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:month|months|week|weeks|year)\\b",
+          "monthly",
+          "per month",
+          "retainer",
+          "ongoing",
+          "three months",
+          "six months"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Ranking position is not guaranteed. Advertising, design and development are separate.",
+      "question": "Is there anything here you expect that is not search work?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "guarantee",
+          "ads?\\b",
+          "design",
+          "development"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "How results are measured and reported",
+      "default": "A monthly report naming the queries tracked, the positions and the traffic, from a named tool.",
+      "question": "Which tool holds the data, and how often do you want a report?",
+      "deliverable": "Measurement and reporting",
+      "settles": {
+        "any": [
+          "report",
+          "analytics",
+          "search console",
+          "ahrefs",
+          "semrush",
+          "ranking",
+          "positions",
+          "monthly",
+          "track",
+          "measure"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "What happens if the rankings do not move",
+      "default": "The work continues for the agreed period and the report says what changed and what did not. No refund is offered for position.",
+      "question": "What should happen if nothing moves in the first two months?",
+      "deliverable": "No-result rule",
+      "settles": {
+        "any": [
+          "if (?:it|nothing|rankings)",
+          "no result",
+          "doesn't work",
+          "does not work",
+          "refund",
+          "guarantee"
+        ]
+      }
+    },
+    {
+      "id": "F17",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "The agreed pages are optimised, the report is delivered, and the client confirms in writing.",
+      "question": "How will we agree this work is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "report",
+          "handover"
+        ]
+      }
+    }
+  ]
+}

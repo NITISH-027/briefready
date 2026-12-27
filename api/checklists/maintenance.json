@@ -1,0 +1,330 @@
+{
+  "id": "maintenance",
+  "label": "Maintenance",
+  "description": "Ongoing upkeep on a site or app someone else built.",
+  "order": 16,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The site and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The work"
+    },
+    {
+      "id": "C",
+      "title": "Response and access"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Handover"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What is being maintained",
+      "default": "A named site or app, with the address, agreed before the retainer starts.",
+      "question": "Which site or app is this, and who built it?",
+      "deliverable": "Named system",
+      "settles": {
+        "any": [
+          "website",
+          "site",
+          "app",
+          "store",
+          "wordpress",
+          "shopify",
+          "https?://",
+          "\\bwww\\.",
+          "built by"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "What breaks, and how often",
+      "default": "A named list of the recurring problems, from the client's own experience.",
+      "question": "What tends to go wrong, and how often?",
+      "deliverable": "Known problems",
+      "settles": {
+        "any": [
+          "break",
+          "breaks",
+          "broken",
+          "bug",
+          "bugs",
+          "crash",
+          "down",
+          "slow",
+          "error",
+          "plugin",
+          "update"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "Who has access today",
+      "default": "Named access to hosting, the admin panel and the code, held by the client.",
+      "question": "Who has the logins now, and can I have them?",
+      "deliverable": "Access holders",
+      "settles": {
+        "any": [
+          "access",
+          "login",
+          "admin",
+          "cpanel",
+          "hosting",
+          "developer",
+          "agency",
+          "i have",
+          "we have",
+          "no one"
+        ]
+      }
+    },
+    {
+      "id": "B4",
+      "section": "B",
+      "decision": "What the retainer includes",
+      "default": "A named list of what is covered, and what is quoted separately.",
+      "question": "What do you want covered: updates, backups, fixes, small changes?",
+      "deliverable": "Covered list",
+      "settles": {
+        "any": [
+          "update",
+          "updates",
+          "backup",
+          "backups",
+          "fix",
+          "bug",
+          "change",
+          "content",
+          "plugin",
+          "security",
+          "monitor"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "How much work is included each month",
+      "default": "A named number of hours or requests per month, agreed before the retainer starts.",
+      "question": "How many hours or requests a month do you expect?",
+      "deliverable": "Monthly allowance",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:hour|hours|hrs|request|requests|change|changes)\\b",
+          "per month",
+          "monthly",
+          "unlimited",
+          "as needed"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "Whether updates and backups are included",
+      "default": "Core, plugin and theme updates applied monthly, with a backup taken before each one.",
+      "question": "Should I update plugins and take backups as part of this?",
+      "deliverable": "Updates and backups",
+      "settles": {
+        "any": [
+          "update",
+          "updates",
+          "plugin",
+          "plugins",
+          "theme",
+          "backup",
+          "backups",
+          "restore",
+          "core"
+        ]
+      }
+    },
+    {
+      "id": "C7",
+      "section": "C",
+      "decision": "How fast a problem must be answered",
+      "default": "A named response time for urgent problems, and a named one for everything else.",
+      "question": "If the site goes down, how fast do you need an answer?",
+      "deliverable": "Response time",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:hour|hours|hrs|day|days)\\b",
+          "within",
+          "urgent",
+          "asap",
+          "immediately",
+          "same day",
+          "response time"
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "How often work is reported",
+      "default": "A short written note each month: what changed, what broke, what was spent.",
+      "question": "Do you want a monthly note of what was done?",
+      "deliverable": "Reporting cadence",
+      "settles": {
+        "any": [
+          "report",
+          "monthly",
+          "weekly",
+          "note",
+          "summary",
+          "log",
+          "update me"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Who is contacted in an emergency",
+      "default": "One named contact, with a phone number, for anything that takes the site down.",
+      "question": "Who do I call if the site goes down at night?",
+      "deliverable": "Emergency contact",
+      "settles": {
+        "any": [
+          "contact",
+          "call",
+          "phone",
+          "whatsapp",
+          "emergency",
+          "number",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "D10",
+      "section": "D",
+      "decision": "The monthly fee",
+      "default": "One stated monthly figure, agreed before the retainer starts.",
+      "question": "What should the monthly fee be?",
+      "deliverable": "Monthly fee",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per month",
+          "monthly",
+          "fee",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "How long the arrangement runs",
+      "default": "A named minimum term and notice period, agreed before the retainer starts.",
+      "question": "How long should this run, and how much notice to stop?",
+      "deliverable": "Term and notice",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:month|months|year)\\b",
+          "notice",
+          "cancel",
+          "ongoing",
+          "month to month",
+          "minimum"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "What happens to unused hours",
+      "default": "Unused hours do not roll over. Extra work is quoted before it starts.",
+      "question": "Should unused hours carry into the next month?",
+      "deliverable": "Rollover rule",
+      "settles": {
+        "any": [
+          "roll over",
+          "rollover",
+          "carry",
+          "unused",
+          "extra",
+          "overtime",
+          "additional"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "New features, redesigns and hosting costs are separate.",
+      "question": "Is there anything here you expect that is a new build rather than upkeep?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "new feature",
+          "redesign",
+          "hosting cost"
+        ]
+      }
+    },
+    {
+      "id": "E14",
+      "section": "E",
+      "decision": "What happens at handover if the arrangement ends",
+      "default": "Access, backups and documentation are handed back in a working state within fourteen days.",
+      "question": "If we stop, what should you get back from me?",
+      "deliverable": "Exit terms",
+      "settles": {
+        "any": [
+          "handover",
+          "hand over",
+          "hand back",
+          "if we stop",
+          "end",
+          "exit",
+          "leave",
+          "give back"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "What counts as done",
+      "default": "The month's work is reported and the client confirms the arrangement is working.",
+      "question": "How will we agree the arrangement is working?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "report",
+          "sign ?off",
+          "review",
+          "check in",
+          "confirm"
+        ]
+      }
+    }
+  ]
+}

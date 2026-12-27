@@ -51,11 +51,26 @@ def load_set(path: Path) -> dict:
     return data
 
 
+def items_for(request: dict, data: dict) -> list[str]:
+    """The checklist items this request is scored against.
+
+    A set written against one checklist carries `items` at the top. A set that
+    mixes checklists, because real client work is not all one kind, carries
+    `items` on each request instead, and this is where the two are reconciled.
+    """
+    return list(request.get("items") or data.get("items") or [])
+
+
+def type_for(request: dict, data: dict, override: str | None = None) -> str:
+    """The checklist this request runs against, most specific source first."""
+    return override or request.get("project_type") or data.get("project_type") or "website"
+
+
 def validate_set(data: dict) -> list[str]:
-    """Every request must label every checklist item, with one of the three words."""
+    """Every request must label every item of its own checklist, in three words."""
     problems: list[str] = []
     items = data.get("items") or []
-    if not items:
+    if not items and not any((request.get("items") for request in data.get("requests") or [])):
         problems.append("the set names no checklist items")
     requests = data.get("requests") or []
     if not requests:
@@ -68,9 +83,12 @@ def validate_set(data: dict) -> list[str]:
         seen_ids.add(rid)
         if not str(request.get("text", "")).strip():
             problems.append(f"{rid} has no text")
+        request_items = items_for(request, data)
+        if not request_items:
+            problems.append(f"{rid} names no checklist items")
         labels = request.get("labels") or {}
-        missing = [item for item in items if item not in labels]
-        extra = [key for key in labels if key not in items]
+        missing = [item for item in request_items if item not in labels]
+        extra = [key for key in labels if key not in request_items]
         if missing:
             problems.append(f"{rid} is missing labels for {', '.join(missing)}")
         if extra:
@@ -111,7 +129,7 @@ def statuses_from_run(payload: dict) -> dict[str, str]:
 # --------------------------------------------------------------------------
 # comparing
 # --------------------------------------------------------------------------
-def compare(request: dict, system: dict[str, str], items: list[str]) -> dict:
+def compare(request: dict, system: dict[str, str], items: list[str], project_type: str | None = None) -> dict:
     rows = []
     for item in items:
         hand = request["labels"][item]
@@ -125,6 +143,7 @@ def compare(request: dict, system: dict[str, str], items: list[str]) -> dict:
     agree = sum(1 for row in rows if row["agree"])
     return {
         "id": request["id"],
+        "project_type": project_type,
         "agree": agree,
         "total": len(rows),
         "rows": rows,
@@ -136,19 +155,30 @@ def summarise(results: list[dict], items: list[str]) -> dict:
     """Overall and per-item agreement, plus the disagreement list."""
     total_agree = sum(result["agree"] for result in results)
     total_rows = sum(result["total"] for result in results)
+    # A set can mix checklists, and the same item id means different decisions
+    # in each, so an item is counted per checklist rather than across all of them.
     per_item = []
     for item in items:
-        agree = 0
-        for result in results:
-            row = next((entry for entry in result["rows"] if entry["item"] == item), None)
-            if row and row["agree"]:
-                agree += 1
-        per_item.append({
-            "item": item,
-            "agree": agree,
-            "total": len(results),
-            "rate": round(agree / len(results), 4) if results else 0.0,
-        })
+        for project_type in sorted({result.get("project_type") for result in results} or {None}):
+            carrying = [
+                result for result in results
+                if result.get("project_type") == project_type
+                and any(entry["item"] == item for entry in result["rows"])
+            ]
+            if not carrying:
+                continue
+            agree = 0
+            for result in carrying:
+                row = next((entry for entry in result["rows"] if entry["item"] == item), None)
+                if row and row["agree"]:
+                    agree += 1
+            per_item.append({
+                "item": item,
+                "project_type": project_type,
+                "agree": agree,
+                "total": len(carrying),
+                "rate": round(agree / len(carrying), 4) if carrying else 0.0,
+            })
     return {
         "requests": len(results),
         "rows": total_rows,
@@ -171,9 +201,11 @@ def format_report(summary: dict) -> str:
     lines.append(f"  requests {summary['requests']}, comparisons {summary['rows']}, "
                  f"agree {summary['agree']} ({summary['rate']:.1%})")
     lines.append("")
+    types = sorted({entry.get("project_type") for entry in summary["per_item"] if entry.get("project_type")})
     lines.append("Per item (agreement across the requests that carry it):")
     for entry in summary["per_item"]:
-        lines.append(f"  {entry['item']:<4} {entry['agree']:>3}/{entry['total']:<3} {entry['rate']:>6.1%}")
+        prefix = f"{entry['project_type']}/" if len(types) > 1 else ""
+        lines.append(f"  {prefix}{entry['item']:<4} {entry['agree']:>3}/{entry['total']:<3} {entry['rate']:>6.1%}")
     lines.append("")
     if summary["disagreements"]:
         lines.append(f"Disagreements ({len(summary['disagreements'])}):")
@@ -198,8 +230,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     data = load_set(Path(args.set))
-    items = data["items"]
-    project_type = args.project_type or data.get("project_type", "website")
+    # One checklist in the set, or several: the union is what the report walks,
+    # and each item is then counted inside its own checklist.
+    items = data.get("items") or sorted({
+        item for request in data["requests"] for item in items_for(request, data)
+    })
     requests = data["requests"][: args.limit] if args.limit else data["requests"]
 
     results = []
@@ -208,7 +243,13 @@ def main(argv: list[str] | None = None) -> int:
         while True:
             attempt += 1
             try:
-                payload = post_check(args.base_url, request["text"], project_type, args.api_key, args.timeout)
+                payload = post_check(
+                    args.base_url,
+                    request["text"],
+                    type_for(request, data, args.project_type),
+                    args.api_key,
+                    args.timeout,
+                )
                 break
             except urllib.error.HTTPError as exc:
                 detail = exc.read().decode("utf-8", "replace")[:300]
@@ -231,7 +272,12 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as exc:
             print(f"{request['id']}: {exc}", file=sys.stderr)
             return 2
-        result = compare(request, statuses, items)
+        result = compare(
+            request,
+            statuses,
+            items_for(request, data),
+            type_for(request, data, args.project_type),
+        )
         results.append(result)
         print(f"  [{index}/{len(requests)}] {request['id']}: {result['agree']}/{result['total']}", file=sys.stderr)
         if args.pause:
@@ -241,7 +287,8 @@ def main(argv: list[str] | None = None) -> int:
     print(format_report(summary))
     if args.out:
         Path(args.out).write_text(
-            json.dumps({"base_url": args.base_url, "project_type": project_type,
+            json.dumps({"base_url": args.base_url,
+                        "project_types": sorted({r.get("project_type") for r in results} - {None}),
                         "summary": summary, "results": results}, indent=2) + "\n",
             encoding="utf-8",
         )

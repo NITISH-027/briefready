@@ -1,5 +1,27 @@
 export const TBC = 'To be confirmed'
 
+/* The four screens print only the decisions this message actually needs: every
+   row the client said something about, plus the ones the model marked relevant.
+   The run still carries the whole checklist, so the counts stay whole and the
+   agreement run has all twenty to score; this only chooses what is put in front
+   of the user. A run with no `shown` list is shown in full, which is exactly
+   how it behaved before this layer existed. */
+export function visibleRun(run) {
+  if (!run || !Array.isArray(run.rows)) return run
+  const shown = run.shown
+  if (!Array.isArray(shown) || shown.length === 0 || shown.length >= run.rows.length) return run
+  const keep = new Set(shown)
+  return {
+    ...run,
+    /* The stations print the rows this message needs, and the brief still
+       counts the whole checklist, so nothing is dropped from the numbers. */
+    allRows: run.rows,
+    rows: run.rows.filter((row) => keep.has(row.id)),
+    checklist_total: run.rows.length,
+  }
+}
+
+
 export function lineState(row, edit) {
   if (edit?.assumed) return 'assumed'
   return row.status === 'Confirmed' ? 'confirmed' : 'open'
@@ -27,10 +49,11 @@ export function buildDeliverables(run, edits) {
     }))
 }
 
-export function splitQuestions(run) {
+export function splitQuestions(run, edits = {}) {
+  const open = run.rows.filter((row) => lineState(row, edits[row.id]) !== 'assumed')
   return {
-    clarify: run.rows.filter((row) => row.status === 'Unclear'),
-    decide: run.rows.filter((row) => row.status === 'Missing'),
+    clarify: open.filter((row) => row.status === 'Unclear'),
+    decide: open.filter((row) => row.status === 'Missing'),
   }
 }
 
@@ -110,40 +133,105 @@ export function bothListsText(clarify, decide) {
   return [questionsText('clarify', clarify), questionsText('decide', decide)].join('\n\n')
 }
 
+/* One hint list per kind of work, in the order the tray shows them. Multi-word
+   hints score double, because "mobile app" is a decision and "app" is not. */
 const TYPE_HINTS = [
   {
+    id: 'ai_assistant',
+    words: ['ai assistant', 'chatbot', 'chat bot', 'ai bot', 'ai agent', 'virtual assistant', 'llm', 'gpt', 'rag system'],
+  },
+  {
+    id: 'video_editing',
+    words: ['video edit', 'edit video', 'video editing', 'reels', 'footage', 'colour grade', 'color grade', 'subtitles', 'youtube video', 'video for'],
+  },
+  {
+    id: 'security_review',
+    words: ['security audit', 'penetration test', 'pentest', 'vulnerability', 'security review', 'security assessment'],
+  },
+  {
     id: 'mobile_app',
-    words: ['ios', 'android', 'app store', 'play store', 'mobile app', 'iphone', 'flutter', 'react native'],
+    words: ['mobile app', 'ios', 'android', 'app store', 'play store', 'iphone', 'flutter', 'react native'],
+  },
+  {
+    id: 'ui_ux',
+    words: ['ui design', 'ux design', 'wireframe', 'figma', 'design system', 'app design', 'user flow', 'ux'],
   },
   {
     id: 'automation',
-    words: ['automate', 'automation', 'script', 'zapier', 'workflow', 'bot', 'cron', 'scrape', 'integration between'],
+    words: ['automate', 'automation', 'zapier', 'n8n', 'workflow', 'cron', 'scrape', 'integration between', 'rpa'],
   },
   {
     id: 'web_app',
-    words: ['dashboard', 'login', 'sign up', 'signup', 'saas', 'portal', 'admin panel', 'users', 'subscription', 'database'],
+    words: ['web app', 'web application', 'dashboard', 'saas', 'portal', 'admin panel', 'sign up', 'signup', 'database', 'crm', 'erp', 'registration form', 'booking system', 'admin export', 'ticket'],
   },
   {
     id: 'website',
-    words: ['website', 'landing page', 'web site', 'portfolio', 'brochure', 'menu', 'pages', 'homepage'],
+    words: ['website', 'web site', 'landing page', 'homepage', 'home page', 'brochure site', 'portfolio'],
+  },
+  {
+    id: 'branding',
+    words: ['logo', 'brand identity', 'brand guidelines', 'rebrand', 'wordmark', 'brand kit', 'branding'],
+  },
+  {
+    id: 'graphic_design',
+    words: ['poster', 'flyer', 'banner', 'social media post', 'illustration', 'packaging design', 'graphic design', 'thumbnail'],
+  },
+  {
+    id: 'print_design',
+    words: ['menu design', 'visiting card', 'business card', 'standee', 'flex banner', 'print design', 'pamphlet', 'letterhead'],
+  },
+  {
+    id: 'copywriting',
+    words: ['copywriting', 'write copy', 'blog post', 'product description', 'newsletter', 'content writing', 'copy for'],
+  },
+  {
+    id: 'photography',
+    words: ['photoshoot', 'photo shoot', 'photography', 'photographer', 'product photos', 'headshot', 'product shots'],
+  },
+  {
+    id: 'seo',
+    words: ['seo', 'search ranking', 'keywords', 'backlinks', 'rank on google', 'google business'],
+  },
+  {
+    id: 'presentation',
+    words: ['pitch deck', 'presentation', 'slides', 'ppt', 'slide deck'],
+  },
+  {
+    id: 'data_analysis',
+    words: ['data analysis', 'power bi', 'tableau', 'analytics', 'dataset', 'excel report', 'data dashboard'],
+  },
+  {
+    id: 'maintenance',
+    words: ['maintenance', 'bug fix', 'fix bugs', 'bugfix', 'support retainer', 'amc', 'ongoing support'],
+  },
+  {
+    id: 'performance',
+    words: ['performance', 'page speed', 'core web vitals', 'lighthouse', 'load time', 'optimise', 'optimize speed', 'slow site'],
   },
 ]
 
-export function suggestProjectType(text, available) {
+/* Which kind of work the message is, from its own words. Returns null when
+   nothing matches or when two kinds score the same, because a guess between two
+   equal readings is not a detection: the person is asked instead, and the sheet
+   never runs the wrong checklist without saying so. */
+export function detectProjectType(text, available = []) {
   const lower = (text || '').toLowerCase()
   if (!lower.trim()) return null
-  let best = null
-  let bestScore = 0
+  const scores = []
   for (const hint of TYPE_HINTS) {
     if (available.length && !available.includes(hint.id)) continue
     let score = 0
     for (const word of hint.words) {
       if (lower.includes(word)) score += word.includes(' ') ? 2 : 1
     }
-    if (score > bestScore) {
-      bestScore = score
-      best = hint.id
-    }
+    if (score > 0) scores.push({ id: hint.id, score })
   }
-  return best
+  if (!scores.length) return null
+  scores.sort((a, b) => b.score - a.score)
+  if (scores.length > 1 && scores[0].score === scores[1].score) return null
+  return scores[0].id
+}
+
+export function suggestProjectType(text, available) {
+  return detectProjectType(text, available)
 }

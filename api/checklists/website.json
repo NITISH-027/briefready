@@ -37,23 +37,52 @@
       "decision": "What the business is and what it sells",
       "default": "Use the business name and one line of description from the request, and confirm the exact wording with the client.",
       "question": "In one line, what do you sell, and who is it for?",
-      "deliverable": "One-line business description"
+      "deliverable": "One-line business description",
+      "settles": {
+        "named": true
+      },
+      "label": "BUSINESS"
     },
     {
       "id": "A2",
       "section": "A",
       "decision": "What the site is for",
       "default": "A brochure site: pages that describe the business and a way to get in touch. No online ordering unless the client asks for it.",
-      "question": "Should the site take orders and payments, or show what you offer with a phone number and a contact form?",
-      "deliverable": "Stated purpose of the site"
+      "question": "How does a customer get in touch, and does the site need to take orders and payments?",
+      "deliverable": "Stated purpose of the site",
+      "settles": {
+        "any": [
+          "contact form",
+          "get in touch",
+          "enquir",
+          "order",
+          "payment",
+          "shop",
+          "sell",
+          "book(?:ing)?s?",
+          "look (?:more )?professional",
+          "credib",
+          "customers?",
+          "leads?",
+          "find us",
+          "brochure"
+        ]
+      },
+      "label": "PURPOSE"
     },
     {
       "id": "A3",
       "section": "A",
       "decision": "Which pages exist",
       "default": "Four pages: Home, About, What we offer, Contact.",
-      "question": "Is it three or four pages, and which pages are they?",
-      "deliverable": "Page list"
+      "question": "Which pages does the site need, and is that the whole list?",
+      "deliverable": "Page list",
+      "settles": {
+        "all": [
+          "\\b(?:home|about|services?|portfolio|contact|pricing|blog|gallery|menu|faq|shop|products?|testimonials|team|careers|reviews)\\b[\\s\\S]{0,160}\\b(?:home|about|services?|portfolio|contact|pricing|blog|gallery|menu|faq|shop|products?|testimonials|team|careers|reviews)\\b"
+        ]
+      },
+      "label": "PAGES"
     },
     {
       "id": "A4",
@@ -61,7 +90,26 @@
       "decision": "Visual direction",
       "default": "Clean and modern, one accent colour, large photography, designed mobile first.",
       "question": "Which two websites look closest to what you mean, and what do you like about them?",
-      "deliverable": "Visual direction note with two references"
+      "deliverable": "Visual direction note with two references",
+      "settles": {
+        "any": [
+          "like (?:this|these|that|https?://)",
+          "similar to",
+          "inspired by",
+          "reference",
+          "https?://",
+          "\\bwww\\.",
+          "colours?",
+          "colors?",
+          "fonts?",
+          "typeface",
+          "logo",
+          "photograph",
+          "imagery",
+          "brand guidel"
+        ]
+      },
+      "label": "DESIGN"
     },
     {
       "id": "B5",
@@ -69,7 +117,19 @@
       "decision": "Who writes the text",
       "default": "The client supplies all page text before the build starts, and the page list waits for it.",
       "question": "Who writes the page text, you or us?",
-      "deliverable": "Page copy from the client"
+      "deliverable": "Page copy from the client",
+      "settles": {
+        "any": [
+          "we(?:'ll| will)? (?:write|send|supply|provide|draft)",
+          "i(?:'ll| will) (?:write|send|supply|provide|draft)",
+          "you (?:write|draft)",
+          "copy",
+          "(?:text|words) (?:is|are) (?:ready|written)",
+          "already (?:written|have)",
+          "we have (?:the )?(?:text|copy|words)"
+        ]
+      },
+      "label": "COPY"
     },
     {
       "id": "B6",
@@ -77,15 +137,40 @@
       "decision": "Who supplies the photos",
       "default": "The client supplies the photos; licensed stock images are used only where the client approves them.",
       "question": "Who supplies the photos, and are they already taken?",
-      "deliverable": "Photo set"
+      "deliverable": "Photo set",
+      "settles": {
+        "any": [
+          "photos?",
+          "photograph",
+          "images?",
+          "pictures?",
+          "shoot",
+          "stock (?:photo|image)",
+          "gallery"
+        ]
+      },
+      "label": "PHOTOS"
     },
     {
       "id": "B7",
       "section": "B",
       "decision": "Who owns the logo and brand assets",
       "default": "The client owns the logo and supplies it as a vector file; nothing is redrawn without written approval.",
-      "question": "Do you have a logo file, and who owns it?",
-      "deliverable": "Logo files"
+      "question": "Which logo and brand files exist, and who owns them?",
+      "deliverable": "Logo files",
+      "settles": {
+        "any": [
+          "logo",
+          "vector",
+          "\\.ai\\b",
+          "\\.svg\\b",
+          "\\.eps\\b",
+          "brand guidel",
+          "brand files?",
+          "brand assets?"
+        ]
+      },
+      "label": "LOGO"
     },
     {
       "id": "C8",
@@ -93,15 +178,39 @@
       "decision": "What date it must be live",
       "default": "Launch four weeks after the final text and photos arrive.",
       "question": "What date does it need to be live, and what happens on that date?",
-      "deliverable": "Launch date"
+      "deliverable": "Launch date",
+      "settles": {
+        "any": [
+          "\\b\\d{1,2}\\s*(?:st|nd|rd|th)?\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)",
+          "\\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\\b",
+          "\\b\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?\\b",
+          "\\b\\d+[\\s-]*(?:day|week|month)s?\\b",
+          "\\b(?:next|this|end of) (?:week|month|year|quarter)\\b",
+          "\\b(?:go|be) live\\b",
+          "\\blaunch\\b"
+        ]
+      },
+      "label": "LAUNCH DATE"
     },
     {
       "id": "C9",
       "section": "C",
       "decision": "Domain and hosting, and who owns them",
       "default": "The domain and hosting are set up in the client's own account and paid for by the client in year one.",
-      "question": "Do you already own a domain, and whose account should the hosting sit in?",
-      "deliverable": "Domain and hosting in the client's account"
+      "question": "Which domain is it, and whose account should the hosting sit in?",
+      "deliverable": "Domain and hosting in the client's account",
+      "settles": {
+        "any": [
+          "domain",
+          "hosting",
+          "https?://",
+          "\\bwww\\.",
+          "\\.[a-z]{2,}\\b",
+          "server",
+          "godaddy|namecheap|cloudflare|hostinger|aws|vercel|netlify|render|squarespace|wix"
+        ]
+      },
+      "label": "DOMAIN"
     },
     {
       "id": "C10",
@@ -109,7 +218,21 @@
       "decision": "Who keeps access after handover",
       "default": "The client holds every login; we keep a named collaborator account that they can remove at any time.",
       "question": "Who keeps the logins after handover?",
-      "deliverable": "Handover of logins"
+      "deliverable": "Handover of logins",
+      "settles": {
+        "any": [
+          "log ?in",
+          "password",
+          "access",
+          "admin",
+          "account",
+          "handover",
+          "hand over",
+          "ownership",
+          "owner"
+        ]
+      },
+      "label": "LOGINS"
     },
     {
       "id": "D11",
@@ -117,15 +240,42 @@
       "decision": "Budget range",
       "default": "A fixed price quoted against the page list, with a written list of what it covers.",
       "question": "What budget range are you working to?",
-      "deliverable": "Fixed price against the page list"
+      "deliverable": "Fixed price against the page list",
+      "settles": {
+        "any": [
+          "\\u20b9\\s?[\\d,]+",
+          "\\b(?:rs\\.?|inr|\\$|\\u20ac|\\u00a3)\\s?[\\d,]+",
+          "\\b\\d[\\d,]{2,}\\b",
+          "\\b\\d+\\s?(?:k|lakh|lac|crore|thousand)\\b",
+          "budget",
+          "price",
+          "quote",
+          "cost"
+        ]
+      },
+      "label": "BUDGET"
     },
     {
       "id": "D12",
       "section": "D",
       "decision": "What is out of scope",
       "default": "Copywriting, photography, logo design, paid advertising and ongoing content updates are not included.",
-      "question": "Is there anything you expect that is not in the page list?",
-      "deliverable": "Out-of-scope list"
+      "question": "What do you expect that is not in the page list?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not includ",
+          "does not include",
+          "out of scope",
+          "separate(?:ly)?",
+          "extra",
+          "additional cost",
+          "not part of",
+          "besides",
+          "on top of"
+        ]
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "D13",
@@ -133,7 +283,18 @@
       "decision": "How many rounds of changes are included",
       "default": "Two rounds of changes on the design and two on the text; further rounds are billed hourly.",
       "question": "How many rounds of changes do you expect to need?",
-      "deliverable": "Stated rounds of changes"
+      "deliverable": "Stated rounds of changes",
+      "settles": {
+        "any": [
+          "rounds?",
+          "revisions?",
+          "iterations?",
+          "changes",
+          "feedback",
+          "amendments?"
+        ]
+      },
+      "label": "ROUNDS"
     },
     {
       "id": "D14",
@@ -141,7 +302,18 @@
       "decision": "What happens to a request after sign off",
       "default": "Text and image changes are made within two working days; new pages and new features are quoted separately.",
       "question": "After launch, who do you contact when you want a change?",
-      "deliverable": "After-launch change process"
+      "deliverable": "After-launch change process",
+      "settles": {
+        "any": [
+          "after (?:launch|go-?live|handover)",
+          "support",
+          "maintenance",
+          "updates?",
+          "change request",
+          "who do (?:i|we) contact"
+        ]
+      },
+      "label": "AFTER LAUNCH"
     },
     {
       "id": "D15",
@@ -149,15 +321,41 @@
       "decision": "What happens if a payment fails mid transaction",
       "default": "Payments run through the client's own payment provider, which handles failed and retried payments; no card details pass through the site.",
       "question": "If a customer's payment fails partway through, what should they see, and who should they contact?",
-      "deliverable": "Payment failure handling"
+      "deliverable": "Payment failure handling",
+      "settles": {
+        "any": [
+          "payment",
+          "card",
+          "transaction",
+          "checkout",
+          "refund",
+          "failed",
+          "fails?"
+        ]
+      },
+      "label": "PAYMENTS"
     },
     {
       "id": "E16",
       "section": "E",
       "decision": "Who signs up, and how",
       "default": "One admin login for the client, by email invitation. No public accounts.",
-      "question": "Does anyone need to log in to the site, and who?",
-      "deliverable": "Admin login"
+      "question": "Who needs to log in to the site, and how do they get an account?",
+      "deliverable": "Admin login",
+      "settles": {
+        "any": [
+          "log ?in",
+          "sign ?up",
+          "accounts?",
+          "admin",
+          "users?",
+          "members?",
+          "portal",
+          "register",
+          "cms"
+        ]
+      },
+      "label": "SIGN-UP"
     },
     {
       "id": "E17",
@@ -165,7 +363,18 @@
       "decision": "What each user type can do",
       "default": "One admin role with full edit rights, and no other roles.",
       "question": "What should each person who logs in be able to do?",
-      "deliverable": "Roles and permissions list"
+      "deliverable": "Roles and permissions list",
+      "settles": {
+        "any": [
+          "roles?",
+          "permissions?",
+          "admin",
+          "editor",
+          "access",
+          "can (?:edit|post|upload|manage|add)"
+        ]
+      },
+      "label": "ROLES"
     },
     {
       "id": "F18",
@@ -173,7 +382,21 @@
       "decision": "What counts as done",
       "default": "Done when every page is live on the domain, every form delivers to the client's inbox, and the client has approved the content in writing.",
       "question": "What has to be true on the last day for you to call this finished?",
-      "deliverable": "Written definition of done"
+      "deliverable": "Written definition of done",
+      "settles": {
+        "any": [
+          "\\bdone\\b",
+          "finish",
+          "sign ?off",
+          "approv",
+          "\\blive\\b",
+          "go live",
+          "launch",
+          "acceptance",
+          "handover"
+        ]
+      },
+      "label": "DONE"
     },
     {
       "id": "F19",
@@ -181,7 +404,25 @@
       "decision": "Which devices and browsers are checked",
       "default": "Current Chrome, Safari and Firefox, on one current iPhone and one current Android phone. Internet Explorer is not supported.",
       "question": "Which devices and browsers must be checked before launch?",
-      "deliverable": "Cross-device check"
+      "deliverable": "Cross-device check",
+      "settles": {
+        "any": [
+          "browsers?",
+          "chrome",
+          "safari",
+          "firefox",
+          "edge",
+          "iphone",
+          "android",
+          "ipads?",
+          "tablets?",
+          "devices?",
+          "screen size",
+          "desktop",
+          "mobile"
+        ]
+      },
+      "label": "DEVICES"
     },
     {
       "id": "F20",
@@ -189,7 +430,18 @@
       "decision": "Who signs it off",
       "default": "One named person signs off in writing before the site goes live.",
       "question": "Who signs it off?",
-      "deliverable": "Sign-off"
+      "deliverable": "Sign-off",
+      "settles": {
+        "any": [
+          "sign ?off",
+          "signs? off",
+          "approv",
+          "final say",
+          "signed",
+          "who signs"
+        ]
+      },
+      "label": "SIGN-OFF"
     }
   ]
 }

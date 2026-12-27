@@ -21,7 +21,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from api import gemini, status_engine, vagueness
+from api import gemini, merge, status_engine, vagueness
 
 BASE_DIR = Path(__file__).resolve().parent
 CHECKLIST_DIR = BASE_DIR / "checklists"
@@ -37,6 +37,10 @@ MAX_PASTE_CHARS = int(os.environ.get("MAX_PASTE_CHARS", "8000"))
 BRIEFREADY_TOKEN = os.environ.get("BRIEFREADY_TOKEN", "").strip()
 RATE_LIMIT = int(os.environ.get("RATE_LIMIT", "10"))
 RATE_WINDOW_SECONDS = int(os.environ.get("RATE_WINDOW_SECONDS", "600"))
+# Naming the kind of work is one small call that the paste screen makes while a
+# person types, so it gets its own, much larger budget. Sharing the check limit
+# meant the fifty-second real brief of an audit came back as "no kind".
+CLASSIFY_RATE_LIMIT = int(os.environ.get("CLASSIFY_RATE_LIMIT", "300"))
 
 app = FastAPI(title="BriefReady", version="1.0.0")
 
@@ -51,6 +55,7 @@ app.add_middleware(
 )
 
 _hits: dict[str, deque[float]] = defaultdict(deque)
+_classify_hits: dict[str, deque[float]] = defaultdict(deque)
 
 
 # --------------------------------------------------------------------------
@@ -96,6 +101,8 @@ def validate_checklist(data: dict) -> list[str]:
         if item.get("id") in seen:
             problems.append(f"duplicate id {item.get('id')}")
         seen.add(item.get("id"))
+        for problem in status_engine.validate_settles(item.get("settles")):
+            problems.append(f"item {item.get('id', '?')}: {problem}")
     return problems
 
 
@@ -119,6 +126,19 @@ def client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+def classify_limited(ip: str) -> tuple[bool, int]:
+    """The classify budget: same shape, far more room."""
+    now = time.monotonic()
+    window = _classify_hits[ip]
+    while window and now - window[0] > RATE_WINDOW_SECONDS:
+        window.popleft()
+    if len(window) >= CLASSIFY_RATE_LIMIT:
+        retry_after = int(RATE_WINDOW_SECONDS - (now - window[0])) + 1
+        return True, max(retry_after, 1)
+    window.append(now)
+    return False, 0
+
+
 def rate_limited(ip: str) -> tuple[bool, int]:
     now = time.monotonic()
     window = _hits[ip]
@@ -137,6 +157,27 @@ def rate_limited(ip: str) -> tuple[bool, int]:
 class CheckRequest(BaseModel):
     text: str = Field(default="")
     project_type: str = Field(default="website")
+
+
+class ClassifyRequest(BaseModel):
+    """The message, for the one question the paste screen asks the model:
+    which kind of work is this."""
+
+    text: str = Field(default="")
+
+
+class MergeRequest(BaseModel):
+    """The client's reply, merged into the run the freelancer already has.
+
+    `rows` is the run as the browser holds it. Nothing is stored on this
+    service, so the previous run travels with the request; the merge trusts it,
+    which is safe here because it is the freelancer's own screen state and no
+    score, price or permission is computed from it.
+    """
+
+    reply: str = Field(default="")
+    project_type: str = Field(default="website")
+    rows: list[dict] = Field(default_factory=list)
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:
@@ -170,6 +211,69 @@ async def list_checklists() -> dict:
     }
 
 
+def _classify_decisions(data: dict, per_section: int = 1, most: int = 4) -> list[str]:
+    """One decision from each of the first sections of a checklist."""
+    picked: list[str] = []
+    seen_sections: list[str] = []
+    for item in data.get("items", []):
+        section = item.get("section")
+        if section in seen_sections:
+            continue
+        seen_sections.append(section)
+        if item.get("decision"):
+            picked.append(item["decision"])
+        if len(picked) >= most * per_section:
+            break
+    return picked[: most * per_section]
+
+
+@app.post("/api/classify")
+async def classify(body: ClassifyRequest, request: Request) -> JSONResponse:
+    """Name the kind of work, so the paste screen does not make the person pick.
+
+    Best effort on purpose. A missing key, a model that answers nonsense or a
+    timeout all return `kind: null` with HTTP 200, because the screen has its own
+    word matching and then asks; a classification that fails costs a click, and
+    nothing here can cost a run.
+    """
+    if BRIEFREADY_TOKEN and request.headers.get("authorization", "") != f"Bearer {BRIEFREADY_TOKEN}":
+        return error(401, "bad_token", "This instance requires an Authorization: Bearer token.")
+    text = (body.text or "").strip()
+    if not text:
+        return JSONResponse({"kind": None, "model": None, "latency_ms": 0, "kinds": len(load_checklists())})
+    if len(body.text) > MAX_PASTE_CHARS:
+        return error(
+            413,
+            "paste_too_long",
+            f"That paste is {len(body.text):,} characters. The limit is {MAX_PASTE_CHARS:,}.",
+        )
+    limited, retry_after = classify_limited(client_ip(request))
+    if limited:
+        response = error(
+            429,
+            "rate_limited",
+            f"That is {CLASSIFY_RATE_LIMIT} kind lookups in under {RATE_WINDOW_SECONDS // 60} minutes. "
+            f"Try again in {retry_after} seconds.",
+        )
+        response.headers["retry-after"] = str(retry_after)
+        return response
+
+    kinds = [
+        {
+            "id": data["id"],
+            "label": data["label"],
+            "description": data.get("description", ""),
+            # Four decisions, one from each of the first sections: enough for the
+            # model to tell a video edit from a motion-graphics job, small enough
+            # that the call stays cheaper than the run it saves.
+            "decisions": _classify_decisions(data),
+        }
+        for data in load_checklists().values()
+    ]
+    result = await gemini.classify_kind(text, kinds)
+    return JSONResponse({**result, "kinds": len(kinds)})
+
+
 @app.get("/api/checklists/{checklist_id}")
 async def get_checklist(checklist_id: str) -> JSONResponse:
     checklists = load_checklists()
@@ -177,6 +281,49 @@ async def get_checklist(checklist_id: str) -> JSONResponse:
     if data is None:
         return error(404, "unknown_checklist", f"No checklist called '{checklist_id}'.")
     return JSONResponse(content={"checklist": data})
+
+
+
+# --------------------------------------------------------------------------
+# which decisions this message actually needs
+# --------------------------------------------------------------------------
+# Every row the client said something about is shown. The cap only limits how
+# many silent decisions are pulled in on top of those, so the tally and the
+# notes on the sheet always agree.
+SHOWN_MAX = 12
+
+
+def select_shown(rows: list[dict], items: list[dict] | None) -> list[str]:
+    """The decisions the review puts in front of the user for this message.
+
+    Every row the client said something about is always shown: those are the
+    words the review is built on, and hiding one would lose a fact the client
+    actually gave. The rest are filled from the items the model marked
+    relevant, in checklist order, up to SHOWN_MAX.
+
+    The engine still scores every item in the checklist, so the counts, the
+    agreement set and the full run are untouched; this only decides what the
+    four screens print. If the model returned no relevance at all, every row is
+    shown, which is exactly the behaviour before this layer existed.
+    """
+    relevance: dict[str, bool] = {}
+    for entry in items or []:
+        if isinstance(entry, dict) and isinstance(entry.get("id"), str) and "relevant" in entry:
+            relevance[entry["id"].strip().upper()] = bool(entry.get("relevant"))
+    if not relevance:
+        return [row["id"] for row in rows]
+
+    shown = [row["id"] for row in rows if row["status"] in (status_engine.CONFIRMED, status_engine.UNCLEAR)]
+    if len(shown) >= SHOWN_MAX:
+        return shown[:SHOWN_MAX]
+    for row in rows:
+        if len(shown) >= SHOWN_MAX:
+            break
+        if row["id"] in shown:
+            continue
+        if relevance.get(str(row["id"]).strip().upper()):
+            shown.append(row["id"])
+    return shown
 
 
 @app.post("/api/check")
@@ -217,6 +364,22 @@ async def check(body: CheckRequest, request: Request) -> JSONResponse:
         return error(502 if exc.code != "missing_key" else 503, exc.code, exc.message)
 
     run = status_engine.evaluate(text, checklist, result["items"])
+    run["shown"] = select_shown(run["rows"], result["items"])
+    # Nothing in the message was quoted, so there is no request in it to
+    # review. Scoring twenty misses for a weather line reads as a broken tool,
+    # so the run says so plainly instead.
+    quoted = sum(
+        1 for row in run["rows"] if row["status"] in (status_engine.CONFIRMED, status_engine.UNCLEAR)
+    )
+    # A signature block or a greeting can still hand the model a name, a number
+    # and a link to quote, so the rows alone do not settle it. The message has
+    # to read as an ask too.
+    run["no_request"] = quoted == 0 or not status_engine.has_request(text)
+    if run["no_request"]:
+        run["no_request_message"] = (
+            "There is no project request in this message. Paste what the client sent you, "
+            "the message that asks for something to be built."
+        )
     return JSONResponse(content={
         "project_type": checklist["id"],
         "checklist": checklist_summary(checklist),
@@ -228,6 +391,66 @@ async def check(body: CheckRequest, request: Request) -> JSONResponse:
             "recorded": False,
         },
         "checked_chars": len(body.text),
+        "max_paste_chars": MAX_PASTE_CHARS,
+    })
+
+
+@app.post("/api/merge")
+async def merge_reply(body: MergeRequest, request: Request) -> JSONResponse:
+    """Close the loop: run the client's answer through the same engine and
+    merge it into the run that was sent.
+
+    The engine is the same one the first paste used, so the evidence rule holds
+    on the reply too: a row only becomes Confirmed when the client's new words
+    are in the reply and attached to it.
+    """
+    if BRIEFREADY_TOKEN and request.headers.get("authorization", "") != f"Bearer {BRIEFREADY_TOKEN}":
+        return error(401, "bad_token", "This instance requires an Authorization: Bearer token.")
+    checklists = load_checklists()
+    checklist = checklists.get(body.project_type)
+    if checklist is None:
+        return error(400, "unknown_checklist", f"No checklist called '{body.project_type}'.")
+
+    reply = (body.reply or "").strip()
+    if not reply:
+        return error(400, "empty_reply", "Paste what the client answered.")
+    if len(body.reply) > MAX_PASTE_CHARS:
+        return error(
+            413,
+            "paste_too_long",
+            f"That paste is {len(body.reply):,} characters. The limit is {MAX_PASTE_CHARS:,}.",
+        )
+    if not body.rows:
+        return error(400, "no_run", "There is no run to merge into. Check a request first.")
+
+    limited, retry_after = rate_limited(client_ip(request))
+    if limited:
+        response = error(
+            429,
+            "rate_limited",
+            f"That is {RATE_LIMIT} checks in under {RATE_WINDOW_SECONDS // 60} minutes. "
+            f"Try again in {retry_after} seconds.",
+        )
+        response.headers["retry-after"] = str(retry_after)
+        return response
+
+    try:
+        result = await gemini.generate(checklist, reply)
+    except gemini.ModelError as exc:
+        return error(502 if exc.code != "missing_key" else 503, exc.code, exc.message)
+
+    reply_run = status_engine.evaluate(reply, checklist, result["items"])
+    merged = merge.merge_rows(body.rows, reply_run["rows"])
+
+    return JSONResponse(content={
+        "project_type": checklist["id"],
+        "checklist": checklist_summary(checklist),
+        "run": {
+            **merged,
+            "reply_text": reply,
+            "model": result["model"],
+            "latency_ms": result["latency_ms"],
+        },
         "max_paste_chars": MAX_PASTE_CHARS,
     })
 
@@ -254,6 +477,7 @@ async def recorded(body: CheckRequest) -> JSONResponse:
         )
     source_text = fixture["source_text"]
     run = status_engine.evaluate(source_text, checklist, fixture["items"])
+    run["shown"] = select_shown(run["rows"], fixture["items"])
     return JSONResponse(content={
         "project_type": checklist["id"],
         "checklist": checklist_summary(checklist),

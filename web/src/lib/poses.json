@@ -1,0 +1,160 @@
+{
+  "paste": {
+    "frames": [
+      "/mascot/poses/paste-1.png",
+      "/mascot/poses/paste-2.png",
+      "/mascot/poses/paste-3.png"
+    ],
+    "sheet": "/mascot/poses/paste-sheet.png",
+    "frameWidth": 211,
+    "frameHeight": 192,
+    "baseline": 189.27007299270073,
+    "slots": [
+      0,
+      1,
+      1,
+      1,
+      2,
+      0
+    ],
+    "loop": 4.42,
+    "delay": -0.26,
+    "rest": 0,
+    "scale": 1.0,
+    "rightInset": 29.0,
+    "footPad": 2.0,
+    "artWidth": 180.0
+  },
+  "annotate": {
+    "frames": [
+      "/mascot/poses/annotate-1.png",
+      "/mascot/poses/annotate-2.png",
+      "/mascot/poses/annotate-3.png"
+    ],
+    "sheet": "/mascot/poses/annotate-sheet.png",
+    "frameWidth": 206,
+    "frameHeight": 187,
+    "baseline": 184.36923076923077,
+    "slots": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "loop": 4.76,
+    "delay": -1.1,
+    "rest": 0,
+    "scale": 1.0,
+    "rightInset": 24.0,
+    "footPad": 2.0,
+    "artWidth": 180.0
+  },
+  "resolve": {
+    "frames": [
+      "/mascot/poses/resolve-1.png",
+      "/mascot/poses/resolve-2.png",
+      "/mascot/poses/resolve-3.png"
+    ],
+    "sheet": "/mascot/poses/resolve-sheet.png",
+    "frameWidth": 170,
+    "frameHeight": 227,
+    "baseline": 224.3268765133172,
+    "slots": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      0
+    ],
+    "loop": 3.91,
+    "delay": -0.59,
+    "rest": 0,
+    "scale": 1.0,
+    "rightInset": 3.0,
+    "footPad": 2.0,
+    "artWidth": 165.0
+  },
+  "send": {
+    "frames": [
+      "/mascot/poses/send-1.png",
+      "/mascot/poses/send-2.png",
+      "/mascot/poses/send-3.png",
+      "/mascot/poses/send-4.png"
+    ],
+    "sheet": "/mascot/poses/send-sheet.png",
+    "frameWidth": 220,
+    "frameHeight": 229,
+    "baseline": 225.7125307125307,
+    "slots": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      0
+    ],
+    "loop": 5.44,
+    "delay": -1.36,
+    "rest": 0,
+    "scale": 1.0,
+    "rightInset": 23.0,
+    "footPad": 2.0,
+    "artWidth": 194.0
+  },
+  "refuse": {
+    "frames": [
+      "/mascot/poses/refuse-1.png",
+      "/mascot/poses/refuse-2.png",
+      "/mascot/poses/refuse-3.png",
+      "/mascot/poses/refuse-4.png"
+    ],
+    "sheet": "/mascot/poses/refuse-sheet.png",
+    "frameWidth": 201,
+    "frameHeight": 220,
+    "baseline": 216.78195488721803,
+    "slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "loop": 0.88,
+    "delay": 0.0,
+    "rest": 3,
+    "scale": 1.0,
+    "rightInset": 2.0,
+    "footPad": 2.0,
+    "artWidth": 196.0
+  },
+  "steam": {
+    "frames": [
+      "/mascot/poses/steam-1.png",
+      "/mascot/poses/steam-2.png",
+      "/mascot/poses/steam-3.png",
+      "/mascot/poses/steam-4.png"
+    ],
+    "sheet": "/mascot/poses/steam-sheet.png",
+    "frameWidth": 209,
+    "frameHeight": 290,
+    "baseline": 286.5108695652174,
+    "slots": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1
+    ],
+    "loop": 1.44,
+    "delay": 0.0,
+    "rest": 3,
+    "scale": 1.0,
+    "rightInset": 2.0,
+    "footPad": 2.0,
+    "artWidth": 199.0
+  }
+}

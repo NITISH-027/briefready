@@ -1,0 +1,386 @@
+{
+  "id": "security_review",
+  "label": "Security review",
+  "description": "Audits, hardening and incident clean-up.",
+  "order": 15,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The system and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The scope"
+    },
+    {
+      "id": "C",
+      "title": "The work"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Report and handover"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What happened, or what prompted the review",
+      "default": "One named trigger: a break-in, a client requirement, or a routine check.",
+      "question": "What made you want this done now?",
+      "deliverable": "Named trigger",
+      "settles": {
+        "any": [
+          "hack",
+          "hacked",
+          "breach",
+          "malware",
+          "virus",
+          "compromis",
+          "attack",
+          "suspicious",
+          "audit",
+          "compliance",
+          "client asked",
+          "routine",
+          "check"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Which system is being reviewed",
+      "default": "A named system and address, agreed before work starts.",
+      "question": "Which site or system is this, and where does it run?",
+      "deliverable": "Named system",
+      "settles": {
+        "any": [
+          "website",
+          "site",
+          "wordpress",
+          "server",
+          "aws",
+          "hosting",
+          "app",
+          "api",
+          "database",
+          "https?://",
+          "\\bwww\\."
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "Who controls the hosting and the accounts",
+      "default": "The client holds the hosting and registrar accounts, and gives access for the review.",
+      "question": "Who holds the hosting and domain accounts, and can I get access?",
+      "deliverable": "Control and access",
+      "settles": {
+        "any": [
+          "hosting",
+          "host",
+          "domain",
+          "registrar",
+          "account",
+          "admin",
+          "access",
+          "cpanel",
+          "aws",
+          "i control",
+          "we control"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "Whether access will be given",
+      "default": "Named access: a login, an SSH key, or a staging copy, supplied before work starts.",
+      "question": "What access can you give me, and is there a copy I can work on?",
+      "deliverable": "Access method",
+      "settles": {
+        "any": [
+          "login",
+          "ssh",
+          "ftp",
+          "cpanel",
+          "staging",
+          "copy",
+          "backup",
+          "credentials",
+          "admin"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "Which checks are in scope",
+      "default": "A named list of checks, agreed in writing before any testing starts.",
+      "question": "Which checks do you want: malware, plugins, permissions, backups, code review?",
+      "deliverable": "Check list",
+      "settles": {
+        "any": [
+          "malware",
+          "plugin",
+          "plugins",
+          "theme",
+          "update",
+          "backup",
+          "permission",
+          "user",
+          "code review",
+          "configuration",
+          "ssl",
+          "https",
+          "password",
+          "audit"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "Which parts are explicitly out",
+      "default": "Anything not named is out of scope, including other sites on the same server.",
+      "question": "Is anything here off limits: other sites, the payment system, the database?",
+      "deliverable": "Exclusions",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "off limits",
+          "don't touch",
+          "do not touch",
+          "only"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Whether active testing is allowed",
+      "default": "No intrusive testing without written permission. Checks stay on the client's own systems.",
+      "question": "Am I allowed to probe the site actively, or only look?",
+      "deliverable": "Testing permission",
+      "settles": {
+        "any": [
+          "active test",
+          "penetration",
+          "pentest",
+          "probe",
+          "scan",
+          "intrusive",
+          "permission",
+          "read only"
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "Whether fixes are included",
+      "default": "The review reports. Fixing is quoted separately unless it is named here.",
+      "question": "Do you want me to fix what I find, or only report it?",
+      "deliverable": "Fix scope",
+      "settles": {
+        "any": [
+          "fix",
+          "clean",
+          "remove",
+          "harden",
+          "patch",
+          "report only",
+          "only report",
+          "just report"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Whether passwords and keys change",
+      "default": "Every credential touched during the review is changed at the end, by the client.",
+      "question": "Should we rotate the passwords and keys once the review is done?",
+      "deliverable": "Credential handling",
+      "settles": {
+        "any": [
+          "password",
+          "passwords",
+          "key",
+          "keys",
+          "rotate",
+          "change",
+          "2fa",
+          "two factor",
+          "api key"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "When the work can run",
+      "default": "A named window, so the review does not collide with trading hours.",
+      "question": "When can I work on it without disturbing your business?",
+      "deliverable": "Working window",
+      "settles": {
+        "any": [
+          "night",
+          "after hours",
+          "weekend",
+          "maintenance window",
+          "low traffic",
+          "anytime",
+          "whenever",
+          "\\d+[\\s-]*(?:am|pm)"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range, agreed before work starts.",
+      "question": "What is your budget for this?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "rate",
+          "per hour"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When the report is needed",
+      "default": "A named date for the report, agreed before work starts.",
+      "question": "When do you need the report?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|hour|hours)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "today"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "Whether confidentiality is required",
+      "default": "Findings stay between the two parties, and are not published without written permission.",
+      "question": "Should anything I find stay between us?",
+      "deliverable": "Confidentiality",
+      "settles": {
+        "any": [
+          "confidential",
+          "nda",
+          "private",
+          "not share",
+          "do not share",
+          "keep quiet",
+          "disclos"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "The named checks only. Legal advice, insurance and recovery of stolen data are not included.",
+      "question": "Is there anything here you expect that is not a security check?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "legal",
+          "insurance",
+          "recover"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "What the report contains",
+      "default": "A written report: what was checked, what was found, how serious each finding is, and what to do first.",
+      "question": "Do you want a written report, or a call and a short list?",
+      "deliverable": "Report format",
+      "settles": {
+        "any": [
+          "report",
+          "written",
+          "pdf",
+          "document",
+          "call",
+          "list",
+          "summary",
+          "findings"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "Who receives the report",
+      "default": "The report goes to the named client contact only, not to third parties.",
+      "question": "Who should receive the report?",
+      "deliverable": "Named recipients",
+      "settles": {
+        "any": [
+          "send to",
+          "give to",
+          "me",
+          "team",
+          "management",
+          "owner",
+          "cto",
+          "client",
+          "only me"
+        ]
+      }
+    },
+    {
+      "id": "F17",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "The agreed checks are complete, the report is delivered, and the client confirms in writing.",
+      "question": "How will we agree the review is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "report delivered",
+          "handover"
+        ]
+      }
+    }
+  ]
+}

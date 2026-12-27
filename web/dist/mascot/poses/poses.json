@@ -1,0 +1,180 @@
+{
+  "stations": {
+    "paste": {
+      "station": "paste",
+      "canvas": [
+        211,
+        192
+      ],
+      "baseline": 189.27007299270073,
+      "anchor_x": 105.5,
+      "frames": [
+        "paste-1.png",
+        "paste-2.png",
+        "paste-3.png"
+      ],
+      "sheet": "paste-sheet.png",
+      "slots": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      "loop": 5.2,
+      "delay": -0.3,
+      "rest": 0,
+      "right_inset": 29.0,
+      "foot_pad": 2.0,
+      "source": "image-92762b4d.png"
+    },
+    "annotate": {
+      "station": "annotate",
+      "canvas": [
+        206,
+        187
+      ],
+      "baseline": 184.36923076923077,
+      "anchor_x": 103.0,
+      "frames": [
+        "annotate-1.png",
+        "annotate-2.png",
+        "annotate-3.png"
+      ],
+      "sheet": "annotate-sheet.png",
+      "slots": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        0
+      ],
+      "loop": 5.6,
+      "delay": -1.3,
+      "rest": 0,
+      "right_inset": 24.0,
+      "foot_pad": 2.0,
+      "source": "image-9320d6c2.png"
+    },
+    "resolve": {
+      "station": "resolve",
+      "canvas": [
+        170,
+        227
+      ],
+      "baseline": 224.3268765133172,
+      "anchor_x": 85.0,
+      "frames": [
+        "resolve-1.png",
+        "resolve-2.png",
+        "resolve-3.png"
+      ],
+      "sheet": "resolve-sheet.png",
+      "slots": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        0
+      ],
+      "loop": 4.6,
+      "delay": -0.7,
+      "rest": 0,
+      "right_inset": 3.0,
+      "foot_pad": 2.0,
+      "source": "image-bb94f518.png"
+    },
+    "send": {
+      "station": "send",
+      "canvas": [
+        220,
+        229
+      ],
+      "baseline": 225.7125307125307,
+      "anchor_x": 110.0,
+      "frames": [
+        "send-1.png",
+        "send-2.png",
+        "send-3.png",
+        "send-4.png"
+      ],
+      "sheet": "send-sheet.png",
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "loop": 6.4,
+      "delay": -1.6,
+      "rest": 0,
+      "right_inset": 23.0,
+      "foot_pad": 2.0,
+      "source": "image-61dd11e7.png"
+    },
+    "refuse": {
+      "station": "refuse",
+      "canvas": [
+        201,
+        220
+      ],
+      "baseline": 216.78195488721803,
+      "anchor_x": 100.5,
+      "frames": [
+        "refuse-1.png",
+        "refuse-2.png",
+        "refuse-3.png",
+        "refuse-4.png"
+      ],
+      "sheet": "refuse-sheet.png",
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "loop": 0.88,
+      "delay": 0.0,
+      "rest": 3,
+      "right_inset": 2.0,
+      "foot_pad": 2.0,
+      "source": "poses-refuse.png"
+    },
+    "steam": {
+      "station": "steam",
+      "canvas": [
+        209,
+        290
+      ],
+      "baseline": 286.5108695652174,
+      "anchor_x": 104.5,
+      "frames": [
+        "steam-1.png",
+        "steam-2.png",
+        "steam-3.png",
+        "steam-4.png"
+      ],
+      "sheet": "steam-sheet.png",
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "loop": 1.44,
+      "delay": 0.0,
+      "rest": 3,
+      "right_inset": 2.0,
+      "foot_pad": 2.0,
+      "source": "poses-steam.png"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "id": "ai_assistant",
+  "label": "AI assistant",
+  "description": "A chat assistant that answers from someone's own material.",
+  "order": 18,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The job and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The knowledge"
+    },
+    {
+      "id": "C",
+      "title": "The behaviour"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Launch and handover"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the assistant does",
+      "default": "One named job, described in the client's words, agreed before anything is built.",
+      "question": "In one line, what should the assistant do for people?",
+      "deliverable": "One-line job",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Where it lives",
+      "default": "A named surface: the website, WhatsApp, a support inbox, or an app.",
+      "question": "Where should people talk to it: your site, WhatsApp, your support tool?",
+      "deliverable": "Named surface",
+      "settles": {
+        "any": [
+          "website",
+          "site",
+          "whatsapp",
+          "telegram",
+          "instagram",
+          "facebook",
+          "messenger",
+          "freshdesk",
+          "zendesk",
+          "intercom",
+          "app",
+          "slack",
+          "email"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "Who it serves",
+      "default": "One named group of people it answers, from the client's own words.",
+      "question": "Who will be talking to it?",
+      "deliverable": "Named users",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "What happens today without it",
+      "default": "A named current process and its volume, so the change can be measured.",
+      "question": "How are these questions answered today, and how many a day?",
+      "deliverable": "Current process",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:message|messages|query|queries|ticket|tickets|chat|chats|day|daily)\\b",
+          "manually",
+          "we answer",
+          "someone",
+          "team",
+          "phone",
+          "email",
+          "whatsapp"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "Where the answers come from",
+      "default": "A named source of truth: documents, a help centre, a catalogue or a database, supplied before build.",
+      "question": "What should it answer from: your documents, help centre, product list?",
+      "deliverable": "Knowledge source",
+      "settles": {
+        "any": [
+          "pdf",
+          "documents?",
+          "help ?cent(?:re|er)",
+          "faq",
+          "catalogue|catalog",
+          "website",
+          "policies",
+          "manual",
+          "database",
+          "sheet",
+          "notion"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "How often that source changes",
+      "default": "A named refresh cadence, because a stale answer is worse than no answer.",
+      "question": "How often does that material change?",
+      "deliverable": "Refresh cadence",
+      "settles": {
+        "any": [
+          "daily",
+          "weekly",
+          "monthly",
+          "rarely",
+          "often",
+          "update",
+          "changes",
+          "static",
+          "never"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "What it must not answer",
+      "default": "A named list of off-limits topics, refused rather than guessed.",
+      "question": "What should it never answer, even if asked?",
+      "deliverable": "Off-limits list",
+      "settles": {
+        "any": [
+          "should not",
+          "must not",
+          "don't answer",
+          "do not answer",
+          "never",
+          "refuse",
+          "legal",
+          "medical",
+          "price",
+          "refund",
+          "personal"
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "What it does when it is unsure",
+      "default": "It says it does not know, and hands the conversation to a named person.",
+      "question": "When it does not know, should it hand over to a person or just say so?",
+      "deliverable": "Fallback behaviour",
+      "settles": {
+        "any": [
+          "hand ?over",
+          "human",
+          "agent",
+          "person",
+          "escalat",
+          "ticket",
+          "not sure",
+          "say it doesn't know",
+          "don't know"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "How it should sound",
+      "default": "The client's own tone, described in their words, with an example message to match.",
+      "question": "How should it sound: formal, friendly, brief?",
+      "deliverable": "Named tone",
+      "settles": {
+        "any": [
+          "tone",
+          "sound",
+          "formal",
+          "friendly",
+          "brief",
+          "short",
+          "polite",
+          "professional",
+          "casual",
+          "brand voice"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Which languages it must handle",
+      "default": "The named languages, with any non-English language tested on real messages before launch.",
+      "question": "Which languages will people write in?",
+      "deliverable": "Languages",
+      "settles": {
+        "any": [
+          "english",
+          "hindi",
+          "tamil",
+          "telugu",
+          "malayalam",
+          "kannada",
+          "bilingual",
+          "language",
+          "hinglish"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget, including what it costs to run",
+      "default": "A named build cost plus the expected monthly model cost, so nothing arrives as a surprise bill.",
+      "question": "What can you spend on building it, and on running it each month?",
+      "deliverable": "Build and running budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per month",
+          "monthly",
+          "running cost",
+          "api cost",
+          "token"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When it must be live",
+      "default": "A named date, agreed before build starts.",
+      "question": "When does it need to be live?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|month|months)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "next week",
+          "launch"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "Whose accounts and keys it runs on",
+      "default": "The client owns the model account, the number and the data, and pays the provider directly.",
+      "question": "Whose account should this run on: yours or mine?",
+      "deliverable": "Account ownership",
+      "settles": {
+        "any": [
+          "account",
+          "api key",
+          "key",
+          "billing",
+          "our account",
+          "your account",
+          "we pay",
+          "i pay",
+          "number",
+          "subscription"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "The assistant only. It does not replace the support team, and it does not take payments unless named.",
+      "question": "Is there anything here you expect that it should not do?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the",
+          "payments?",
+          "booking",
+          "orders?"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "How its answers are checked before launch",
+      "default": "A set of real questions answered and reviewed by the client before anyone else uses it.",
+      "question": "Who checks its answers before it goes live, and on which questions?",
+      "deliverable": "Quality check",
+      "settles": {
+        "any": [
+          "test",
+          "check",
+          "review",
+          "sample",
+          "questions",
+          "approve",
+          "before launch",
+          "pilot"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "What counts as done",
+      "default": "The agreed questions are answered correctly in the client's review, and it is live on the named surface.",
+      "question": "How will we agree it is ready?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "live",
+          "deliver",
+          "launch",
+          "ready"
+        ]
+      }
+    }
+  ]
+}

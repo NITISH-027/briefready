@@ -1,5 +1,4 @@
 import CopyButton from '../components/CopyButton.jsx'
-import Limits from '../components/Limits.jsx'
 import { bothListsText, questionsText, splitQuestions } from '../lib/brief.js'
 
 function QuestionList({ kind, title, blurb, rows, emptyText }) {
@@ -74,22 +73,14 @@ export default function Questions({ run, onBack }) {
         />
       </div>
 
-      <div className="q-both">
-        <CopyButton text={both} label="Copy both lists" className="btn btn-primary" copiedLabel="Both copied" />
-      </div>
-
-      <p className="screen-foot">
-        BriefReady stops here. It cannot send anything, and it has no way to reach the client. The sending is
-        yours.
-      </p>
-
       <div className="actions">
+        <div className="q-both">
+          <CopyButton text={both} label="Copy both lists" className="btn btn-primary" copiedLabel="Both copied" />
+        </div>
         <button type="button" className="btn btn-quiet" onClick={onBack}>
           Back to the brief
         </button>
       </div>
-
-      <Limits />
     </main>
   )
 }

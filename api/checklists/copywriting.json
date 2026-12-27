@@ -1,0 +1,352 @@
+{
+  "id": "copywriting",
+  "label": "Copywriting and content",
+  "description": "Website copy, articles, blogs and written content.",
+  "order": 8,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The writing and the ask"
+    },
+    {
+      "id": "B",
+      "title": "What goes in it"
+    },
+    {
+      "id": "C",
+      "title": "Language and delivery"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Handover"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the writing is for, and where it will live",
+      "default": "One named place the writing will appear, agreed before writing starts.",
+      "question": "Where will this writing appear?",
+      "deliverable": "Named destination",
+      "settles": {
+        "any": [
+          "website",
+          "page",
+          "pages",
+          "blog",
+          "article",
+          "linkedin",
+          "newsletter",
+          "email",
+          "brochure",
+          "landing",
+          "product",
+          "about",
+          "case study",
+          "script"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Who it is for",
+      "default": "One named reader, from the client's own words.",
+      "question": "Who is this written for?",
+      "deliverable": "One-line reader",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "What the reader should do after reading",
+      "default": "One named action the writing should lead to, agreed before writing starts.",
+      "question": "What should someone do after reading this?",
+      "deliverable": "One-line call to action",
+      "settles": {
+        "any": [
+          "sign ?up",
+          "book",
+          "buy",
+          "contact",
+          "enquir",
+          "call",
+          "download",
+          "subscribe",
+          "register",
+          "get in touch",
+          "request"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "What material already exists",
+      "default": "Existing notes, brochure or recordings supplied before writing starts.",
+      "question": "What do you already have that I should read first?",
+      "deliverable": "Source material",
+      "settles": {
+        "any": [
+          "brochure",
+          "notes",
+          "document",
+          "doc\\b",
+          "pdf",
+          "recording",
+          "transcript",
+          "website",
+          "we have",
+          "i have",
+          "already"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "How much writing, and how long",
+      "default": "A named count of pieces and a word count or length per piece.",
+      "question": "How many pieces, and roughly how many words each?",
+      "deliverable": "Piece count and length",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:page|pages|article|articles|blog|blogs|post|posts|email|emails|word|words)\\b",
+          "word count",
+          "words each"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "The tone it should be written in",
+      "default": "A named tone in the client's own words, agreed before writing starts.",
+      "question": "How should it sound: formal, friendly, authoritative, plain?",
+      "deliverable": "Named tone",
+      "settles": {
+        "any": [
+          "tone",
+          "voice",
+          "sound",
+          "formal",
+          "friendly",
+          "authoritative",
+          "casual",
+          "conversational",
+          "professional",
+          "simple",
+          "funny",
+          "serious",
+          "plain"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Keywords or search requirement",
+      "default": "Written for a reader first. Keyword targeting is a named extra, not assumed.",
+      "question": "Do you need specific keywords in this, or should it just read well?",
+      "deliverable": "Keyword requirement",
+      "settles": {
+        "any": [
+          "keyword",
+          "seo",
+          "search",
+          "rank",
+          "google",
+          "meta description",
+          "title tag",
+          "slug"
+        ]
+      }
+    },
+    {
+      "id": "B8",
+      "section": "B",
+      "decision": "Facts, figures and claims, and who verifies them",
+      "default": "Every figure comes from the client and is confirmed in writing before it is published.",
+      "question": "Which numbers and claims should I use, and can you confirm they are accurate?",
+      "deliverable": "Verified facts",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:%|percent|crore|lakh|million|years?|clients?|customers?)\\b",
+          "data",
+          "statistic",
+          "claim",
+          "we have worked",
+          "experience"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Language and market",
+      "default": "The named language and market, agreed before writing starts.",
+      "question": "Which language, and which market is this for?",
+      "deliverable": "Language and market",
+      "settles": {
+        "any": [
+          "english",
+          "hindi",
+          "tamil",
+          "telugu",
+          "malayalam",
+          "kannada",
+          "british",
+          "american",
+          "india",
+          "us\\b",
+          "uk\\b",
+          "language"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "How it is delivered",
+      "default": "A Google Doc per piece, plus a copy-paste-ready version for the place it will be published.",
+      "question": "Do you want it as a document, or pasted into the site?",
+      "deliverable": "Delivery format",
+      "settles": {
+        "any": [
+          "doc",
+          "google doc",
+          "word",
+          "pdf",
+          "email",
+          "sheet",
+          "paste",
+          "cms",
+          "wordpress"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range, agreed before writing starts.",
+      "question": "What is your budget for the writing?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per word",
+          "per article",
+          "per piece",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When it is needed",
+      "default": "A named date for the first draft, agreed before writing starts.",
+      "question": "When do you need the first draft?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|month|months)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "next week",
+          "monthly"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds of edits. Rewrites after approval are quoted.",
+      "question": "How many rounds of edits should I plan for?",
+      "deliverable": "Round count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:round|rounds|revision|revisions)\\b",
+          "revisions?",
+          "edits",
+          "changes"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Writing only. Design, publishing and images are separate.",
+      "question": "Is there anything here you expect that is not writing?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the writing",
+          "design",
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "Who owns the words, and whether a byline is used",
+      "default": "The client owns the finished writing on payment, and no byline is used unless asked.",
+      "question": "Should this carry my name, or go out as your own?",
+      "deliverable": "Ownership and byline",
+      "settles": {
+        "any": [
+          "own",
+          "ownership",
+          "copyright",
+          "byline",
+          "name",
+          "credit",
+          "ghost"
+        ]
+      }
+    },
+    {
+      "id": "F16",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "The client approves the final text in writing and it is delivered in the agreed format.",
+      "question": "How will we agree the writing is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "publish",
+          "handover"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "id": "presentation",
+  "label": "Presentation",
+  "description": "Pitch decks and slide design.",
+  "order": 13,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The deck and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The content"
+    },
+    {
+      "id": "C",
+      "title": "The design"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Delivery"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the deck is for",
+      "default": "One named purpose: raising money, winning a client, or an internal decision.",
+      "question": "What is this deck meant to achieve?",
+      "deliverable": "Named purpose",
+      "settles": {
+        "any": [
+          "investor",
+          "fundrais",
+          "raise",
+          "pitch",
+          "client",
+          "sales",
+          "proposal",
+          "board",
+          "internal",
+          "conference",
+          "demo day",
+          "competition",
+          "judge"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "Who presents it, and to whom",
+      "default": "The named presenter and the named audience, agreed before design starts.",
+      "question": "Who is presenting, and to whom?",
+      "deliverable": "Presenter and audience",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "How many slides",
+      "default": "A named slide count, agreed before design starts.",
+      "question": "How many slides do you need?",
+      "deliverable": "Slide count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:slide|slides|page|pages|deck)\\b",
+          "short deck",
+          "one pager",
+          "single slide"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "How long the presenter has",
+      "default": "A named time limit, because it decides how much goes on each slide.",
+      "question": "How many minutes do you have to present it?",
+      "deliverable": "Time limit",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:min|mins|minute|minutes|hour)\\b",
+          "seconds",
+          "quick pitch",
+          "five minute"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "What content already exists",
+      "default": "Existing documents, data or notes supplied before design starts.",
+      "question": "What do you already have that I should read first?",
+      "deliverable": "Existing content",
+      "settles": {
+        "any": [
+          "document",
+          "doc\\b",
+          "draft",
+          "notes",
+          "pdf",
+          "attached",
+          "we have",
+          "already",
+          "rough"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "Who writes the narrative",
+      "default": "The client supplies the story. Writing or restructuring it is quoted separately.",
+      "question": "Am I designing around your story, or writing it too?",
+      "deliverable": "Narrative owner",
+      "settles": {
+        "any": [
+          "content",
+          "story",
+          "narrative",
+          "copy",
+          "write",
+          "writing",
+          "you write",
+          "we will write",
+          "already written"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Which numbers and charts must appear",
+      "default": "Every figure comes from the client, with the source named, before it goes on a slide.",
+      "question": "Which numbers and charts should appear, and where did they come from?",
+      "deliverable": "Data supplied",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:%|percent|crore|lakh|million|users|customers|revenue|arr)\\b",
+          "chart",
+          "graph",
+          "data",
+          "projection",
+          "financial",
+          "metrics",
+          "traction"
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "Whether a template or brand must be followed",
+      "default": "The client's template and brand colours, if they have them. Otherwise a deck built to their taste.",
+      "question": "Do you have a template or brand colours this must follow?",
+      "deliverable": "Template and brand",
+      "settles": {
+        "any": [
+          "template",
+          "brand",
+          "colou?rs?",
+          "logo",
+          "font",
+          "guidelines",
+          "theme",
+          "organiser",
+          "their format"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Which format is delivered",
+      "default": "An editable deck in the format the presenter will use, plus a PDF.",
+      "question": "Do you present from PowerPoint, Google Slides or a PDF?",
+      "deliverable": "Delivery format",
+      "settles": {
+        "any": [
+          "ppt",
+          "pptx",
+          "powerpoint",
+          "google slides",
+          "keynote",
+          "pdf",
+          "figma",
+          "canva",
+          "16:9",
+          "4:3"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Whether images or diagrams are made",
+      "default": "Simple diagrams and stock imagery are included. Custom illustration is quoted separately.",
+      "question": "Do you need diagrams or custom images, or only layout?",
+      "deliverable": "Imagery scope",
+      "settles": {
+        "any": [
+          "diagram",
+          "illustration",
+          "image",
+          "images",
+          "icon",
+          "photo",
+          "graphic",
+          "chart",
+          "visual"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range, agreed before design starts.",
+      "question": "What is your budget for the deck?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "per slide",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When it is needed",
+      "default": "A named date, with the presenting date named separately if it is different.",
+      "question": "When do you need the deck, and when do you present?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|hour|hours)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "next week",
+          "present on"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds on the full deck. Further rounds are quoted.",
+      "question": "How many rounds of changes should I plan for?",
+      "deliverable": "Round count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:round|rounds|revision|revisions)\\b",
+          "revisions?",
+          "changes"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Design only. Research, financial modelling and presenting are separate.",
+      "question": "Is there anything here you expect that is not design?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the design",
+          "research",
+          "model",
+          "present it"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "Which files are handed over",
+      "default": "The editable deck, a PDF, and any images used, in one folder.",
+      "question": "Do you need the editable file as well as the PDF?",
+      "deliverable": "File list",
+      "settles": {
+        "any": [
+          "editable",
+          "source",
+          "ppt",
+          "pptx",
+          "pdf",
+          "folder",
+          "images",
+          "files"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "What counts as done",
+      "default": "The client approves the final deck in writing and the files are delivered in the agreed format.",
+      "question": "How will we agree the deck is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "handover",
+          "present"
+        ]
+      }
+    }
+  ]
+}

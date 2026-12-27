@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import Limits from '../components/Limits.jsx'
 import Mascot from '../components/Mascot.jsx'
 
@@ -22,39 +22,29 @@ export default function Paste({
   const itemCount = selected?.item_count ?? 20
   const over = text.length > maxChars
   const canRun = !busy && text.trim().length > 0 && !over
+  const textareaRef = useRef(null)
 
   const counterClass = useMemo(() => (over ? 'paste-count is-over' : 'paste-count'), [over])
+
+  function handleFillSample() {
+    onTextChange(SAMPLE)
+    requestAnimationFrame(() => {
+      const el = textareaRef.current
+      if (el) {
+        el.focus()
+        el.setSelectionRange(SAMPLE.length, SAMPLE.length)
+      }
+    })
+  }
 
   return (
     <main className="screen screen-paste">
       <div className="paste-layout">
         <div className="paste-main">
           <div className="hero-head">
-            <h1 className="hero-title">
-              <span className="hero-line">Paste the request.</span>
-              <span className="hero-line">
-                Get the <span className="hero-block">questions</span>
-              </span>
-              <span className="hero-line">it never answered.</span>
+            <h1 className="paste-title">
+              Paste a client message to check the decisions it leaves open.
             </h1>
-            <div className="hero-annot" aria-hidden="true">
-              <span className="hero-tag">{itemCount} decisions</span>
-              <svg className="hero-arrow" viewBox="0 0 104 62" fill="none">
-                <path
-                  d="M98 6C92 34 70 50 36 55"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M48 43 32 55l17 5"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
           </div>
 
           <p className="hero-lede">
@@ -68,20 +58,31 @@ export default function Paste({
           </p>
 
           <section className="card paste-card" aria-labelledby="paste-heading">
-            <h2 id="paste-heading" className="card-label">
-              The client's message, exactly as it arrived
-            </h2>
+            <div className="paste-card-head">
+              <h2 id="paste-heading" className="card-label">
+                The client's message, exactly as it arrived
+              </h2>
+              <button
+                type="button"
+                className="link-quiet"
+                onClick={handleFillSample}
+                disabled={busy}
+              >
+                Try a sample request
+              </button>
+            </div>
 
             <div className="paste-field">
               <label className="visually-hidden" htmlFor="client-message">
                 Client message
               </label>
               <textarea
+                ref={textareaRef}
                 id="client-message"
                 className={over ? 'paste-area is-over' : 'paste-area'}
                 value={text}
                 onChange={(event) => onTextChange(event.target.value)}
-                placeholder={SAMPLE}
+                placeholder="Paste the client's message here"
                 rows={7}
                 aria-describedby="paste-help"
                 spellCheck="false"
@@ -152,7 +153,7 @@ export default function Paste({
               response with no API key. The statuses are computed by the same engine. Nothing is stored.
             </p>
 
-            <Mascot variant="peek" className="paste-mascot" />
+            <Mascot variant="peek" state={busy ? 'thinking' : 'idle'} className="paste-mascot" />
           </section>
 
           <Limits />

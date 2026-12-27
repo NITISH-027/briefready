@@ -1,0 +1,2858 @@
+{
+ "source": "scripts/agreement.py --base-url http://127.0.0.1:8001 --set data/real_set.json, run 2026-12-27",
+ "briefs_labelled": 52,
+ "summary": {
+  "requests": 52,
+  "rows": 929,
+  "agree": 758,
+  "rate": 0.816,
+  "per_item": [
+   {
+    "item": "ai_assistant/A1",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/A1",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "branding/A1",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "copywriting/A1",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "data_analysis/A1",
+    "agree": 1,
+    "total": 3,
+    "rate": 0.3333
+   },
+   {
+    "item": "graphic_design/A1",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/A1",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/A1",
+    "agree": 2,
+    "total": 4,
+    "rate": 0.5
+   },
+   {
+    "item": "performance/A1",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "photography/A1",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/A1",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "print_design/A1",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/A1",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/A1",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/A1",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/A1",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "web_app/A1",
+    "agree": 5,
+    "total": 8,
+    "rate": 0.625
+   },
+   {
+    "item": "website/A1",
+    "agree": 10,
+    "total": 13,
+    "rate": 0.7692
+   },
+   {
+    "item": "ai_assistant/A2",
+    "agree": 0,
+    "total": 2,
+    "rate": 0.0
+   },
+   {
+    "item": "automation/A2",
+    "agree": 4,
+    "total": 6,
+    "rate": 0.6667
+   },
+   {
+    "item": "branding/A2",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/A2",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "data_analysis/A2",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/A2",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "maintenance/A2",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/A2",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/A2",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/A2",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/A2",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/A2",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/A2",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/A2",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "ui_ux/A2",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/A2",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/A2",
+    "agree": 7,
+    "total": 8,
+    "rate": 0.875
+   },
+   {
+    "item": "website/A2",
+    "agree": 6,
+    "total": 13,
+    "rate": 0.4615
+   },
+   {
+    "item": "ai_assistant/A3",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "automation/A3",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "branding/A3",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/A3",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/A3",
+    "agree": 1,
+    "total": 3,
+    "rate": 0.3333
+   },
+   {
+    "item": "graphic_design/A3",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "maintenance/A3",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/A3",
+    "agree": 2,
+    "total": 4,
+    "rate": 0.5
+   },
+   {
+    "item": "performance/A3",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/A3",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/A3",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/A3",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "security_review/A3",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/A3",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/A3",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/A3",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "web_app/A3",
+    "agree": 5,
+    "total": 8,
+    "rate": 0.625
+   },
+   {
+    "item": "website/A3",
+    "agree": 5,
+    "total": 13,
+    "rate": 0.3846
+   },
+   {
+    "item": "ai_assistant/A4",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "automation/A4",
+    "agree": 3,
+    "total": 6,
+    "rate": 0.5
+   },
+   {
+    "item": "branding/A4",
+    "agree": 0,
+    "total": 2,
+    "rate": 0.0
+   },
+   {
+    "item": "copywriting/A4",
+    "agree": 0,
+    "total": 2,
+    "rate": 0.0
+   },
+   {
+    "item": "data_analysis/A4",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/A4",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "mobile_app/A4",
+    "agree": 3,
+    "total": 4,
+    "rate": 0.75
+   },
+   {
+    "item": "performance/A4",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/A4",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "presentation/A4",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/A4",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/A4",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/A4",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/A4",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/A4",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "web_app/A4",
+    "agree": 7,
+    "total": 8,
+    "rate": 0.875
+   },
+   {
+    "item": "website/A4",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/B4",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/B5",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/B5",
+    "agree": 4,
+    "total": 6,
+    "rate": 0.6667
+   },
+   {
+    "item": "branding/B5",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/B5",
+    "agree": 0,
+    "total": 2,
+    "rate": 0.0
+   },
+   {
+    "item": "data_analysis/B5",
+    "agree": 1,
+    "total": 3,
+    "rate": 0.3333
+   },
+   {
+    "item": "graphic_design/B5",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/B5",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "mobile_app/B5",
+    "agree": 1,
+    "total": 4,
+    "rate": 0.25
+   },
+   {
+    "item": "performance/B5",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/B5",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/B5",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/B5",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "security_review/B5",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/B5",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/B5",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/B5",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/B5",
+    "agree": 6,
+    "total": 8,
+    "rate": 0.75
+   },
+   {
+    "item": "website/B5",
+    "agree": 9,
+    "total": 13,
+    "rate": 0.6923
+   },
+   {
+    "item": "ai_assistant/B6",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/B6",
+    "agree": 2,
+    "total": 6,
+    "rate": 0.3333
+   },
+   {
+    "item": "branding/B6",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/B6",
+    "agree": 0,
+    "total": 2,
+    "rate": 0.0
+   },
+   {
+    "item": "data_analysis/B6",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/B6",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/B6",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/B6",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/B6",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/B6",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/B6",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "print_design/B6",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/B6",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/B6",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/B6",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/B6",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "web_app/B6",
+    "agree": 4,
+    "total": 8,
+    "rate": 0.5
+   },
+   {
+    "item": "website/B6",
+    "agree": 11,
+    "total": 13,
+    "rate": 0.8462
+   },
+   {
+    "item": "ai_assistant/B7",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/B7",
+    "agree": 5,
+    "total": 6,
+    "rate": 0.8333
+   },
+   {
+    "item": "branding/B7",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/B7",
+    "agree": 0,
+    "total": 2,
+    "rate": 0.0
+   },
+   {
+    "item": "data_analysis/B7",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/B7",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/B7",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/B7",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "photography/B7",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/B7",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "print_design/B7",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/B7",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/B7",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/B7",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "video_editing/B7",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/B7",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "website/B7",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   {
+    "item": "branding/B8",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "copywriting/B8",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/B8",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/B8",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "video_editing/B8",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/B8",
+    "agree": 6,
+    "total": 8,
+    "rate": 0.75
+   },
+   {
+    "item": "branding/B9",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/B9",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/C10",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "branding/C10",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "copywriting/C10",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/C10",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/C10",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "mobile_app/C10",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/C10",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/C10",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/C10",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/C10",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/C10",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/C10",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "ui_ux/C10",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/C10",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "web_app/C10",
+    "agree": 6,
+    "total": 8,
+    "rate": 0.75
+   },
+   {
+    "item": "website/C10",
+    "agree": 12,
+    "total": 13,
+    "rate": 0.9231
+   },
+   {
+    "item": "branding/C11",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "print_design/C11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/C11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "video_editing/C11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/C11",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "video_editing/C12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/C7",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/C8",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "automation/C8",
+    "agree": 2,
+    "total": 6,
+    "rate": 0.3333
+   },
+   {
+    "item": "data_analysis/C8",
+    "agree": 2,
+    "total": 3,
+    "rate": 0.6667
+   },
+   {
+    "item": "maintenance/C8",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/C8",
+    "agree": 2,
+    "total": 4,
+    "rate": 0.5
+   },
+   {
+    "item": "performance/C8",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/C8",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/C8",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "security_review/C8",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "seo/C8",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "ui_ux/C8",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "website/C8",
+    "agree": 12,
+    "total": 13,
+    "rate": 0.9231
+   },
+   {
+    "item": "ai_assistant/C9",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/C9",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/C9",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/C9",
+    "agree": 2,
+    "total": 3,
+    "rate": 0.6667
+   },
+   {
+    "item": "graphic_design/C9",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "maintenance/C9",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/C9",
+    "agree": 1,
+    "total": 4,
+    "rate": 0.25
+   },
+   {
+    "item": "performance/C9",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/C9",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "presentation/C9",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/C9",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/C9",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/C9",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/C9",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "web_app/C9",
+    "agree": 7,
+    "total": 8,
+    "rate": 0.875
+   },
+   {
+    "item": "website/C9",
+    "agree": 12,
+    "total": 13,
+    "rate": 0.9231
+   },
+   {
+    "item": "automation/D10",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/D10",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "ai_assistant/D11",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/D11",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/D11",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "data_analysis/D11",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/D11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/D11",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/D11",
+    "agree": 3,
+    "total": 4,
+    "rate": 0.75
+   },
+   {
+    "item": "performance/D11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/D11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/D11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/D11",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/D11",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "website/D11",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/D12",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/D12",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "branding/D12",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "copywriting/D12",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/D12",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/D12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/D12",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/D12",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/D12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/D12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/D12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/D12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/D12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/D12",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/D12",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/D12",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "website/D12",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/D13",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "branding/D13",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/D13",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/D13",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/D13",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/D13",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/D13",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/D13",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/D13",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/D13",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/D13",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "security_review/D13",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/D13",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "ui_ux/D13",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "video_editing/D13",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/D13",
+    "agree": 7,
+    "total": 8,
+    "rate": 0.875
+   },
+   {
+    "item": "website/D13",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/D14",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "branding/D14",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/D14",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/D14",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/D14",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/D14",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/D14",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "photography/D14",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/D14",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/D14",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/D14",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "seo/D14",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/D14",
+    "agree": 0,
+    "total": 2,
+    "rate": 0.0
+   },
+   {
+    "item": "video_editing/D14",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/D14",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "website/D14",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/D15",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "video_editing/D15",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/D15",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "website/D15",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/D16",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/E13",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/E14",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/E14",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/E15",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "branding/E15",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/E15",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/E15",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/E15",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "maintenance/E15",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/E15",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/E15",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/E15",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "presentation/E15",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/E15",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "seo/E15",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/E15",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "ai_assistant/E16",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "branding/E16",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "data_analysis/E16",
+    "agree": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/E16",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "performance/E16",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "presentation/E16",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "print_design/E16",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "security_review/E16",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/E16",
+    "agree": 0,
+    "total": 1,
+    "rate": 0.0
+   },
+   {
+    "item": "ui_ux/E16",
+    "agree": 1,
+    "total": 2,
+    "rate": 0.5
+   },
+   {
+    "item": "video_editing/E16",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "website/E16",
+    "agree": 8,
+    "total": 13,
+    "rate": 0.6154
+   },
+   {
+    "item": "video_editing/E17",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "web_app/E17",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "website/E17",
+    "agree": 9,
+    "total": 13,
+    "rate": 0.6923
+   },
+   {
+    "item": "web_app/E18",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "automation/F15",
+    "agree": 5,
+    "total": 6,
+    "rate": 0.8333
+   },
+   {
+    "item": "automation/F16",
+    "agree": 6,
+    "total": 6,
+    "rate": 1.0
+   },
+   {
+    "item": "copywriting/F16",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "graphic_design/F16",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "photography/F16",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/F17",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "print_design/F17",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "security_review/F17",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "seo/F17",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "ui_ux/F17",
+    "agree": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   {
+    "item": "mobile_app/F18",
+    "agree": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   {
+    "item": "video_editing/F18",
+    "agree": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   {
+    "item": "website/F18",
+    "agree": 11,
+    "total": 13,
+    "rate": 0.8462
+   },
+   {
+    "item": "web_app/F19",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "website/F19",
+    "agree": 12,
+    "total": 13,
+    "rate": 0.9231
+   },
+   {
+    "item": "web_app/F20",
+    "agree": 8,
+    "total": 8,
+    "rate": 1.0
+   },
+   {
+    "item": "website/F20",
+    "agree": 13,
+    "total": 13,
+    "rate": 1.0
+   }
+  ],
+  "disagreements": [
+   {
+    "request": "BR-001",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-001",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-001",
+    "item": "C8",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-001",
+    "item": "F19",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-002",
+    "item": "C10",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-002",
+    "item": "E17",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-003",
+    "item": "A4",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-003",
+    "item": "B5",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-003",
+    "item": "C9",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-003",
+    "item": "D11",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-004",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-004",
+    "item": "C10",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-004",
+    "item": "D12",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-005",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-005",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-005",
+    "item": "B6",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-005",
+    "item": "E16",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-006",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-007",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-007",
+    "item": "A4",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-007",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-007",
+    "item": "B6",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-007",
+    "item": "C8",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-008",
+    "item": "C9",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-008",
+    "item": "C10",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-008",
+    "item": "D14",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-009",
+    "item": "A2",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-009",
+    "item": "C8",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-009",
+    "item": "C10",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-009",
+    "item": "D13",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-009",
+    "item": "E16",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-010",
+    "item": "A1",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-010",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-010",
+    "item": "A4",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-010",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-010",
+    "item": "C10",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-011",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-012",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-012",
+    "item": "C9",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-012",
+    "item": "E16",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-012",
+    "item": "E17",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-012",
+    "item": "F18",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-013",
+    "item": "A2",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-013",
+    "item": "A3",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-013",
+    "item": "A4",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-013",
+    "item": "C9",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-013",
+    "item": "C10",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-014",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-014",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-014",
+    "item": "C8",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-015",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-017",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-017",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-017",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-017",
+    "item": "B7",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-018",
+    "item": "A4",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-018",
+    "item": "B6",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-018",
+    "item": "F15",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-019",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-019",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-019",
+    "item": "B8",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-019",
+    "item": "B9",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-019",
+    "item": "C11",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-020",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-020",
+    "item": "B5",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-020",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-021",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-021",
+    "item": "C9",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-022",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-022",
+    "item": "C10",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-023",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-023",
+    "item": "B5",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-023",
+    "item": "C8",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-023",
+    "item": "C9",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-024",
+    "item": "B5",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-024",
+    "item": "C8",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-025",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-025",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-025",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-025",
+    "item": "E16",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-025",
+    "item": "E17",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-026",
+    "item": "C8",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-026",
+    "item": "D14",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-026",
+    "item": "E15",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-027",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-027",
+    "item": "C9",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-028",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-028",
+    "item": "B8",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-029",
+    "item": "A2",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-029",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-029",
+    "item": "D13",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-029",
+    "item": "E16",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-030",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-030",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-030",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-031",
+    "item": "C8",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-032",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-032",
+    "item": "B8",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-032",
+    "item": "C9",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-033",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-033",
+    "item": "B5",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-033",
+    "item": "D13",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-033",
+    "item": "E16",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-034",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-034",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-035",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-035",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-036",
+    "item": "A1",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-036",
+    "item": "A2",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-036",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-036",
+    "item": "A4",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-036",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-036",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-036",
+    "item": "C8",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-036",
+    "item": "D14",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-036",
+    "item": "E16",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-037",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-037",
+    "item": "B7",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-037",
+    "item": "D14",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-037",
+    "item": "E16",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-038",
+    "item": "A1",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-038",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-039",
+    "item": "A1",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-039",
+    "item": "B6",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-039",
+    "item": "B7",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-039",
+    "item": "C8",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-039",
+    "item": "E16",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-040",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-040",
+    "item": "A2",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-040",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-040",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-040",
+    "item": "B6",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-040",
+    "item": "B7",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-040",
+    "item": "D11",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-041",
+    "item": "A2",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-041",
+    "item": "B6",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-041",
+    "item": "B7",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-042",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-042",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-042",
+    "item": "E16",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-043",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-043",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-043",
+    "item": "B5",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-043",
+    "item": "C8",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-043",
+    "item": "C9",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-044",
+    "item": "A1",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-044",
+    "item": "A3",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-044",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-044",
+    "item": "C8",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-045",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-045",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-046",
+    "item": "A4",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-046",
+    "item": "B6",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-046",
+    "item": "C8",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-047",
+    "item": "A1",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-047",
+    "item": "B6",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-047",
+    "item": "D13",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-048",
+    "item": "B5",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-048",
+    "item": "D10",
+    "hand": "Missing",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-049",
+    "item": "A3",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-049",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-050",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-050",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-050",
+    "item": "E17",
+    "hand": "Missing",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-051",
+    "item": "A1",
+    "hand": "Unclear",
+    "system": "Confirmed"
+   },
+   {
+    "request": "BR-051",
+    "item": "A3",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-051",
+    "item": "C10",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-052",
+    "item": "A2",
+    "hand": "Confirmed",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-052",
+    "item": "B5",
+    "hand": "Confirmed",
+    "system": "Unclear"
+   },
+   {
+    "request": "BR-052",
+    "item": "E16",
+    "hand": "Unclear",
+    "system": "Missing"
+   },
+   {
+    "request": "BR-052",
+    "item": "F18",
+    "hand": "Confirmed",
+    "system": "Missing"
+   }
+  ]
+ }
+}

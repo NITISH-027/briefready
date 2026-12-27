@@ -5,11 +5,44 @@ returns two things per checklist item, a span and a vague flag, and nothing
 else. Code then decides:
 
     no span, or a span that is not in the pasted text   -> Missing
-    span found, wording vague                           -> Unclear
-    span found, wording specific                        -> Confirmed
+    span found, but its wording leaves the answer open  -> Unclear
+    span found, wording specific, decision settled      -> Confirmed
 
 There is no path from the model to a status, which is the claim the Round 1
 plan makes in Section 5.6 and Figure 3.
+
+Two questions decide the middle line, and they are asked in this order.
+
+1. Does the wording leave the answer open? That is a question about the shape
+   of the sentence, so it is answered by named rules, not by a bag of words:
+
+       alternative       two answers offered for one slot ("3 or 4 pages")
+       approximate       a quantity given approximately ("around 50,000")
+       open_count        a count with nothing enumerated behind it ("a few pages")
+       soft_value        a wish attached to a number ("within 3 weeks if possible")
+       quality_only      a judgement with no object named ("modern", "load fast")
+
+   Those five are the whole of "vague" in code. A span that names something --
+   a number, a list, a proper noun, an object, an action the client asked for --
+   is not vague, whatever a politeness word in the same sentence suggests. That
+   is why "it would be great if you can add a blog section" is Confirmed while
+   "within 3 weeks if possible" stays Unclear: the first asks for a named thing,
+   the second puts a value on a wish.
+
+   The trained classifier and the old lexicon are still here, but they now only
+   answer for spans with no substance at all -- a span made entirely of generic
+   words. A classifier that says "vague" can no longer knock down a sentence
+   that names what it wants.
+
+2. Does the client's words settle *this* decision? That is a question about the
+   decision, so it is answered by the decision's own `settles` block in the
+   checklist file, when the item has one. A span can be perfectly specific and
+   still not answer the question it was found for: "get a website built for my
+   business" is concrete, and it still does not say what the business sells.
+   Such a row is Unclear, not Confirmed.
+
+An item with no `settles` block keeps the old behaviour, so a checklist file
+written before this layer existed still works.
 """
 
 from __future__ import annotations
@@ -31,7 +64,8 @@ MAX_SPAN_CHARS = 400
 # is what the product used before the classifier existed, and it is still the
 # fallback: when the weights file is missing, unreadable, or the span is one the
 # model has no evidence about, these words decide. Like the classifier it only
-# ever looks at the span, never at the status.
+# ever looks at the span, never at the status, and it only runs on a span whose
+# shape the named rules could not settle.
 VAGUE_TERMS = (
     "modern", "contemporary", "stylish", "sleek", "clean", "minimal", "simple",
     "basic", "standard", "usual", "typical", "normal", "professional", "polished",
@@ -47,7 +81,8 @@ VAGUE_TERMS = (
     "appropriate", "proper", "decent", "suitable", "similar", "like that",
 )
 
-_NUMERIC_ALTERNATIVE = re.compile(r"\b\d+\s*(?:-|\u2013|to|or)\s*\d+\b", re.IGNORECASE)
+_VALUE = re.compile(r"\d")
+_NUMERIC_ALTERNATIVE = re.compile(r"\b\d+\s*(?:-|\u2013|\u2014|to|or)\s*\d+\b", re.IGNORECASE)
 
 _VAGUE_PATTERNS = tuple(
     re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE) if " " not in term and "-" not in term
@@ -55,6 +90,443 @@ _VAGUE_PATTERNS = tuple(
     for term in VAGUE_TERMS
 )
 
+
+# --------------------------------------------------------------------------
+# what makes wording too loose to build from
+# --------------------------------------------------------------------------
+
+# Two answers offered for one slot. A count the client has not fixed, an open
+# list, "or similar": whichever answer the builder picks, the client may have
+# meant the other.
+_ALTERNATIVE_OTHER = re.compile(
+    r"\b(?:either)\b[^.;]{0,60}\bor\b"                   # either X or Y
+    r"|\betc\b|\band so on\b|\bor similar\b|\band more\b"
+    r"|\bor something\b|\bsomething like that\b|\bwhichever\b|\bwhatever\b",
+    re.IGNORECASE,
+)
+_ALTERNATIVE = _NUMERIC_ALTERNATIVE
+
+# A quantity or a date given approximately. The approximator has to be attached
+# to a number, otherwise the word "about" in a page list ("Home, About,
+# Services") would read as an estimate.
+_APPROXIMATE = re.compile(
+    r"\b(?:around|about|approx\.?|approximately|roughly|circa|nearly|almost|"
+    r"somewhere|up to|no more than|not more than|in the region of|more or less|"
+    r"give or take|ballpark)\b[\s\w\u20b9$\u20ac\u00a3.,\-]{0,14}?\d"
+    r"|\d[\s\w\u20b9$\u20ac\u00a3.,\-]{0,14}?\b(?:or so|ish)\b",
+    re.IGNORECASE,
+)
+
+# A count the client has not fixed, with nothing enumerated behind it.
+_OPEN_COUNT = re.compile(
+    r"\b(?:a few|few|some|several|various|couple|a couple of|handful|a handful of|"
+    r"bunch|a bunch of|lots of|a lot of|a number of|a range of|a set of)\b",
+    re.IGNORECASE,
+)
+
+# A condition attached to a stated value: "within 3 weeks if possible",
+# "probably 4 pages", "hopefully by June". The condition is what leaves the
+# value open, so the marker has to be conditional rather than merely polite.
+# "We'd like three pages" states a count the client has fixed; "if possible"
+# does not.
+_POSSIBILITY = re.compile(
+    r"\b(?:if possible|if you can|if that'?s possible|would be great if|would be nice if|"
+    r"hoping|hope to|ideally|hopefully|maybe|perhaps|probably|might|could be|"
+    r"thinking of|thinking about|planning to|aiming for|targeting|something around|"
+    r"something like)\b",
+    re.IGNORECASE,
+)
+
+_VALUE = re.compile(
+    r"\d"
+    r"|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|"
+    r"half|quarter|a couple)\b",
+    re.IGNORECASE,
+)
+
+# Digits that belong to a way of reaching the client are not an answer about
+# the work. "contact me at 9876543210 asap" says nothing about the budget, so
+# the number has to come out before a span is read as a stated value.
+_CONTACT_LINK = re.compile(
+    r"[\w.+-]+@[\w-]+\.[\w.-]+"  # email
+    r"|https?://\S+|www\.\S+",  # url
+    re.IGNORECASE,
+)
+_CONTACT_RUN = re.compile(r"\+?[\d][\d\s().-]{5,}\d")
+
+
+def _strip_contacts(text: str) -> str:
+    """The span with emails, links and phone numbers taken out.
+
+    A run of digits only counts as a phone number when it carries ten or more
+    of them, so a real price with separators ("1,00,000") survives.
+    """
+
+    def drop(match: re.Match[str]) -> str:
+        run = match.group(0)
+        digits = sum(character.isdigit() for character in run)
+        return " " if digits >= 10 else run
+
+    return _CONTACT_RUN.sub(drop, _CONTACT_LINK.sub(" ", text or ""))
+
+# The words that can sit around a phone number or an address without saying
+# anything about the work. A span made only of these settles no decision: "call
+# me on 98765 43210" is not an answer about the budget.
+_CONTACT_FILLER = {
+    "contact", "contacts", "me", "us", "him", "her", "them", "at", "on", "in",
+    "call", "calls", "mail", "email", "e-mail", "phone", "mobile", "number",
+    "reach", "via", "please", "asap", "soon", "here", "my", "our", "your",
+    "you", "can", "could", "the", "a", "an", "is", "it", "and", "or", "to",
+    "of", "for", "with", "text", "whatsapp", "ping", "dm", "message", "send",
+}
+
+
+def _only_contact(text: str) -> bool:
+    """True when the span is a way of reaching the client and nothing else."""
+    if not (_CONTACT_LINK.search(text) or _CONTACT_RUN.search(text)):
+        return False
+    rest = _strip_contacts(text)
+    if _VALUE.search(rest):
+        return False
+    words = re.findall(r"[a-z0-9']+", rest.lower())
+    return bool(words) and all(word in _CONTACT_FILLER for word in words)
+
+
+
+# A message can mention the work and still not be a request. A signature block
+# names the sender, their number and their site; none of it asks for anything.
+# So a very short message needs one of these words before it counts as a brief.
+_REQUEST_WORDS = {
+    "need", "needs", "needed", "want", "wants", "wanted", "looking", "look",
+    "require", "requires", "required", "can", "could", "would", "please",
+    "build", "built", "make", "create", "design", "redesign", "develop",
+    "developing", "help", "quote", "hire", "interested", "planning", "hoping",
+    "asking", "venum", "vendum", "kudu", "kudunga", "chahiye", "chaiye",
+    "kavali", "kavale", "bhavo",
+    # naming the thing is itself an ask when it is the only content
+    "site", "website", "web", "page", "pages", "landing", "app", "mobile",
+    "android", "ios", "store", "shop", "ecommerce", "commerce", "portfolio",
+    "blog", "dashboard", "bot", "tool", "portal", "redesign", "automation",
+}
+
+
+# Greetings, thanks and signature furniture. They are removed before the
+# message is measured, so "hello sir, how are you?" cannot pass for a brief.
+_PLEASANTRY = {
+    "hi", "hello", "hey", "dear", "sir", "madam", "ma'am", "thanks", "thank",
+    "regards", "regard", "sincerely", "best", "kindly", "greetings", "good",
+    "morning", "afternoon", "evening", "how", "are", "you", "your", "yours",
+    "is", "it", "going", "hope", "well", "doing", "fine", "founder", "ceo",
+    "owner", "director", "manager", "proprietor", "mr", "mrs", "ms", "dr",
+    "truly", "and", "the", "a", "an", "of", "to", "for", "from", "at",
+}
+
+
+def has_request(text: str) -> bool:
+    """True when the message reads as an ask, not a greeting or a signature.
+
+    A long message is given the benefit of the doubt; a short one has to say
+    what it wants. Contact details are removed first, so a footer of numbers
+    and links cannot pass for a brief on its own.
+    """
+    rest = _strip_contacts(text or "")
+    words = [word for word in re.findall(r"[a-z']+", rest.lower()) if word not in _PLEASANTRY]
+    if len(words) >= 3:
+        return True
+    return any(word in _REQUEST_WORDS for word in words)
+
+
+# Words that describe a judgement rather than name a thing.
+_QUALITY = {
+    "modern", "contemporary", "stylish", "sleek", "clean", "minimal", "minimalist",
+    "simple", "basic", "standard", "usual", "typical", "normal", "professional",
+    "polished", "nice", "good", "great", "better", "best", "cool", "pretty",
+    "beautiful", "attractive", "engaging", "interactive", "dynamic", "creative",
+    "premium", "robust", "scalable", "flexible", "reasonable", "affordable",
+    "cheap", "quality", "quick", "quickly", "fast", "faster", "soon", "speedy",
+    "promptly", "urgent", "asap", "easy", "smooth", "seamless", "friendly",
+    "proper", "properly", "appropriate", "decent", "suitable", "similar",
+    "user-friendly", "mobile-friendly", "friendly", "responsive", "fresh",
+    "sharp", "crisp", "elegant", "tasteful", "classy", "vibrant", "lively",
+    "warm", "bold", "subtle", "lightweight", "powerful", "reliable", "stable",
+    "high-quality", "on-brand", "impressive", "amazing", "awesome", "lovely",
+    "pleasant", "appealing", "clean-looking", "slick", "flashy", "busy", "plain",
+}
+
+# Words that point at a topic without naming anything inside it.
+_GENERIC = {
+    "business", "businesses", "company", "companies", "brand", "project",
+    "website", "websites", "site", "sites", "web", "page", "pages", "thing",
+    "things", "stuff", "work", "product", "products", "service", "services",
+    "customer", "customers", "client", "clients", "people", "person", "user",
+    "users", "idea", "ideas", "look", "looks", "feel", "way", "kind", "sort",
+    "type", "lot", "something", "anything", "everything", "nothing", "more",
+    "line", "hand", "part", "bit", "sense", "level", "feature", "features",
+    "content", "information", "info", "detail", "details", "need", "needs",
+    "requirement", "requirements", "budget", "price", "cost", "money", "time",
+    "load", "use", "make", "get", "add", "put", "keep", "go", "come", "help",
+    "share", "bring", "let", "know", "think", "want", "like", "take", "give",
+    "set", "run", "build", "create", "provide", "include", "ensure", "allow",
+    "show", "tell", "send", "see", "try", "start", "finish", "deliver",
+    "support", "handle", "manage", "test", "testing", "check", "review",
+    "possible", "please", "thanks", "thank",
+    "additional", "further", "other", "new", "old", "next", "last", "first",
+    "own", "same", "different", "whole", "full", "real", "actual", "general",
+    "overall", "main", "key", "basic", "small", "large", "big", "long", "short",
+    "built", "made", "done", "sent", "given", "took", "taken", "wrote", "written",
+    "ran", "kept", "brought", "spent", "paid", "chose", "chosen", "put", "cut",
+    "found", "got", "gotten", "became", "began", "begun", "seen", "shown", "told",
+    "asked", "called", "used", "added", "included", "provided", "needed", "wanted",
+    "looking", "getting", "building", "making", "doing", "using", "adding",
+    "including", "providing", "needing", "wanting", "having", "being",
+}
+
+_STOP = {
+    "a", "an", "the", "is", "are", "was", "were", "be", "been", "being", "am",
+    "to", "of", "for", "in", "on", "at", "by", "with", "from", "into", "onto",
+    "and", "or", "but", "if", "as", "so", "than", "then", "that", "this",
+    "these", "those", "it", "its", "we", "you", "i", "he", "she", "they",
+    "them", "our", "your", "my", "us", "me", "his", "her", "their", "there",
+    "here", "what", "which", "who", "whom", "whose", "when", "where", "why",
+    "how", "can", "will", "would", "should", "could", "may", "might", "must",
+    "do", "does", "did", "have", "has", "had", "not", "no", "yes", "very",
+    "more", "most", "also", "just", "only", "too", "up", "out", "off", "down",
+    "all", "any", "each", "both", "every", "such", "own", "same", "one",
+    "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "about", "around", "like", "well", "now", "still", "even", "much", "many",
+    "because", "while", "during", "after", "before", "again", "once",
+    "don", "doesn", "didn", "isn", "aren", "wasn", "weren", "won", "wouldn",
+    "couldn", "shouldn", "haven", "hasn", "hadn", "let",
+}
+
+_WORD = re.compile(r"[a-z0-9][a-z0-9'@._+#-]*")
+
+
+def _base(word: str) -> str:
+    """The word with a common suffix taken off, so a vocabulary entry written
+    once covers its inflections: "thinking" -> "think", "properly" -> "proper"."""
+    for suffix in ("ing", "ed", "ly", "es", "s"):
+        if len(word) > len(suffix) + 3 and word.endswith(suffix):
+            return word[: -len(suffix)]
+    return word
+
+
+def _in(word: str, vocabulary: set[str]) -> bool:
+    return word in vocabulary or _base(word) in vocabulary
+
+
+def _words(text: str) -> list[str]:
+    return _WORD.findall((text or "").lower())
+
+
+def _content_words(text: str) -> list[str]:
+    """The words that carry meaning: no function words, and no contractions.
+
+    "I'm thinking something minimal" is a judgement with nothing named, and it
+    only reads that way once "I'm" stops counting as a thing.
+    """
+    out: list[str] = []
+    for word in _words(text):
+        head = word.split("'")[0]
+        if word in _STOP or head in _STOP:
+            continue
+        out.append(word)
+    return out
+
+
+def _enumerates(span: str) -> bool:
+    """Does the span name at least two specific items?
+
+    A list of proper nouns or numbers settles "which pages" even when it is
+    introduced by "a few": "a few key pages like Home, About, Services,
+    Portfolio, and a Contact form" names the pages, so the count being open
+    does not leave the answer open.
+    """
+    parts = re.split(r",|;|\band\b|\bor\b", span or "")
+    specific = 0
+    for part in parts:
+        tokens = [token for token in re.findall(r"[A-Za-z][A-Za-z0-9'&.-]*|\d[\d,.]*", part or "")]
+        for index, token in enumerate(tokens):
+            if re.match(r"\d", token):
+                specific += 1
+                break
+            if index > 0 and token[:1].isupper():
+                specific += 1
+                break
+    return specific >= 2
+
+
+def _quality_only(span: str) -> bool:
+    """Is the span nothing but a judgement about how it should be?
+
+    "modern", "nice and clean", "load fast", "budget friendly", "minimal and in
+    line with our brand": a quality word and generic filler, and nothing that
+    names a thing the builder could act on.
+    """
+    content = _content_words(span)
+    if not content:
+        return False
+    if not any(_in(word, _QUALITY) for word in content):
+        return False
+    return all(_in(word, _QUALITY) or _in(word, _GENERIC) for word in content)
+
+
+def _names_something(span: str) -> bool:
+    """Does the span name a thing, rather than only talk about one?"""
+    if re.search(r"\d", span or ""):
+        return True
+    if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+|https?://|\bwww\.", span or ""):
+        return True
+    tokens = re.findall(r"[A-Za-z][A-Za-z0-9'&.-]*", span or "")
+    for index, token in enumerate(tokens):
+        if index > 0 and token[:1].isupper():
+            return True
+    return any(not _in(word, _QUALITY) and not _in(word, _GENERIC) for word in _content_words(span))
+
+
+def _lexicon_says_vague(span: str) -> bool:
+    return any(pattern.search(span) for pattern in _VAGUE_PATTERNS)
+
+
+def vague_signal(span: str, context: str = "") -> tuple[bool, str]:
+    """Is this wording too loose to build from, and which rule said so?
+
+    The named rules come first, because they are about the shape of the
+    sentence. The classifier and the lexicon answer only for a span that names
+    nothing, so neither of them can knock down a sentence that states what the
+    client wants.
+
+    `context` is the client's sentence around the span. It is used for one
+    thing only: an open count ("a few pages") is not open when the same
+    sentence lists the pages behind it.
+    """
+
+    if not span:
+        return False, "none"
+
+    if _NUMERIC_ALTERNATIVE.search(span):
+        return True, "numeric_alternative"
+
+    # A stated value is an answer. A hedge around it changes how firm it is,
+    # not whether the client gave one, so a span carrying a number, a price or
+    # a duration is never vague however it is worded.
+    if _VALUE.search(_strip_contacts(span)):
+        return False, "value"
+    if _ALTERNATIVE_OTHER.search(span):
+        return True, "alternative"
+    if _APPROXIMATE.search(span):
+        return True, "approximate"
+    if _OPEN_COUNT.search(span) and not (_enumerates(span) or _enumerates(context)):
+        return True, "open_count"
+    if _POSSIBILITY.search(span) and _VALUE.search(span):
+        return True, "soft_value"
+    if _quality_only(span):
+        verdict = vagueness.is_vague(span)
+        if verdict:
+            return True, "classifier"
+        if verdict is None and _lexicon_says_vague(span):
+            return True, "lexicon"
+        return True, "quality_only"
+    if _names_something(span):
+        return False, "named"
+    if _enumerates(span):
+        return False, "named"
+
+    verdict = vagueness.is_vague(span)
+    if verdict is not None:
+        return verdict, "classifier"
+    return _lexicon_says_vague(span), "lexicon"
+
+
+def is_vague(span: str) -> bool:
+    """Is this wording too loose to build from?"""
+    return vague_signal(span)[0]
+
+
+# --------------------------------------------------------------------------
+# does the client's words settle this decision
+# --------------------------------------------------------------------------
+
+_SETTLES_KEYS = {"any", "all", "none", "named"}
+
+
+def validate_settles(spec: Any) -> list[str]:
+    """A `settles` block has to be four kinds of list and compile."""
+    if spec is None:
+        return []
+    if not isinstance(spec, dict):
+        return ["settles must be an object"]
+    problems: list[str] = []
+    for key in spec:
+        if key not in _SETTLES_KEYS:
+            problems.append(f"settles has unknown key {key}")
+    for key in ("any", "all", "none"):
+        value = spec.get(key)
+        if value is None:
+            continue
+        if not isinstance(value, list) or not all(isinstance(entry, str) for entry in value):
+            problems.append(f"settles.{key} must be a list of patterns")
+            continue
+        for pattern in value:
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                problems.append(f"settles.{key} has a bad pattern ({exc})")
+    if "named" in spec and not isinstance(spec["named"], bool):
+        problems.append("settles.named must be true or false")
+    return problems
+
+
+def _matches(pattern: str, text: str) -> bool:
+    try:
+        return re.search(pattern, text or "", re.IGNORECASE) is not None
+    except re.error:
+        return False
+
+
+def settles(span: str, sentence: str, spec: dict | None) -> bool:
+    """Do these words answer the decision, or only touch it?
+
+    The span is the model's quote. The sentence is the client's own sentence
+    around it, used because a model often quotes the two words it is sure of
+    out of a sentence that settles the decision.
+
+    `none` is checked against the span only: a word that reopens the answer has
+    to be in the words the model chose.
+    """
+    if not spec:
+        return True
+    for pattern in spec.get("none") or []:
+        if _matches(pattern, span):
+            return False
+    for pattern in spec.get("all") or []:
+        if not _matches(pattern, span) and not _matches(pattern, sentence):
+            return False
+    any_patterns = spec.get("any") or []
+    if any_patterns and not any(_matches(pattern, span) or _matches(pattern, sentence)
+                                for pattern in any_patterns):
+        return False
+    if spec.get("named") and not _names_something(span):
+        return False
+    return True
+
+
+def _sentence_around(text: str, start: int, end: int) -> str:
+    stop = ".!?\n"
+    left = start
+    while left > 0 and text[left - 1] not in stop:
+        left -= 1
+    right = end
+    while right < len(text) and text[right] not in stop:
+        right += 1
+    if right < len(text):
+        right += 1
+    return text[left:right].strip()
+
+
+# --------------------------------------------------------------------------
+# quoting the client
+# --------------------------------------------------------------------------
 
 def normalise(text: str) -> tuple[str, list[int]]:
     """Case-fold and collapse whitespace, keeping a map back to source indices.
@@ -125,31 +597,17 @@ def find_span(source_text: str, span: Any) -> tuple[int, int] | None:
     return (start, end)
 
 
-def vague_signal(span: str) -> tuple[bool, str]:
-    """Is this wording too loose to build from, and which signal said so?
+# --------------------------------------------------------------------------
+# the decision
+# --------------------------------------------------------------------------
 
-    Order: the numeric-alternative shape (a rule, not a model), then the
-    trained classifier, then the lexicon. The classifier answers for the spans
-    it has evidence about; the lexicon answers for everything else, so a
-    missing or retrained model can never make the three statuses stop working.
-    """
-    if not span:
-        return False, "none"
-    if _NUMERIC_ALTERNATIVE.search(span):
-        return True, "numeric_alternative"
-    verdict = vagueness.is_vague(span)
-    if verdict is not None:
-        return verdict, "classifier"
-    return any(pattern.search(span) for pattern in _VAGUE_PATTERNS), "lexicon"
-
-
-def is_vague(span: str) -> bool:
-    """Is this wording too loose to build from?"""
-    return vague_signal(span)[0]
-
-
-def decide(source_text: str, span: Any, vague_flag: bool) -> tuple[str, tuple[int, int] | None, bool, str]:
-    """The decision, plus which second signal was consulted.
+def decide(
+    source_text: str,
+    span: Any,
+    vague_flag: bool,
+    item: dict | None = None,
+) -> tuple[str, tuple[int, int] | None, bool, str]:
+    """The decision, plus which rule was consulted.
 
     Returns (status, offsets, vague, signal).
     """
@@ -157,10 +615,21 @@ def decide(source_text: str, span: Any, vague_flag: bool) -> tuple[str, tuple[in
     if offsets is None:
         return (MISSING, None, False, "none")
     matched = source_text[offsets[0]:offsets[1]]
-    code_vague, signal = vague_signal(matched)
+    # A phone number or an address says how to reach the client, not what they
+    # want built, so it settles nothing.
+    if _only_contact(matched):
+        return (MISSING, None, False, "contact_only")
+    sentence = _sentence_around(source_text, offsets[0], offsets[1])
+    code_vague, signal = vague_signal(matched, sentence)
     vague = bool(vague_flag) or code_vague
     if vague:
         return (UNCLEAR, offsets, True, signal)
+
+    spec = (item or {}).get("settles")
+    if spec:
+        if not settles(matched, sentence, spec):
+            return (UNCLEAR, offsets, True, "not_settled")
+
     return (CONFIRMED, offsets, False, signal)
 
 
@@ -202,7 +671,7 @@ def evaluate(source_text: str, checklist: dict, model_items: Iterable[dict] | No
             })
             raw_span = None
 
-        status, offsets, vague, signal = decide(source_text, raw_span, model_vague)
+        status, offsets, vague, signal = decide(source_text, raw_span, model_vague, item)
 
         if status == MISSING and isinstance(raw_span, str) and raw_span.strip():
             discarded.append({
@@ -222,6 +691,7 @@ def evaluate(source_text: str, checklist: dict, model_items: Iterable[dict] | No
             "vague": vague,
             "model_vague": model_vague,
             "vague_signal": signal,
+            "label": item.get("label", ""),
             "default": item.get("default", ""),
             "question": item.get("question", ""),
             "deliverable": item.get("deliverable", ""),
@@ -239,9 +709,13 @@ def evaluate(source_text: str, checklist: dict, model_items: Iterable[dict] | No
     # A page of nothing but Missing is not an answer, it is a failed run.
     suspect = counts["total"] > 0 and counts[MISSING.lower()] == counts["total"]
 
-    # Which signal actually decided the vague rows, and whether the trained
+    # Which rule actually decided the vague rows, and whether the trained
     # classifier was loaded at all. Reported, never used to set a status.
-    signals: dict[str, int] = {"classifier": 0, "lexicon": 0, "numeric_alternative": 0}
+    signals: dict[str, int] = {
+        "classifier": 0, "lexicon": 0, "numeric_alternative": 0,
+        "alternative": 0, "approximate": 0, "open_count": 0,
+        "soft_value": 0, "quality_only": 0, "not_settled": 0,
+    }
     for row in rows:
         if row["status"] == UNCLEAR and row["vague_signal"] in signals:
             signals[row["vague_signal"]] += 1

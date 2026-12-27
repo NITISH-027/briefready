@@ -136,7 +136,6 @@ export default function Landing() {
         <a className="l-word" href="/">
           BriefReady
         </a>
-        <span className="l-pill l-pill-outline l-pill-sm">ROUND 2</span>
         <a className="l-pill l-pill-outline l-top-cta" href="/app">
           Open the tool
         </a>

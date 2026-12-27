@@ -1,0 +1,356 @@
+{
+  "id": "performance",
+  "label": "Performance",
+  "description": "Making an existing site or app faster.",
+  "order": 17,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The site and the ask"
+    },
+    {
+      "id": "B",
+      "title": "The measurement"
+    },
+    {
+      "id": "C",
+      "title": "The work"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Verification"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "Which site and pages",
+      "default": "A named address and the pages in scope, agreed before work starts.",
+      "question": "Which site is this, and which pages are slow?",
+      "deliverable": "Site and pages",
+      "settles": {
+        "any": [
+          "website",
+          "site",
+          "https?://",
+          "\\bwww\\.",
+          "pages?",
+          "homepage",
+          "product page",
+          "checkout"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "How slow it is today, measured",
+      "default": "A measured baseline: the current load time or score, taken on a named tool and device.",
+      "question": "What does it score today, and on which tool?",
+      "deliverable": "Measured baseline",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:second|seconds|sec|s)\\b",
+          "score",
+          "pagespeed",
+          "lighthouse",
+          "gtmetrix",
+          "core web vitals",
+          "slow",
+          "load time"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "What the target is",
+      "default": "A named target, in the same units as the baseline, agreed before work starts.",
+      "question": "What are we aiming for: under two seconds, a score, a ranking?",
+      "deliverable": "Named target",
+      "settles": {
+        "any": [
+          "under \\d+",
+          "\\d+[\\s-]*(?:second|seconds|sec)\\b",
+          "score",
+          "target",
+          "aim",
+          "goal",
+          "faster than",
+          "below"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "Which device and connection the target applies to",
+      "default": "Mobile on a mid-range phone over 4G, because that is what most visitors use.",
+      "question": "Should the target hold on mobile, desktop, or both?",
+      "deliverable": "Measurement conditions",
+      "settles": {
+        "any": [
+          "mobile",
+          "desktop",
+          "phone",
+          "4g",
+          "3g",
+          "slow connection",
+          "both",
+          "tablet"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "What is known to be causing it",
+      "default": "A named cause if the client knows one, otherwise the first task is finding it.",
+      "question": "Do you know what is slowing it down: plugins, images, hosting?",
+      "deliverable": "Known causes",
+      "settles": {
+        "any": [
+          "plugin",
+          "plugins",
+          "image",
+          "images",
+          "hosting",
+          "host",
+          "shared",
+          "server",
+          "script",
+          "video",
+          "database",
+          "theme",
+          "don't know",
+          "do not know"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "Whether the design can change",
+      "default": "The design stays as it is unless the client allows changes.",
+      "question": "Can the look of the site change, or must it stay exactly as it is?",
+      "deliverable": "Design constraint",
+      "settles": {
+        "any": [
+          "don't redesign",
+          "do not redesign",
+          "same design",
+          "no redesign",
+          "can change",
+          "keep the design",
+          "look the same"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Whether plugins, theme or stack can change",
+      "default": "Plugins and theme may be replaced where they are the cause, with the client told first.",
+      "question": "Can I remove or replace plugins, or change the theme?",
+      "deliverable": "Stack constraint",
+      "settles": {
+        "any": [
+          "plugin",
+          "plugins",
+          "theme",
+          "remove",
+          "replace",
+          "can change",
+          "cannot change",
+          "must keep"
+        ]
+      }
+    },
+    {
+      "id": "C8",
+      "section": "C",
+      "decision": "What will actually be changed",
+      "default": "A named list of changes, agreed before any of them is made.",
+      "question": "What do you expect to be changed to make it faster?",
+      "deliverable": "Change list",
+      "settles": {
+        "any": [
+          "compress",
+          "cache",
+          "caching",
+          "cdn",
+          "lazy",
+          "minif",
+          "image",
+          "images",
+          "script",
+          "code",
+          "hosting",
+          "database"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Whether content and images can be replaced",
+      "default": "Images are compressed and resized; replacing them is the client's job unless agreed.",
+      "question": "Can I compress or replace the images on the site?",
+      "deliverable": "Content changes",
+      "settles": {
+        "any": [
+          "image",
+          "images",
+          "photo",
+          "photos",
+          "compress",
+          "resize",
+          "replace",
+          "content",
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Who deploys the changes",
+      "default": "The client or their developer deploys, or access is given for the work to be applied.",
+      "question": "Who applies the changes to the live site?",
+      "deliverable": "Deploy owner",
+      "settles": {
+        "any": [
+          "deploy",
+          "push",
+          "live",
+          "access",
+          "i will",
+          "we will",
+          "developer",
+          "you do it",
+          "staging"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range, agreed before work starts.",
+      "question": "What is your budget for this?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "rate",
+          "per hour"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "When it is needed",
+      "default": "A named date, agreed before work starts.",
+      "question": "When do you need it faster by?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks|hour|hours)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "next week",
+          "launch"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "What happens if the changes break something",
+      "default": "A backup is taken first, and the previous state is restored if the site breaks.",
+      "question": "If a change breaks the site, what should happen?",
+      "deliverable": "Rollback rule",
+      "settles": {
+        "any": [
+          "backup",
+          "restore",
+          "rollback",
+          "revert",
+          "breaks",
+          "undo",
+          "safety"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Speed work only. Redesign, new features and content writing are separate.",
+      "question": "Is there anything here you expect that is not speed work?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "redesign",
+          "new feature",
+          "content"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "section": "E",
+      "decision": "How the result is verified",
+      "default": "The same tool and device as the baseline, measured again after the work, with both numbers shown.",
+      "question": "How should we prove it got faster?",
+      "deliverable": "Verification method",
+      "settles": {
+        "any": [
+          "measure",
+          "verify",
+          "same tool",
+          "pagespeed",
+          "lighthouse",
+          "gtmetrix",
+          "before and after",
+          "report",
+          "score"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "What counts as done",
+      "default": "The named target is met on the named device, measured on the named tool, and the client confirms in writing.",
+      "question": "How will we agree this is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "target met",
+          "sign ?off",
+          "deliver",
+          "confirm"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "print_design",
+  "label": "Print design",
+  "description": "Menus, flyers, posters and anything that goes to a printer.",
+  "order": 12,
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "A",
+      "title": "The piece and the ask"
+    },
+    {
+      "id": "B",
+      "title": "Content"
+    },
+    {
+      "id": "C",
+      "title": "Print production"
+    },
+    {
+      "id": "D",
+      "title": "Money and scope"
+    },
+    {
+      "id": "E",
+      "title": "Files and handover"
+    },
+    {
+      "id": "F",
+      "title": "Done"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "section": "A",
+      "decision": "What the piece is",
+      "default": "One named piece of print, agreed before design starts.",
+      "question": "What are we designing: a menu, a flyer, a poster, a card?",
+      "deliverable": "Named piece",
+      "settles": {
+        "named": true
+      }
+    },
+    {
+      "id": "A2",
+      "section": "A",
+      "decision": "The size and the number of pages",
+      "default": "A named size and page count in the printer's terms, agreed before design starts.",
+      "question": "What size is it, and how many pages or sides?",
+      "deliverable": "Size and extent",
+      "settles": {
+        "any": [
+          "a4",
+          "a3",
+          "a5",
+          "\\d+\\s*[x×]\\s*\\d+",
+          "mm",
+          "inch",
+          "cm",
+          "pages?",
+          "sides?",
+          "folded",
+          "single side",
+          "double side"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "section": "A",
+      "decision": "How it will be used",
+      "default": "A named setting: in-store, handed out, displayed, mailed.",
+      "question": "Where will this be used: on a table, in a stand, handed out, posted?",
+      "deliverable": "Usage setting",
+      "settles": {
+        "any": [
+          "table",
+          "counter",
+          "stand",
+          "display",
+          "hand out",
+          "handout",
+          "wall",
+          "window",
+          "mail",
+          "post",
+          "in ?store",
+          "outdoor"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "section": "A",
+      "decision": "The existing design or reference",
+      "default": "The current piece or one named reference, supplied before design starts.",
+      "question": "Do you have the current version, or one you like the look of?",
+      "deliverable": "Reference or existing piece",
+      "settles": {
+        "any": [
+          "current",
+          "existing",
+          "old",
+          "like (?:this|that)",
+          "reference",
+          "https?://",
+          "\\bwww\\.",
+          "we have",
+          "attached"
+        ]
+      }
+    },
+    {
+      "id": "B5",
+      "section": "B",
+      "decision": "The copy, and whether it is final",
+      "default": "All text and prices supplied and confirmed final before design starts.",
+      "question": "Is the text and the pricing final, or will it change?",
+      "deliverable": "Copy finality",
+      "settles": {
+        "any": [
+          "final",
+          "text is",
+          "copy is",
+          "prices",
+          "will send",
+          "we will provide",
+          "already",
+          "same as"
+        ]
+      }
+    },
+    {
+      "id": "B6",
+      "section": "B",
+      "decision": "Whether the prices or numbers must be updated",
+      "default": "Prices are taken exactly as supplied. Any later price change is a new round.",
+      "question": "Are the prices changing, or do they stay as they are?",
+      "deliverable": "Price handling",
+      "settles": {
+        "any": [
+          "price",
+          "prices",
+          "rate",
+          "cost",
+          "₹",
+          "rs\\.?",
+          "menu",
+          "update",
+          "change"
+        ]
+      }
+    },
+    {
+      "id": "B7",
+      "section": "B",
+      "decision": "Photos and illustrations",
+      "default": "Images supplied by the client at print resolution, or licensed at cost.",
+      "question": "Where are the photos coming from, and are they print quality?",
+      "deliverable": "Image source",
+      "settles": {
+        "any": [
+          "photo",
+          "photos",
+          "image",
+          "images",
+          "picture",
+          "illustration",
+          "stock",
+          "shoot",
+          "we will send",
+          "we have"
+        ]
+      }
+    },
+    {
+      "id": "B8",
+      "section": "B",
+      "decision": "Languages and scripts",
+      "default": "The named languages, with any non-Latin script confirmed before design.",
+      "question": "Which languages are on this piece?",
+      "deliverable": "Languages",
+      "settles": {
+        "any": [
+          "english",
+          "hindi",
+          "tamil",
+          "telugu",
+          "malayalam",
+          "kannada",
+          "bilingual",
+          "language",
+          "devanagari"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "section": "C",
+      "decision": "Trim size, bleed and colour mode",
+      "default": "Print-ready artwork with 3mm bleed, CMYK, at 300dpi, unless the printer says otherwise.",
+      "question": "Do you have the printer's spec sheet: bleed, colour mode, resolution?",
+      "deliverable": "Print spec",
+      "settles": {
+        "any": [
+          "bleed",
+          "cmyk",
+          "rgb",
+          "300 ?dpi",
+          "resolution",
+          "trim",
+          "spec",
+          "printer",
+          "press"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "section": "C",
+      "decision": "Who prints it",
+      "default": "The client chooses and pays the printer. The design is delivered to the printer's spec.",
+      "question": "Who is printing this, and have you told them the size?",
+      "deliverable": "Printer named",
+      "settles": {
+        "any": [
+          "printer",
+          "printing",
+          "press",
+          "print shop",
+          "vendor",
+          "we will print",
+          "you print"
+        ]
+      }
+    },
+    {
+      "id": "C11",
+      "section": "C",
+      "decision": "Paper, stock and finishing",
+      "default": "Paper, lamination and finishing are the printer's options, named by the client before artwork is final.",
+      "question": "What paper and finish do you want: matte, gloss, laminated, folded?",
+      "deliverable": "Stock and finish",
+      "settles": {
+        "any": [
+          "paper",
+          "stock",
+          "gsm",
+          "matte|matt",
+          "gloss",
+          "laminate",
+          "fold",
+          "staple",
+          "binding",
+          "card"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "section": "D",
+      "decision": "Budget range",
+      "default": "One stated figure or range for the design, agreed before work starts.",
+      "question": "What is your budget for the design?",
+      "deliverable": "Stated budget",
+      "settles": {
+        "any": [
+          "₹",
+          "rs\\.?",
+          "inr",
+          "\\b\\d+\\s?k\\b",
+          "budget",
+          "rate",
+          "per page"
+        ]
+      }
+    },
+    {
+      "id": "D13",
+      "section": "D",
+      "decision": "When it is needed",
+      "default": "A named date, with the printer's own lead time subtracted, agreed before work starts.",
+      "question": "When do you need it at the printer?",
+      "deliverable": "Named date",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:day|days|week|weeks)\\b",
+          "by (?:mon|tue|wed|thu|fri|sat|sun)",
+          "deadline",
+          "tomorrow",
+          "next week",
+          "print date"
+        ]
+      }
+    },
+    {
+      "id": "D14",
+      "section": "D",
+      "decision": "How many rounds of changes are included",
+      "default": "Two rounds on the chosen layout. Changes after the file goes to print are reprints.",
+      "question": "How many rounds of changes should I plan for?",
+      "deliverable": "Round count",
+      "settles": {
+        "any": [
+          "\\d+[\\s-]*(?:round|rounds|revision|revisions)\\b",
+          "revisions?",
+          "changes"
+        ]
+      }
+    },
+    {
+      "id": "D15",
+      "section": "D",
+      "decision": "What is out of scope",
+      "default": "Design only. Printing, delivery and photography are separate.",
+      "question": "Is there anything here you expect that is not design?",
+      "deliverable": "Out-of-scope list",
+      "settles": {
+        "any": [
+          "not include",
+          "exclude",
+          "out of scope",
+          "only",
+          "just the design",
+          "printing",
+          "delivery"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "section": "E",
+      "decision": "Which files are delivered",
+      "default": "A print-ready PDF with bleed, plus the editable source file on request.",
+      "question": "Do you want the editable source as well as the print file?",
+      "deliverable": "File list",
+      "settles": {
+        "any": [
+          "pdf",
+          "source file",
+          "editable",
+          "indesign",
+          "illustrator",
+          "ai\\b",
+          "psd",
+          "print[- ]ready",
+          "jpg",
+          "png"
+        ]
+      }
+    },
+    {
+      "id": "F17",
+      "section": "F",
+      "decision": "What counts as done",
+      "default": "The client approves the artwork in writing and the print-ready file is delivered to the printer's spec.",
+      "question": "How will we agree the artwork is finished?",
+      "deliverable": "Sign-off rule",
+      "settles": {
+        "any": [
+          "approv",
+          "final",
+          "sign ?off",
+          "deliver",
+          "to print",
+          "handover"
+        ]
+      }
+    }
+  ]
+}

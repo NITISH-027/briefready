@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import StatusPill from '../components/StatusPill.jsx'
 import CopyButton from '../components/CopyButton.jsx'
 import { sectionTitle } from '../lib/brief.js'
@@ -72,11 +72,59 @@ export default function Review({ run, sourceText, onBack, onNext, onRetry, busy,
   const { rows, counts } = run
   const segments = useMemo(() => highlightSegments(sourceText, rows), [sourceText, rows])
   const [settledShown, lit] = useSettledBeat(counts.settled, counts.total)
+  const [statusFilter, setStatusFilter] = useState('All')
+  const [pulsed, setPulsed] = useState(null)
+  const pulseTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current)
+    }
+  }, [])
+
+  function triggerPulse(type, id) {
+    if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current)
+    setPulsed(null)
+    requestAnimationFrame(() => {
+      setPulsed({ type, id })
+      pulseTimerRef.current = setTimeout(() => setPulsed(null), 600)
+    })
+  }
+
+  function handleMarkClick(id, status) {
+    const scrollToRow = () => {
+      const el = document.getElementById(`row-${id}`)
+      if (el) {
+        el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' })
+        triggerPulse('row', id)
+      }
+    }
+    if (statusFilter !== 'All' && statusFilter !== status) {
+      setStatusFilter('All')
+      requestAnimationFrame(scrollToRow)
+    } else {
+      scrollToRow()
+    }
+  }
+
+  function handleRowClick(event, id) {
+    if (event.target.closest('button')) return
+    const el = document.getElementById(`mark-${id}`)
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' })
+      triggerPulse('mark', id)
+    }
+  }
+
+  const visibleRows = useMemo(
+    () => (statusFilter === 'All' ? rows : rows.filter((row) => row.status === statusFilter)),
+    [rows, statusFilter],
+  )
 
   const groups = useMemo(() => {
     const order = []
     const bySection = new Map()
-    for (const row of rows) {
+    for (const row of visibleRows) {
       if (!bySection.has(row.section)) {
         bySection.set(row.section, [])
         order.push(row.section)
@@ -84,7 +132,14 @@ export default function Review({ run, sourceText, onBack, onNext, onRetry, busy,
       bySection.get(row.section).push(row)
     }
     return order.map((id) => ({ id, rows: bySection.get(id) }))
-  }, [rows])
+  }, [visibleRows])
+
+  const filterOptions = [
+    { key: 'All', label: `All ${counts.total}` },
+    { key: 'Confirmed', label: `Confirmed ${counts.confirmed}` },
+    { key: 'Unclear', label: `Unclear ${counts.unclear}` },
+    { key: 'Missing', label: `Missing ${counts.missing}` },
+  ]
 
   const sections = run.checklist?.sections || []
   const runLabel = run.recorded
@@ -158,8 +213,12 @@ export default function Review({ run, sourceText, onBack, onNext, onRetry, busy,
               segment.status ? (
                 <mark
                   key={index}
-                  className={`hl hl-${segment.status.toLowerCase()}`}
+                  id={`mark-${segment.id}`}
+                  className={`hl hl-${segment.status.toLowerCase()}${
+                    pulsed?.type === 'mark' && pulsed.id === segment.id ? ' is-pulsed' : ''
+                  }`}
                   title={`${segment.id} · ${segment.status}`}
+                  onClick={() => handleMarkClick(segment.id, segment.status)}
                 >
                   {segment.text}
                 </mark>
@@ -174,9 +233,24 @@ export default function Review({ run, sourceText, onBack, onNext, onRetry, busy,
         </section>
 
         <section className="checklist-pane" aria-labelledby="checklist-heading">
-          <h2 id="checklist-heading" className="pane-title">
-            The checklist
-          </h2>
+          <div className="checklist-head">
+            <h2 id="checklist-heading" className="pane-title">
+              The checklist
+            </h2>
+            <div className="status-filters" role="group" aria-label="Filter checklist by status">
+              {filterOptions.map((option) => (
+                <button
+                  key={option.key}
+                  type="button"
+                  className={`filter-btn${statusFilter === option.key ? ' is-active' : ''}`}
+                  aria-pressed={statusFilter === option.key}
+                  onClick={() => setStatusFilter(option.key)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
           {groups.map((group) => (
             <section key={group.id} className="checklist-group" aria-labelledby={`section-${group.id}`}>
               <h3 id={`section-${group.id}`} className="group-title">
@@ -186,9 +260,13 @@ export default function Review({ run, sourceText, onBack, onNext, onRetry, busy,
                 {group.rows.map((row) => (
                   <li
                     key={row.id}
-                    className={`row is-${row.status.toLowerCase()}`}
+                    id={`row-${row.id}`}
+                    className={`row is-${row.status.toLowerCase()}${
+                      pulsed?.type === 'row' && pulsed.id === row.id ? ' is-pulsed' : ''
+                    }`}
                     tabIndex={0}
                     aria-labelledby={`decision-${row.id}`}
+                    onClick={(event) => handleRowClick(event, row.id)}
                   >
                     <span
                       className={`row-edge edge-${row.status.toLowerCase()}`}
