@@ -1,5 +1,10 @@
 # Landing page at "/"
 
+The page is the product site a customer reads. Nothing on it names a round, a
+submission or an event except one optional credit line at the very bottom
+(`.l-credit`); delete that paragraph and the page carries no trace of the
+event.
+
 Built from the five mockups (L1 to L5), with one overriding correction: L1 and L5 are the
 standard. The page sits on deep green `#1E4436` throughout, and every card, table and
 panel is cream `#F2EDE1` inside it. L2, L3 and L4 were generated on cream ground, so
@@ -21,7 +26,7 @@ web/src/main.jsx              "/" -> Landing, "/app" -> the tool
 ## Sections
 
 1. **Hero.** Headline with "questions" on a cream block, the serif italic lede, the two
-   tag pills ("20 decisions" olive, "0 accounts" cream outline) with hand-drawn arrows,
+   tag pills ("18 kinds of work" olive, "every line quoted" cream outline) with hand-drawn arrows,
    "Open BriefReady", and "see it on a real request" (a link, not a button).
 2. **The problem.** The client's own message in a cream card, the argument beside it, and
    a five-row table: what the request said, the decision it leaves open, and what happens
@@ -30,10 +35,19 @@ web/src/main.jsx              "/" -> Landing, "/app" -> the tool
    the row with no quote says so instead of inventing one.
 3. **Three rules.** Evidence or nothing, Unclear is not Missing, Editing demotes, each on
    a cream card with its numeral and its olive tag.
-4. **Four screens.** Paste, Review, Brief, Questions as four cream frames with mono
+4. **Who it is for.** Three cream cards: freelance designers and developers, studios of two
+   or three, agencies. Situations, not customers: the page claims no users.
+5. **What you get.** One cream panel, four rows: every decision marked, one question per
+   open decision, the kind of work read, and a brief that leaves the app (print, mail draft,
+   share link). Every row is behaviour the tool already has.
+6. **Four screens.** Paste, Review, Brief, Questions as four cream frames with mono
    captions, then "Open the tool" to `/app`.
-5. **Limits and footer.** The four "what this tool does not claim" lines, then the
-   four-item footer with no repository link.
+7. **Limits, closing and footer.** The four "what it does not do" lines, then a closing
+   band with the hero's two calls to action, then the three-item footer (no account;
+   18 kinds of work, 303 decisions; built by Nitish Prabagaran) and the optional credit line.
+
+The header carries two section links, "How it works" (`#how`) and "What you get" (`#what`).
+Both are hidden below 900px, where the top bar keeps only the wordmark and "Open the tool".
 
 ## Momo
 
@@ -71,16 +85,19 @@ Tokens are the tool's, plus `--cream` and `--cream-soft` for the green ground. F
 no gradients, blur, glass or glow. Cards keep the 2px ink border and the 4px/4px ink
 shadow.
 
-Measured on the rendered page: **70 text elements, 0 below 4.5:1**, lowest pair 5.80
-(mono labels in the table header on cream). Cream on green is 9.29, ink on cream 13.97,
+Measured on the rendered page: **0 text elements below their WCAG AA ratio** (checked on
+every element with a text node, 1440 and 390). Lowest pair 5.80 (mono labels in the table
+header on cream); the new mono lines, nav links and credit line sit at 6.44 or above. Cream on green is 9.29, ink on cream 13.97,
 ink on the olive tags 6.65, ink on the marker 9.36.
 
 ## Keyboard
 
-Nine focus stops in order: wordmark, "Open the tool", "Open BriefReady", "see it on a real
-request", the five mascots, "Open the tool" in the frames section, then the footer pill.
-Every one takes a 3px cream focus ring at 3px offset. The mascots respond to Enter and
-Space as well as click.
+Fifteen focus stops at 1440 in order: wordmark, "How it works", "What you get", "Open the
+tool" in the header, "Open BriefReady", "see it on a real request", the five mascots (hero,
+table, rules, screens, limits), "Open the tool" in the frames section, "Open BriefReady" and
+"see it on a real request" in the closing band, then the footer pill. At 390 the two section
+links are hidden, so there are thirteen. Every one takes a 3px cream focus ring at 3px
+offset. The mascots respond to Enter and Space as well as click.
 
 ## Responsive
 
@@ -88,9 +105,9 @@ Space as well as click.
 - 1180 and below: the problem section stacks, the four frames go to two columns.
 - 760 and below: one column, the table becomes stacked rows with mono labels, the frames
   stack, the footer items stack.
-- 390: verified `scrollWidth === 390`, no horizontal scroll. The round pill and the two
-  hero arrows drop below 560px rather than overlap, and the mascot shrinks so its whole
-  head stays on screen.
+- 390: verified `scrollWidth === 390`, no horizontal scroll. The two hero arrows drop below
+  560px rather than overlap, the heading break in "Who it is for" is dropped so the line
+  wraps on its own, and the mascot shrinks so its whole head stays on screen.
 
 ## What was checked in a browser
 
@@ -112,3 +129,16 @@ Chrome via Playwright against a live uvicorn server, 1440x900 and 390x844:
 - The live model path (no API key here). "see it on a real request" uses the tool's
   existing `?example=1` deep link, which replays the recorded run, so it works with no key.
 - Browsers other than Chrome.
+
+## Scroll motion
+
+Five effects, all in `Landing.jsx` (one `useLayoutEffect`) and the tail of `landing.css`:
+a progress line under the header, the client message pinning while its four open decisions
+scroll past, the four screens travelling sideways, section headings revealing once, and the
+hero drifting as it leaves.
+
+Nothing is added to `package.json`. Every rule that hides or moves something is gated on
+`.l-motion`, which is only added when the script runs and the visitor has not asked for
+reduced motion, so the page without it is the complete static version. Under 900px the pin
+and the sideways track are dropped and the four screens become a snap row. The tool at
+`/app` is untouched by any of it.

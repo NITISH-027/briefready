@@ -549,14 +549,6 @@ body.is-landing {
   letter-spacing: -0.01em;
 }
 
-.l-frame-pill {
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.08em;
-  padding: 2px 6px;
-}
 
 .l-frame-dots {
   margin-left: auto;
@@ -814,16 +806,175 @@ body.is-landing {
   font-size: 13.5px;
   line-height: 1.45;
   color: var(--cream);
-  max-width: 190px;
+  max-width: 260px;
 }
 
 .l-foot-cta {
   margin-left: auto;
 }
 
+/* The only line on the page that names the event. Delete it and nothing
+   else changes. */
+.l-credit {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--cream-soft);
+  margin: 26px 0 0;
+}
+
+/* ---------- top nav ---------- */
+
+.l-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-left: 38px;
+}
+
+.l-nav-link {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+}
+
+.l-nav-link:hover {
+  border-bottom-color: var(--cream);
+}
+
+/* ---------- who it is for ---------- */
+
+.l-who {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 40px 110px;
+}
+
+.l-who-h {
+  max-width: 24ch;
+}
+
+.l-who-lede {
+  max-width: 62ch;
+  margin-bottom: 0;
+}
+
+.l-who-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 56px;
+}
+
+.l-who-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 30px 26px 32px;
+}
+
+.l-who-title {
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+}
+
+.l-who-body {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ---------- what you get ---------- */
+
+.l-get {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px 110px;
+}
+
+.l-get-panel {
+  margin: 44px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.l-get-row {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  padding: 26px 30px;
+  border-top: 2px solid var(--ink);
+}
+
+.l-get-row:first-child {
+  border-top: 0;
+}
+
+.l-get-label {
+  font-family: var(--display);
+  font-size: 21px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.l-get-body {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+/* ---------- closing ---------- */
+
+.l-end {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px 30px;
+}
+
+.l-end-inner {
+  border-top: 1px solid var(--cream-soft);
+  padding-top: 54px;
+}
+
+.l-end-h {
+  margin-bottom: 0;
+}
+
+.l-end-actions {
+  margin-top: 30px;
+}
+
+.l-end-note {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--cream-soft);
+  margin: 22px 0 0;
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1180px) {
+  .l-get-row {
+    grid-template-columns: 240px 1fr;
+    gap: 30px;
+  }
+
   .l-problem-top {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -863,6 +1014,16 @@ body.is-landing {
 }
 
 @media (max-width: 900px) {
+  .l-top-nav {
+    display: none;
+  }
+
+  .l-who-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
   .l-hero {
     min-height: 0;
     padding-bottom: 250px;
@@ -923,11 +1084,32 @@ body.is-landing {
   .l-hero,
   .l-problem,
   .l-rules,
+  .l-who,
+  .l-get,
   .l-screens,
   .l-limits,
+  .l-end,
   .l-foot {
     padding-left: 20px;
     padding-right: 20px;
+  }
+
+  .l-get-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 22px 20px;
+  }
+
+  .l-get-label {
+    font-size: 19px;
+  }
+
+  .l-get-panel {
+    margin-top: 34px;
+  }
+
+  .l-br {
+    display: none;
   }
 
   .l-hero-copy {
@@ -1081,9 +1263,8 @@ body.is-landing {
   }
 }
 
-/* Narrow phones: the top bar's three items and the two hero arrows stop
-   fitting side by side, so the round pill and the arrows go rather than
-   overlap. The mascot keeps its whole head on screen. */
+/* Narrow phones: the two hero arrows stop fitting beside the tags, so they
+   go rather than overlap. The mascot keeps its whole head on screen. */
 @media (max-width: 560px) {
   .l-pill-sm {
     display: none;
@@ -1125,5 +1306,435 @@ body.is-landing {
   .momo:hover .momo-svg,
   .momo:active .momo-svg {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Scroll motion.
+
+   Every rule below that changes layout or hides anything is gated on
+   .l-motion, which is only added when the browser runs the script and the
+   visitor has not asked for reduced motion. Without it the page is the
+   static version, complete, with every step and every frame visible.
+   ========================================================================== */
+
+.l-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--olive);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 80;
+  pointer-events: none;
+}
+
+/* The head block is now one column: the message that used to sit beside it
+   pins below and walks down the page. */
+.l-problem-top {
+  display: block;
+}
+
+.l-problem-copy {
+  max-width: 760px;
+}
+
+/* ---------- the pinned message and its steps ---------- */
+
+.l-scrolly-pin {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 64px;
+  align-items: start;
+  padding: 64px 0 8px;
+}
+
+.l-steps {
+  display: grid;
+  gap: 44px;
+}
+
+.l-step {
+  border-left: 2px solid var(--cream-soft);
+  padding-left: 22px;
+}
+
+.l-step-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--olive);
+  margin: 0 0 10px;
+}
+
+.l-step-said {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cream-soft);
+  margin: 0 0 12px;
+}
+
+.l-step-h {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.3vw, 33px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin: 0 0 12px;
+}
+
+.l-step-body {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--cream-soft);
+  margin: 0;
+  max-width: 46ch;
+}
+
+.l-phrase {
+  background: transparent;
+  color: inherit;
+  padding: 0 3px;
+  transition: background 0.35s ease, opacity 0.35s ease;
+}
+
+.l-motion .l-scrolly {
+  height: 300vh;
+}
+
+.l-motion .l-scrolly-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-items: center;
+  padding: 0;
+}
+
+.l-motion .l-steps {
+  position: relative;
+  display: block;
+  height: 100%;
+  max-height: 430px;
+}
+
+.l-motion .l-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.l-motion .l-step.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.l-motion .l-phrase {
+  opacity: 0.32;
+}
+
+.l-motion .l-phrase.is-on {
+  opacity: 1;
+  background: var(--olive);
+  color: var(--ink);
+}
+
+/* ---------- the four screens travelling sideways ---------- */
+
+.l-frames-pin {
+  position: relative;
+}
+
+.l-motion .l-frames-wrap {
+  height: 240vh;
+  margin-top: 90px;
+}
+
+.l-motion .l-frames-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.l-motion .l-frames {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 28px;
+  width: max-content;
+  will-change: transform;
+}
+
+.l-motion .l-frame {
+  flex: 0 0 540px;
+}
+
+.l-motion .l-frame-body {
+  min-height: 330px;
+  padding: 20px 20px 22px;
+}
+
+.l-motion .l-frames-momo {
+  top: 8px;
+  left: 50%;
+  width: 220px;
+  transform: translateX(-52%);
+}
+
+/* ---------- the hero drifting as it leaves ---------- */
+
+.l-motion .l-hero-copy,
+.l-motion .l-hero-momo {
+  will-change: transform;
+}
+
+/* ---------- reveals ---------- */
+
+.l-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.l-motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.l-motion tr[data-reveal] {
+  transform: none;
+}
+
+/* ---------- phones: everything static, the screens become a swipe row ---------- */
+
+@media (max-width: 900px) {
+  .l-scrolly-pin {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 36px 0 8px;
+  }
+
+  .l-motion .l-scrolly {
+    height: auto;
+  }
+
+  .l-motion .l-scrolly-pin {
+    position: static;
+    height: auto;
+    padding: 36px 0 8px;
+  }
+
+  .l-motion .l-steps {
+    display: grid;
+    gap: 30px;
+    height: auto;
+    max-height: none;
+  }
+
+  .l-motion .l-step {
+    position: static;
+    opacity: 1;
+    transform: none;
+  }
+
+  .l-motion .l-phrase {
+    opacity: 1;
+  }
+
+  .l-motion .l-phrase.is-on {
+    background: transparent;
+    color: inherit;
+  }
+
+  .l-motion .l-frames-wrap {
+    height: auto;
+    margin-top: 56px;
+  }
+
+  .l-motion .l-frames-pin {
+    position: static;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .l-motion .l-frames {
+    display: flex;
+    width: auto;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+    transform: none !important;
+  }
+
+  .l-motion .l-frame {
+    flex: 0 0 82vw;
+    scroll-snap-align: center;
+  }
+
+  .l-motion .l-frame-body {
+    min-height: 270px;
+  }
+
+  .l-motion .l-frames-momo {
+    position: static;
+    width: 170px;
+    margin: 0 auto 22px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- second pass: tighter pin, measured travel ---------- */
+
+.l-scrolly-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  grid-column: 1 / -1;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(242, 237, 225, 0.22);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+.l-scrolly-count {
+  display: none;
+  color: var(--olive);
+  letter-spacing: 0.2em;
+}
+
+.l-motion .l-scrolly-count {
+  display: inline;
+}
+
+.l-motion .l-scrolly-pin {
+  grid-template-columns: 460px 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 72px;
+  align-items: center;
+}
+
+.l-motion .l-quote-text {
+  font-size: 16.5px;
+  line-height: 2;
+}
+
+.l-motion .l-steps {
+  height: 100%;
+  max-height: none;
+}
+
+.l-motion .l-step {
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  transform: translate3d(0, calc(-50% + 16px), 0);
+}
+
+.l-motion .l-step.is-on {
+  transform: translate3d(0, -50%, 0);
+}
+
+.l-motion .l-frames-pin {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.l-motion .l-frames-momo {
+  position: static;
+  transform: none;
+  width: 190px;
+  align-self: center;
+}
+
+.l-motion .l-frames {
+  gap: 36px;
+}
+
+.l-motion .l-frame {
+  flex: 0 0 440px;
+}
+
+.l-motion .l-scrolly-pin {
+  grid-template-rows: auto auto;
+  align-content: center;
+  padding: 110px 0;
+}
+
+.l-motion .l-steps {
+  height: auto;
+  min-height: 270px;
+}
+
+.l-motion .l-frames-momo {
+  width: 210px;
+}
+
+@media (max-width: 900px) {
+  .l-motion .l-scrolly-pin {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    align-items: start;
+    align-content: start;
+    column-gap: 0;
+    row-gap: 30px;
+    padding: 36px 0 8px;
+  }
+
+  .l-motion .l-steps {
+    min-height: 0;
+  }
+
+  .l-motion .l-step {
+    display: block;
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .l-motion .l-frame {
+    flex: 0 0 82vw;
+  }
+
+  .l-motion .l-frame-body {
+    min-height: 250px;
+    padding: 14px 14px 16px;
+  }
+
+  .l-motion .l-frames {
+    gap: 14px;
+  }
+
+  .l-motion .l-frames-momo {
+    width: 170px;
   }
 }
