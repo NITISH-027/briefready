@@ -22,6 +22,8 @@ def load_env(path: Path | None = None) -> None:
     and one layer of surrounding quotes is stripped. Nothing is expanded: an API
     key is taken exactly as written.
     """
+    if os.environ.get("BRIEFREADY_NO_DOTENV") == "1":
+        return
     env_path = path if path is not None else ROOT / ".env"
     if not env_path.is_file():
         return
