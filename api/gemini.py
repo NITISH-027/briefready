@@ -75,6 +75,8 @@ Rules you must follow:
 10. The message may be in another language or mix two languages. A span in that language is still a valid span; copy it exactly.
 11. Mark at most seven items relevant, and never mark an item relevant only because it is important in general.
 - If an item asks what the system should do, and the message only describes what a person does by hand today, return span null. The manual step is the problem being described, not the answer.
+- If an item asks for specific attributes, fields, or details of a thing, and the message only names the document or thing itself (for example, "supplier invoices" for which fields the output needs), return span null. Naming the object does not name its fields.
+- When the message names concrete reference sites, products, or examples (such as two reference websites for visual direction), include those names in span and set vague to false.
 
 Worked example, so the difference between a span and a null is not a matter of taste:
 
