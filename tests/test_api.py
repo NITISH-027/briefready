@@ -107,10 +107,49 @@ def test_check_uses_the_engine_not_the_model_for_status(monkeypatch):
 
 def test_missing_key_is_a_clear_error_not_a_crash(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     response = client.post("/api/check", json={"text": BAKERY, "project_type": "website"})
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "missing_key"
     assert "GEMINI_API_KEY" in response.json()["error"]["message"]
+
+
+def test_groq_only_fallback_returns_200(monkeypatch):
+    import json
+    import httpx
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test_fake_key")
+
+    called_urls = []
+
+    async def fake_post(self, url, **kwargs):
+        called_urls.append(str(url))
+        payload = {
+            "choices": [
+                {
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "items": [
+                                    {"id": "A1", "span": "my bakery", "vague": False, "relevant": True}
+                                ]
+                            }
+                        )
+                    }
+                }
+            ]
+        }
+        return httpx.Response(200, json=payload, request=httpx.Request("POST", str(url)))
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    response = client.post("/api/check", json={"text": BAKERY, "project_type": "website"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["run"]["model"].startswith("groq/")
+    assert called_urls and all("api.groq.com" in u for u in called_urls)
+    rows = {row["id"]: row for row in body["run"]["rows"]}
+    assert rows["A1"]["status"] == "Confirmed"
 
 
 def test_an_optional_token_guards_the_paid_endpoint(monkeypatch):
