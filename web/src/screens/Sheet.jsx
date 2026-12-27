@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import POSE_MANIFEST from '../lib/poses.json'
 import { briefText } from '../lib/brief.js'
 import { answerOf, markOf, tallyOf } from '../lib/marks.js'
+import { mailtoLinks } from '../lib/mailto.js'
 
 const STATIONS = [
   { key: 'paste', n: '01', label: 'PASTE' },
@@ -1166,7 +1167,7 @@ function ReturnedBlock({ run, onMerge, mergeBusy, mergeError }) {
 
 /* ---------------------------------------------------------------- station 04 */
 
-function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyState, letter, onMerge, mergeBusy, mergeError }) {
+function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyState, onMerge, mergeBusy, mergeError, shareError, shared, onSaveBrief, saveNote }) {
   /* The brief is printed from the whole run, not from the rows the sheet chose
      to annotate, so its counts and the tally on the other two stations are the
      same numbers. */
@@ -1184,10 +1185,10 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
   }
 
   const headline = run.headline || `${run.checklist?.label || 'Project'} brief`
-  const notSaid = open.map((row) => row.decision)
   const confirmedCount = settled.length
 
   const slipText = buildSlip(run, listed, budget, valueOf)
+  const mailLinks = mailtoLinks(open, marks)
   const slipMax = 1600
   const slipCount = slipText.length
 
@@ -1200,6 +1201,12 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
           <span className="sheet-label">The brief</span>
           <span className="sheet-rule" aria-hidden="true" />
         </div>
+
+        {shared ? (
+          <p className="brief-shared">
+            Opened from a shared link. The brief travelled inside the link and was stored nowhere.
+          </p>
+        ) : null}
 
         <h1 className="brief-headline">{headline}</h1>
 
@@ -1226,12 +1233,17 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
         </div>
 
         <div className="brief-block">
-          <p className="block-label">Not said ({notSaid.length})</p>
+          <p className="block-label">Not said ({open.length})</p>
           <p className="brief-notsaid">
-            {notSaid.map((text, index) => (
-              <span key={text}>
+            {open.map((row, index) => (
+              <span className="ns-item" key={row.id}>
                 {index > 0 ? <span className="ns-gap" aria-hidden="true" /> : null}
-                {index + 1}) {text}
+                {index + 1}) {row.decision}
+                {/* On paper the default travels with its question: the printed
+                    brief is what goes into the call, and a question without the
+                    answer we would propose is only half the sheet. On screen the
+                    list stays the one line it always was. */}
+                <span className="ns-default">default: {row.default}</span>
               </span>
             ))}
           </p>
@@ -1258,16 +1270,53 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
         </div>
         <div className="slip-side">
           <div className="slip-keys">
+            {mailLinks.map((href, index) => (
+              <a
+                className={`slip-key${
+                  mailLinks.length === 1 ||
+                  (mailLinks.length % 2 === 1 && index === mailLinks.length - 1)
+                    ? ' slip-key--wide'
+                    : ''
+                }`}
+                key={href}
+                href={href}
+              >
+                {mailLinks.length === 1
+                  ? 'Email these to the client'
+                  : `Email ${index + 1} of ${mailLinks.length}`}
+              </a>
+            ))}
+            <button
+              type="button"
+              className="slip-key slip-key--wide"
+              onClick={() => onSaveBrief({ confirmed: confirmedCount, open: open.length })}
+            >
+              Save to history
+            </button>
+            <button type="button" className="slip-key slip-key--wide" onClick={() => window.print()}>
+              Print or save as PDF
+            </button>
             <button type="button" className={`slip-key${copyState === 'slip' ? ' is-done' : ''}`} onClick={() => onCopy('slip', slipText)}>
               {copyState === 'slip' ? 'Copied' : 'Copy'}
             </button>
-            <button type="button" className="slip-key" onClick={() => onCopy('mail', letter)}>
-              Open in mail
+            <button
+              type="button"
+              className={`slip-key${copyState === 'link' ? ' is-done' : ''}`}
+              onClick={() => onCopy('link')}
+            >
+              {copyState === 'link' ? 'Link copied' : 'Copy link'}
             </button>
           </div>
+          {mailLinks.length > 1 ? (
+            <p className="slip-note">
+              The questions go out in {mailLinks.length} emails so no mail client cuts one short.
+            </p>
+          ) : null}
           <p className="slip-count">
             {slipCount.toLocaleString('en-GB')} / {slipMax.toLocaleString('en-GB')} characters
           </p>
+          {saveNote ? <p className="slip-note">{saveNote}</p> : null}
+          {shareError ? <p className="slip-error">{shareError}</p> : null}
         </div>
         <span className="slip-tear" aria-hidden="true">
           <Tear />
@@ -1398,9 +1447,16 @@ export default function Sheet({
   onAuthorChange,
   onGo,
   onRetry,
+  onShareLink,
+  shareError,
+  onShareError,
+  shared,
   onMerge,
   mergeBusy = false,
   mergeError = null,
+  onOpenProfile,
+  onSaveBrief,
+  saveNote,
 }) {
   const [activeId, setActiveId] = useState(null)
   const [copyState, setCopyState] = useState(null)
@@ -1411,18 +1467,6 @@ export default function Sheet({
   const sections = run?.checklist?.sections || []
   const openRows = rows.filter((row) => ['unclear', 'missing'].includes(markOf(row, edits[row.id])))
 
-  const letter = useMemo(() => {
-    const lines = [
-      'Thanks for the brief. Before I quote, a few quick things.',
-      '',
-      ...openRows.map((row, index) => `${String(index + 1).padStart(2, '0')}. ${row.question}`),
-      '',
-      `Everything else from your message is documented as confirmed or assumed under ${
-        authorName.trim() || 'me'
-      } in the attached scope brief. Let me know if anything should change.`,
-    ]
-    return lines.join('\n')
-  }, [openRows, authorName])
 
   useEffect(() => {
     try {
@@ -1476,14 +1520,15 @@ export default function Sheet({
       const questions = openRows.map((row, index) => `${String(index + 1).padStart(2, '0')}. ${row.question}`).join('\n')
       const ok = await copyRich(toHtml(questions), questions)
       if (!ok) return
-    } else if (kind === 'mail') {
-      const subject = `Questions on your ${(run.checklist?.label || 'project').toLowerCase()} request`
-      window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(payload)}`,
-        '_blank',
-        'noopener',
-      )
-      return
+    } else if (kind === 'link') {
+      const result = await onShareLink()
+      if (!result || result.error) {
+        onShareError(result?.error || 'The link could not be built.')
+        return
+      }
+      onShareError(null)
+      const ok = await copyRich(result.url, result.url)
+      if (!ok) return
     } else {
       const ok = await copyRich(toHtml(payload), payload)
       if (!ok) return
@@ -1513,6 +1558,32 @@ export default function Sheet({
           <span className="desk-tag">the questions a client request never answered</span>
         </div>
         <Stations stage={stage} reachable={reachable} onGo={goTo} />
+        {/* No account, no sign in. This is the name the brief already uses to
+            sign anything you assumed, kept in this browser so you type it once.
+            It is the only "profile" the product has, and it is real: it changes
+            the stamps on the sheet. */}
+        <div className="desk-who">
+          <button
+            type="button"
+            className="desk-who-avatar"
+            onClick={onOpenProfile}
+            aria-label="Open your profile and history"
+            title="Your profile and history"
+          >
+            {authorName.trim() ? authorName.trim().charAt(0).toUpperCase() : '·'}
+          </button>
+          <span className="desk-who-body">
+            <span className="desk-who-label">writing as</span>
+            <input
+              className="desk-who-input"
+              value={authorName}
+              onChange={(event) => onAuthorChange(event.target.value)}
+              placeholder="your name"
+              aria-label="Your name, used on anything you assume"
+              spellCheck={false}
+            />
+          </span>
+        </div>
       </header>
 
       <main className="desk-main" id="desk-main">
@@ -1584,10 +1655,13 @@ export default function Sheet({
             onGo={goTo}
             onCopy={handleCopy}
             copyState={copyState}
-            letter={letter}
             onMerge={onMerge}
             mergeBusy={mergeBusy}
             mergeError={mergeError}
+            shareError={shareError}
+            shared={shared}
+            onSaveBrief={onSaveBrief}
+            saveNote={saveNote}
           />
         ) : null}
       </main>

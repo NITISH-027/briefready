@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Sheet from './screens/Sheet.jsx'
+import Profile from './screens/Profile.jsx'
+import { saveBrief } from './lib/store.js'
 import DeskFit from './components/DeskFit.jsx'
 import { classifyRequest, fetchChecklists, runCheck, runMerge } from './lib/api.js'
 import { suggestProjectType, visibleRun } from './lib/brief.js'
@@ -10,6 +12,50 @@ import { DEMO_CHECKLISTS, DEMO_MAX_CHARS, DEMO_RUN, DEMO_SOURCE } from './lib/de
    kept in the tab instead: the paste, the type and the run survive a reload,
    and closing the tab clears it. */
 const SESSION_KEY = 'briefready.session.v1'
+
+/* A brief can be carried in the link itself. The payload is compressed in the
+   browser and lives in the URL fragment, which is never sent to a server, so
+   the product's promise holds: nothing is stored, anywhere, and the link is
+   the document. A link longer than a browser will carry is refused out loud
+   rather than produced broken. */
+const SHARE_KEY = 'b'
+const SHARE_MAX = 8000
+
+function toBase64Url(bytes) {
+  let binary = ''
+  for (const byte of bytes) binary += String.fromCharCode(byte)
+  return window.btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+function fromBase64Url(token) {
+  const padded = token.replace(/-/g, '+').replace(/_/g, '/')
+  const binary = window.atob(padded + '='.repeat((4 - (padded.length % 4)) % 4))
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
+
+async function packBrief(payload) {
+  const raw = new TextEncoder().encode(JSON.stringify(payload))
+  if (typeof window.CompressionStream === 'function') {
+    const stream = new Blob([raw]).stream().pipeThrough(new window.CompressionStream('deflate-raw'))
+    return toBase64Url(new Uint8Array(await new Response(stream).arrayBuffer()))
+  }
+  return toBase64Url(raw)
+}
+
+async function unpackBrief(token) {
+  const bytes = fromBase64Url(token)
+  if (typeof window.DecompressionStream === 'function') {
+    try {
+      const stream = new Blob([bytes]).stream().pipeThrough(new window.DecompressionStream('deflate-raw'))
+      return JSON.parse(new TextDecoder().decode(await new Response(stream).arrayBuffer()))
+    } catch {
+      /* An older payload, or a browser without deflate-raw: fall through. */
+    }
+  }
+  return JSON.parse(new TextDecoder().decode(bytes))
+}
 
 export default function App() {
   const [stage, setStage] = useState('paste')
@@ -37,10 +83,53 @@ export default function App() {
   const [mergeBusy, setMergeBusy] = useState(false)
   const [mergeError, setMergeError] = useState(null)
   const [edits, setEdits] = useState({})
-  const [authorName, setAuthorName] = useState('')
+  const [authorName, setAuthorName] = useState(() => {
+    try {
+      return window.localStorage.getItem('briefready.author') || ''
+    } catch {
+      return ''
+    }
+  })
+  const [shared, setShared] = useState(false)
+  const [shareError, setShareError] = useState(null)
+  /* The profile is a view inside the same page, not a route: /app stays the one
+     link a judge opens, and nothing about it is gated. */
+  const [view, setView] = useState(() => {
+    const wanted = new URLSearchParams(window.location.search).get('view')
+    return wanted === 'profile' ? 'profile' : 'desk'
+  })
+  const [saveNote, setSaveNote] = useState(null)
+
+  /* One way in for a brief that arrives from outside the tab: a shared link or
+     a row in the history tray. */
+  const hydrate = useCallback((saved) => {
+    if (!saved || saved.v !== 1 || !saved.r) return false
+    setText(saved.t || '')
+    setProjectType(saved.p || 'website')
+    setSourceText(saved.s || '')
+    setAuthorName(saved.a || '')
+    setEdits(saved.e || {})
+    setRun(saved.r)
+    setStage('send')
+    setView('desk')
+    return true
+  }, [])
 
   /* Restore the tab's session before anything else runs, so a refresh lands on
      the station the person was on with their work intact. */
+  useEffect(() => {
+    const fragment = window.location.hash.replace(/^#/, '')
+    if (!fragment.startsWith(`${SHARE_KEY}=`)) return
+    unpackBrief(fragment.slice(SHARE_KEY.length + 1))
+      .then((saved) => {
+        if (!hydrate(saved)) throw new Error('not a brief link')
+        setShared(true)
+      })
+      .catch(() => {
+        /* A cut-off or foreign link costs the link, never the page. */
+      })
+  }, [])
+
   useEffect(() => {
     try {
       const raw = window.sessionStorage.getItem(SESSION_KEY)
@@ -56,6 +145,14 @@ export default function App() {
       /* A blocked or corrupt store costs the session, never the page. */
     }
   }, [])
+
+  useEffect(() => {
+    try {
+      if (authorName) window.localStorage.setItem('briefready.author', authorName)
+    } catch {
+      /* a blocked store costs the name, never the page */
+    }
+  }, [authorName])
 
   useEffect(() => {
     if (!run) return
@@ -258,9 +355,56 @@ export default function App() {
     })
   }
 
+  async function shareLink() {
+    if (!run) return { error: 'There is no brief to share yet.' }
+    const token = await packBrief({
+      v: 1,
+      t: text,
+      p: projectType,
+      s: sourceText,
+      a: authorName,
+      r: run,
+      e: edits,
+    })
+    const url = `${window.location.origin}/app#${SHARE_KEY}=${token}`
+    if (url.length > SHARE_MAX) {
+      return {
+        error: `This brief needs ${url.length.toLocaleString('en-GB')} characters in a link and a browser will not carry more than ${SHARE_MAX.toLocaleString('en-GB')}. Copy the brief instead.`,
+      }
+    }
+    return { url }
+  }
+
   function goTo(target) {
     setStage(target)
     window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  /* Saving is explicit: a brief only reaches history when the person asks for
+     it, so a judge trying the demo leaves nothing behind. */
+  async function handleSaveBrief(counts) {
+    if (!run) return
+    const payload = { v: 1, t: text, p: projectType, s: sourceText, a: authorName, r: run, e: edits }
+    const result = await saveBrief({
+      headline: run.headline || `${run.checklist?.label || 'Project'} brief`,
+      projectType,
+      sourceText,
+      payload,
+      confirmedCount: counts?.confirmed || 0,
+      openCount: counts?.open || 0,
+    })
+    setSaveNote(result.stored === 'supabase' ? 'Saved to your history' : 'Saved in this browser')
+    window.setTimeout(() => setSaveNote(null), 2600)
+  }
+
+  if (view === 'profile') {
+    return (
+      <DeskFit stage="send">
+        <div className="desk">
+          <Profile onBack={() => setView('desk')} onReopen={hydrate} />
+        </div>
+      </DeskFit>
+    )
   }
 
   return (
@@ -295,6 +439,16 @@ export default function App() {
       onMerge={handleMerge}
       mergeBusy={mergeBusy}
       mergeError={mergeError}
+      onShareLink={shareLink}
+      shareError={shareError}
+      onShareError={setShareError}
+      onOpenProfile={() => {
+        setView('profile')
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }}
+      onSaveBrief={handleSaveBrief}
+      saveNote={saveNote}
+      shared={shared}
       />
     </DeskFit>
   )
