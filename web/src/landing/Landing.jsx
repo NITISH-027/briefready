@@ -263,15 +263,15 @@ export default function Landing() {
       hscroll.style.height = `${window.innerHeight + travel}px`
     }
 
-    const onResize = () => {
-      measure()
-      onScroll()
-    }
-
     const onScroll = () => {
       if (queued) return
       queued = true
       requestAnimationFrame(paint)
+    }
+
+    const onResize = () => {
+      measure()
+      onScroll()
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
