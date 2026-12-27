@@ -1,0 +1,72 @@
+BRIEFREADY - HEADER REDESIGN - IMAGE PROMPTS
+"The Masthead and the Clerk"
+Three prompts. Generate 1 and 2 first; 3 is the alternate only if the mascot reads too quiet.
+
+Real palette and type, so what you generate is buildable:
+  deep green   #114131
+  paper cream  #F3EBDA
+  ink          #1B1B18
+  accent       #C4622D  (the mascot's pen only)
+  type         Newsreader (serif) / IBM Plex Sans / IBM Plex Mono
+  rule         a single 1px hairline is the whole structure
+
+
+=====================================================================
+PROMPT 1 - DESKTOP HEADER (1440 wide)
+=====================================================================
+
+Design a single website header bar, cropped, no page content below it. Canvas 1440 by 210 pixels, flat, no perspective, no mockup device, no browser chrome.
+
+Background: solid deep forest green #114131, edge to edge.
+
+Top left: the wordmark "BriefReady" set in a high-contrast editorial serif (Newsreader or similar), 46px, in paper cream #F3EBDA, tight letter spacing, sitting on the left margin. Directly under it, one line of small caps in a monospace (IBM Plex Mono or similar), 10px, letter spacing wide: "THE QUESTIONS A CLIENT REQUEST NEVER ANSWERED", in cream at 55% opacity.
+
+A single horizontal hairline, 1px, cream at 30% opacity, runs the full width of the header beneath the wordmark block. It is the only structural line in the design.
+
+Sitting ON that hairline, left of centre, a folio line of four station labels in monospace, 11px, uppercase, letterspaced, evenly spaced about 56px apart: "01 PASTE", "02 ANNOTATE", "03 RESOLVE", "04 SEND". The active one, "01 PASTE", is full cream with a 2px cream underline directly beneath it, flush with the hairline. The other three are cream at 45% opacity, no underline, no boxes, no pills, no tabs, no ribbon.
+
+At the right end of the hairline, a very small single-colour line-art mascot: an egg-shaped character with a thin outline holding a pencil, about 34px tall, drawn as a printer's mark in cream only. No fills, no gradients, no colour, no shadow. It sits on the line as if it were a stamp in the masthead.
+
+Top right, above the hairline: the words "WRITING AS" in monospace 9px at 50% opacity, and beneath it a person's name in an italic editorial serif, 13px, cream. No border, no box, no avatar circle.
+
+Style: premium newspaper masthead, Swiss restraint, generous negative space, everything aligned to the hairline. Flat vector-clean rendering. Absolutely no drop shadows, no gradients, no rounded cards, no badges, no icons except the mascot, no decorative flourishes.
+
+Composition note: three weights only, wordmark, hairline, small type. If it looks decorated, it is wrong.
+
+
+=====================================================================
+PROMPT 2 - MOBILE HEADER (390 wide)
+=====================================================================
+
+Same design, same palette (#114131 background, #F3EBDA type), same editorial masthead style, but for a 390 pixel wide phone screen. Canvas 390 by 150 pixels, cropped header only, flat, no device frame.
+
+Wordmark "BriefReady" in the same serif, 26px, top left. The tagline line is dropped entirely.
+
+One hairline, 1px, cream at 30% opacity, full width beneath the wordmark.
+
+On the hairline: the stations compress to bare numbers "01  02  03  04" in monospace 10px, cream at 45% opacity, with the active one showing its full label "01 PASTE" in full cream and a 2px underline. Even spacing, no boxes.
+
+At the right end of the hairline, the same egg-shaped mascot with the pencil, 22px tall, cream line art only, as a printer's mark.
+
+Top right above the line: only the name, italic serif 11px cream. The words "WRITING AS" are dropped.
+
+Everything else identical to the desktop version. Flat, minimal, no shadows, no gradients, no cards.
+
+
+=====================================================================
+PROMPT 3 - ALTERNATE ONLY IF THE MASCOT READS TOO QUIET
+=====================================================================
+
+Same header as Prompt 1, but the mascot is not a stamp. Instead it stands on the hairline at the active station, a small figure about 40px tall, in cream line art with one orange accent on the pencil (#C4622D), as though it were the clerk who owns that station. A thin cream leader line of 6px connects its feet to the underline of the active station. Everything else unchanged: same wordmark, same single hairline, same folio line, same quiet name at the top right, same flat editorial restraint.
+
+
+=====================================================================
+WHAT TO LOOK FOR WHEN YOU PICK
+=====================================================================
+
+1. Does the hairline carry the whole header on its own, with nothing else competing?
+2. Is the active station obvious without a box around it?
+3. Does the mascot read as part of the masthead rather than a sticker dropped on top?
+4. Does it still look premium at 390 wide?
+
+If a generation adds boxes, badges, shadows, gradients, an avatar circle or a ribbon, it drifted. Regenerate rather than accept it.

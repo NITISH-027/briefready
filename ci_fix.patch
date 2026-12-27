@@ -1,0 +1,14 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 528920c..779c56e 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -20,6 +20,9 @@ jobs:
+       - name: Run fast test suite
+         run: python -m pytest -q
+ 
++      - name: Install frontend dev dependencies (axe-core for the a11y test)
++        run: npm ci --prefix web
++
+       - name: Install Playwright Chromium
+         run: python -m playwright install --with-deps chromium
+ 

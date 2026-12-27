@@ -59,6 +59,15 @@
   margin: 0 auto;
   transform-origin: top center;
 }
+
+/* Narrower than the desk: the scale is anchored at the left edge, because a
+   centred origin on a 1440 wide child pushes the whole scaled sheet off the
+   right of a phone screen and leaves a blank panel. */
+@media (max-width: 900px) {
+  .desk-fit-inner {
+    transform-origin: top left;
+  }
+}
 .desk-fit-inner .desk {
   min-height: 0;
   max-width: none;
@@ -86,112 +95,73 @@
 
 .desk-bar {
   position: relative;
-  /* 81, not 64: the station rail's mascot stands on the strip and needs the
-     room above it or its head is clipped by the top of the desk. */
-  height: 81px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 34px;
+  flex-direction: column;
+  padding: 11px 34px 0;
 }
-.desk-bar::after {
-  content: '';
-  position: absolute;
-  left: 34px;
-  right: 34px;
-  bottom: 0;
-  height: 2px;
-  background: var(--sheet);
+/* The masthead is two rows: the letterhead, then the folio line the stations are
+   set on. The rule between them is the spine of the whole header. */
+.bar-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 34px;
 }
 
 .desk-brand {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  margin-left: 18px;
-  transform: translateY(-5px);
-  min-width: 300px;
+  gap: 7px;
 }
 
 /* The masthead: a serif wordmark, a hairline, and the promise in spaced caps.
    Set as a letterhead rather than a logo, so the brand reads quiet and
    expensive next to the paper instead of competing with it. */
-/* The one profile the product has: a name, kept in this browser, no account. */
-.desk-who {
+/* The one profile the product has: a name, kept in this browser, no account.
+   Signed on the folio line like a clerk's mark, not boxed like a form field. */
+.bar-sign {
   display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 10px;
-  margin-left: 22px;
-  padding: 7px 14px 7px 8px;
-  background: var(--sheet);
-  border: 1.6px solid var(--ink);
-  cursor: text;
-  white-space: nowrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 12px 0 0;
 }
-.desk-who-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--sheet);
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 16px;
-  line-height: 1;
-}
-.desk-who-body {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-  min-width: 0;
-}
-.desk-who-label {
+.bar-sign-label {
   font: 600 9.5px/1 var(--mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: rgba(251, 244, 230, 0.82);
 }
-.desk-who-input {
-  width: 132px;
-  height: 17px;
-  padding: 0;
+.bar-sign-input {
+  width: 176px;
+  height: 18px;
+  padding: 0 0 3px;
   border: 0;
+  border-bottom: 1px solid rgba(251, 244, 230, 0.32);
   background: none;
-  color: var(--ink);
-  font: 400 15px/17px var(--sans);
+  color: var(--sheet);
+  font: italic 400 15px/18px 'Fraunces', Georgia, serif;
 }
-/* The ring goes round the whole chip, not round the input inside it: the field
-   is only 17px tall, so an outline on it would cut through the label above. */
-.desk-who:focus-within {
-  outline: 2px solid var(--sheet);
-  outline-offset: 2px;
+.bar-sign-input::placeholder {
+  color: rgba(251, 244, 230, 0.5);
+  font-style: italic;
 }
-.desk-who-input:focus-visible {
+.bar-sign:focus-within .bar-sign-input {
+  border-bottom-color: var(--sheet);
+}
+.bar-sign-input:focus-visible {
   outline: none;
-}
-.desk-who-input::placeholder {
-  color: var(--ink);
-  opacity: 0.55;
 }
 
 .desk-word {
   display: block;
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 600;
-  font-size: 36px;
+  font-size: 34px;
   line-height: 0.98;
   letter-spacing: -0.012em;
   color: var(--sheet);
-}
-.desk-rule {
-  display: block;
-  height: 1px;
-  background: rgba(251, 244, 230, 0.32);
 }
 /* The name carries the product: the brief is the half that is not filled in
    yet, Ready is what you leave with. Same idea as the mascot's dashed edge. */
@@ -218,110 +188,152 @@
   transform: translateY(-4px);
 }
 
-/* The rail. Four stations typewritten on a torn strip of the sheet paper,
-   pinned to the desk, with the mascot standing over the station you are on and
-   a red pencil line drawn along the strip behind it. */
+/* The folio line. Four stations typewritten on a hairline, then, past a tick,
+   the fifth leaf: every brief you have kept. The clerk stands on the rule above
+   it. Nothing here is a pill, a tab or a box; it is the index of a document. */
 .stations {
   position: relative;
-  align-self: flex-end;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  width: 660px;
-  margin-right: 16px;
-  margin-bottom: 0;
-  padding: 0 6px;
-  --rail-h: 44px;
-}
-
-.rail-paper {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--rail-h);
-  background: var(--sheet);
-  /* a strip torn off the sheet: both ends pulled to a point, not a rectangle */
-  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
-  /* four brass pins, one per station */
-  background-image:
-    radial-gradient(circle at 12.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px),
-    radial-gradient(circle at 37.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px),
-    radial-gradient(circle at 62.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px),
-    radial-gradient(circle at 87.5% 22%, rgba(20, 35, 28, 0.55) 0 1.6px, transparent 2px);
-}
-
-.rail-line {
-  position: absolute;
-  left: 0;
-  bottom: calc(var(--rail-h) - 3px);
-  height: 2px;
-  background: var(--red);
-  opacity: 0.85;
-  border-radius: 0 2px 2px 0;
-  transition: width 420ms cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-
-.rail-mascot {
-  position: absolute;
-  bottom: calc(var(--rail-h) - 1px);
-  display: block;
-  background-repeat: no-repeat;
-  pointer-events: none;
-  transition: left 420ms cubic-bezier(0.34, 1.3, 0.64, 1), transform 260ms ease-out;
-  animation: rail-hop 420ms ease-out;
-}
-@keyframes rail-hop {
-  0% { translate: 0 0; }
-  35% { translate: 0 -7px; }
-  70% { translate: 0 0; }
-  85% { translate: 0 -3px; }
-  100% { translate: 0 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rail-mascot { animation: none; transition: left 0s, transform 0s; }
-  .rail-line { transition: none; }
+  display: flex;
+  align-items: baseline;
+  gap: 44px;
+  padding: 10px 0 0;
+  border-top: 1px solid rgba(251, 244, 230, 0.26);
 }
 
 .station {
   position: relative;
   z-index: 1;
-  background: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0;
   border: 0;
-  padding: 9px 2px 11px;
-  font: 500 17.5px/1 var(--mono);
-  letter-spacing: 0.005em;
-  color: var(--ink);
+  background: none;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(251, 244, 230, 0.95);
   cursor: pointer;
   white-space: nowrap;
-  text-align: center;
 }
 .station-n {
-  opacity: 0.55;
+  opacity: 0.85;
 }
 .station.is-now {
-  color: var(--red);
+  color: var(--sheet);
 }
 .station.is-now .station-n {
   opacity: 1;
 }
-.station.is-now::after {
+/* The live station is marked on the rule above it, not underlined in the text:
+   a 26px cream bar dropped onto the hairline. */
+.station.is-now::before {
   content: '';
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 6px;
+  left: 0;
+  top: -10px;
+  width: 26px;
   height: 2px;
-  background: var(--red);
+  background: var(--sheet);
 }
 .station.is-locked {
-  opacity: 0.34;
+  color: rgba(251, 244, 230, 0.8);
   cursor: default;
 }
 .station:not(.is-locked):hover {
-  opacity: 0.78;
+  color: var(--sheet);
+}
+
+/* The fifth leaf stands apart, brighter than the four it follows. */
+.station-own {
+  margin-left: auto;
+  color: var(--sheet);
+}
+.station-own .station-n {
+  opacity: 0.75;
+}
+.folio-tick {
+  position: absolute;
+  left: -23px;
+  top: -9px;
+  width: 1px;
+  height: 14px;
+  background: rgba(251, 244, 230, 0.38);
+}
+.station-short {
+  display: none;
+}
+/* The printer's mark: the clerk, in pencil, standing on the rule. */
+.clerk-mark {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 5px);
+  width: 44px;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  /* the desk is a miniature at this width, so the page must end where the
+     scaled sheet ends instead of leaving a screen of empty green under it */
+  .desk-fit,
+  .desk {
+    min-height: 0;
+  }
+  .desk-bar {
+    padding: 9px 18px 0;
+  }
+  .bar-top {
+    padding-bottom: 20px;
+  }
+  .desk-word {
+    font-size: 27px;
+  }
+  .desk-tag {
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    white-space: normal;
+  }
+  .stations {
+    gap: 16px;
+    padding-top: 9px;
+  }
+  .station {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    gap: 4px;
+  }
+  .station:not(.station-own) {
+    /* below 860 the four stations keep only their numbers: five labels at
+       reading size do not fit 390, and the numbers are the folio's own key */
+    font-size: 0;
+    gap: 0;
+  }
+  .station:not(.station-own) .station-n {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  .station-full {
+    display: none;
+  }
+  .station-short {
+    display: inline;
+  }
+  .folio-tick {
+    left: -9px;
+  }
+  .clerk-mark {
+    width: 26px;
+    bottom: calc(100% + 4px);
+  }
+  .bar-sign {
+    padding-top: 9px;
+    gap: 9px;
+  }
+  .bar-sign-input {
+    width: 128px;
+    font-size: 13px;
+  }
 }
 
 /* ---------------------------------------------------------------- the sheet */
@@ -1589,13 +1601,17 @@
 
 @media (max-width: 1300px) {
   .desk-word {
-    font-size: 42px;
+    font-size: 31px;
   }
   .station {
-    font-size: 18px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
   }
   .stations {
-    gap: 30px;
+    gap: 26px;
+  }
+  .clerk-mark {
+    width: 38px;
   }
   .stage-annotate .sheet,
   .stage-resolve .sheet {
@@ -2133,6 +2149,7 @@
   .desk-foot,
   .desk-props,
   .stations,
+  .clerk-mark,
   .rail-mascot,
   .stepper,
   .mascot,

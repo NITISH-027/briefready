@@ -133,53 +133,16 @@ function Stamp({ mark, name }) {
   )
 }
 
-/* The rail: the four stations are typewritten on a torn strip of the same paper
-   the sheets are cut from, pinned to the desk. The mascot stands on the strip
-   over the station you are on, holding that station's tool, and walks to the
-   next one when you move. A red pencil line draws along the strip behind it,
-   so the rail carries the progress instead of only being links. */
-function Stations({ stage, reachable, onGo }) {
-  const idx = Math.max(0, STATIONS.findIndex((s) => s.key === stage))
-  const [hovered, setHovered] = useState(-1)
-  const lean = hovered >= 0 && hovered !== idx ? (hovered > idx ? 7 : -7) : 0
-
-  const set = POSE_MANIFEST[stage]
-  const RAIL_MASCOT_H = 34
-  let sprite = null
-  if (set && set.sheet && set.slots && set.slots.length) {
-    const scale = (set.scale || 1) * (RAIL_MASCOT_H / set.frameHeight)
-    const frameW = set.frameWidth * scale
-    const sheetW = frameW * set.slots.length
-    sprite = {
-      width: `${frameW}px`,
-      height: `${RAIL_MASCOT_H}px`,
-      backgroundImage: `url(${set.sheet})`,
-      backgroundSize: `${sheetW}px ${RAIL_MASCOT_H}px`,
-      backgroundPosition: '0 0',
-      marginBottom: `${-(set.footPad || 0) * scale}px`,
-    }
-  }
-
+/* The masthead stations. The four stations are one brief read top to bottom, so
+   they sit on one hairline as typewritten folio entries. The fifth leaf is not a
+   step: it is every brief you have kept, so it stands apart past a tick, with the
+   clerk in its pencil pose on the rule above it, the way a printer's mark sits on
+   a title page. Nothing is hidden behind a menu: every place in the product is a
+   word on this line. */
+function Stations({ stage, reachable, onGo, onOpenProfile }) {
   return (
-    <nav className="stations" aria-label="Four stations of one folio">
-      <span className="rail-paper" aria-hidden="true" />
-      <span
-        className="rail-line"
-        aria-hidden="true"
-        style={{ width: `calc(${(idx + 0.5) * 25}%)` }}
-      />
-      {sprite ? (
-        <span
-          className="rail-mascot"
-          aria-hidden="true"
-          style={{
-            left: `calc(${(idx + 0.5) * 25}%)`,
-            transform: `translateX(calc(-50% + ${lean}px))`,
-            ...sprite,
-          }}
-        />
-      ) : null}
-      {STATIONS.map((station, i) => {
+    <nav className="stations" aria-label="Five stations of one folio">
+      {STATIONS.map((station) => {
         const live = reachable.includes(station.key)
         return (
           <button
@@ -187,14 +150,25 @@ function Stations({ stage, reachable, onGo }) {
             type="button"
             className={`station${station.key === stage ? ' is-now' : ''}${live ? '' : ' is-locked'}`}
             onClick={() => live && onGo(station.key)}
-            onMouseEnter={() => setHovered(i)}
-            onMouseLeave={() => setHovered(-1)}
             aria-current={station.key === stage ? 'step' : undefined}
           >
             <span className="station-n">{station.n}</span> {station.label}
           </button>
         )
       })}
+      <button
+        type="button"
+        className="station station-own"
+        onClick={onOpenProfile}
+        aria-label="05 Your briefs, profile and history"
+        title="Your briefs, profile and history"
+      >
+        <span className="folio-tick" aria-hidden="true" />
+        <img className="clerk-mark" src="/mascot/clerk-cream.png" alt="" aria-hidden="true" />
+        <span className="station-n">05</span>{' '}
+        <span className="station-full">YOUR BRIEFS</span>
+        <span className="station-short">BRIEFS</span>
+      </button>
     </nav>
   )
 }
@@ -1552,37 +1526,32 @@ export default function Sheet({
       </a>
 
       <header className="desk-bar">
-        <div className="desk-brand">
-          <span className="desk-word">BriefReady</span>
-          <span className="desk-rule" aria-hidden="true" />
-          <span className="desk-tag">the questions a client request never answered</span>
+        <div className="bar-top">
+          <div className="desk-brand">
+            <span className="desk-word">BriefReady</span>
+            <span className="desk-tag">the questions a client request never answered</span>
+          </div>
         </div>
-        <Stations stage={stage} reachable={reachable} onGo={goTo} />
+        <Stations
+          stage={stage}
+          reachable={reachable}
+          onGo={goTo}
+          onOpenProfile={onOpenProfile}
+        />
         {/* No account, no sign in. This is the name the brief already uses to
             sign anything you assumed, kept in this browser so you type it once.
             It is the only "profile" the product has, and it is real: it changes
             the stamps on the sheet. */}
-        <div className="desk-who">
-          <button
-            type="button"
-            className="desk-who-avatar"
-            onClick={onOpenProfile}
-            aria-label="Open your profile and history"
-            title="Your profile and history"
-          >
-            {authorName.trim() ? authorName.trim().charAt(0).toUpperCase() : '·'}
-          </button>
-          <span className="desk-who-body">
-            <span className="desk-who-label">writing as</span>
-            <input
-              className="desk-who-input"
-              value={authorName}
-              onChange={(event) => onAuthorChange(event.target.value)}
-              placeholder="your name"
-              aria-label="Your name, used on anything you assume"
-              spellCheck={false}
-            />
-          </span>
+        <div className="bar-sign">
+          <span className="bar-sign-label">writing as</span>
+          <input
+            className="bar-sign-input"
+            value={authorName}
+            onChange={(event) => onAuthorChange(event.target.value)}
+            placeholder="your name"
+            aria-label="Your name, used on anything you assume"
+            spellCheck={false}
+          />
         </div>
       </header>
 

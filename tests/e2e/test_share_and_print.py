@@ -51,7 +51,7 @@ def test_print_shows_the_brief_and_nothing_else(base_url, desktop_page):
     assert page.locator(".brief-headline").is_visible()
     assert page.locator(".brief-notsaid").is_visible()
     assert page.locator(".stations").is_hidden()
-    assert page.locator(".rail-mascot").is_hidden()
+    assert page.locator(".clerk-mark").is_hidden()
     assert page.locator(".returned-actions").is_hidden()
     assert page.locator(".returned-hint").is_hidden()
     assert page.locator(".slip").is_hidden()
