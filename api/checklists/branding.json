@@ -36,7 +36,8 @@
       "deliverable": "One-line business description",
       "settles": {
         "named": true
-      }
+      },
+      "label": "BUSINESS"
     },
     {
       "id": "A2",
@@ -64,7 +65,8 @@
           "modern",
           "professional"
         ]
-      }
+      },
+      "label": "BRAND FEEL"
     },
     {
       "id": "A3",
@@ -86,7 +88,8 @@
           "don't have any",
           "do not have any"
         ]
-      }
+      },
+      "label": "REFERENCES"
     },
     {
       "id": "A4",
@@ -113,7 +116,8 @@
           "deck",
           "stationery"
         ]
-      }
+      },
+      "label": "TOUCHPOINTS"
     },
     {
       "id": "B5",
@@ -137,7 +141,8 @@
           "identity",
           "rebrand"
         ]
-      }
+      },
+      "label": "DELIVERABLES"
     },
     {
       "id": "B6",
@@ -152,7 +157,8 @@
           "concepts?",
           "options?"
         ]
-      }
+      },
+      "label": "CONCEPTS"
     },
     {
       "id": "B7",
@@ -168,7 +174,8 @@
           "unlimited revision",
           "changes"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "B8",
@@ -187,7 +194,8 @@
           "rgb",
           "avoid (?:the )?colou?r"
         ]
-      }
+      },
+      "label": "COLOURS"
     },
     {
       "id": "B9",
@@ -205,7 +213,8 @@
           "sans",
           "display type"
         ]
-      }
+      },
+      "label": "TYPOGRAPHY"
     },
     {
       "id": "C10",
@@ -227,7 +236,8 @@
           "print[- ]ready",
           "source file"
         ]
-      }
+      },
+      "label": "FILE FORMATS"
     },
     {
       "id": "C11",
@@ -246,7 +256,8 @@
           "search",
           "copy(?:right|ing)"
         ]
-      }
+      },
+      "label": "TRADEMARK"
     },
     {
       "id": "D12",
@@ -265,7 +276,8 @@
           "per concept",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D13",
@@ -283,7 +295,8 @@
           "tomorrow",
           "tonight"
         ]
-      }
+      },
+      "label": "DEADLINE"
     },
     {
       "id": "D14",
@@ -301,7 +314,8 @@
           "just the logo",
           "separate"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -320,7 +334,8 @@
           "exclusive",
           "transfer"
         ]
-      }
+      },
+      "label": "OWNERSHIP"
     },
     {
       "id": "E16",
@@ -338,7 +353,8 @@
           "handover",
           "hand over"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

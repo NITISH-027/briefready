@@ -58,14 +58,14 @@ function shortLabel(decision) {
   const words = clean.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean)
   const kept = words.filter((word) => !LABEL_SKIP.has(word))
   const first = kept[0] || words[0] || ''
-  if (!first) return clean.toUpperCase().slice(0, 14)
+  if (!first) return clean.toUpperCase()
   if (first.length <= 6 && kept[1] && `${first} ${kept[1]}`.length <= 14) {
     return `${first} ${kept[1]}`.toUpperCase()
   }
-  return first.slice(0, 14).toUpperCase()
+  return first.toUpperCase()
 }
 
-const labelOf = (row) => (row.label || shortLabel(row.decision) || '').toUpperCase()
+const labelOf = (row) => (row.label || row.item?.label || shortLabel(row.decision || row.question) || '').toUpperCase()
 
 function spansOf(row) {
   const list = []

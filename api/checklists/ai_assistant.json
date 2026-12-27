@@ -36,7 +36,8 @@
       "deliverable": "One-line job",
       "settles": {
         "named": true
-      }
+      },
+      "label": "ASSISTANT JOB"
     },
     {
       "id": "A2",
@@ -61,7 +62,8 @@
           "slack",
           "email"
         ]
-      }
+      },
+      "label": "PLACEMENT"
     },
     {
       "id": "A3",
@@ -72,7 +74,8 @@
       "deliverable": "Named users",
       "settles": {
         "named": true
-      }
+      },
+      "label": "AUDIENCE"
     },
     {
       "id": "A4",
@@ -92,7 +95,8 @@
           "email",
           "whatsapp"
         ]
-      }
+      },
+      "label": "CURRENT FLOW"
     },
     {
       "id": "B5",
@@ -115,7 +119,8 @@
           "sheet",
           "notion"
         ]
-      }
+      },
+      "label": "KNOWLEDGE"
     },
     {
       "id": "B6",
@@ -136,7 +141,8 @@
           "static",
           "never"
         ]
-      }
+      },
+      "label": "UPDATE RATE"
     },
     {
       "id": "B7",
@@ -159,7 +165,8 @@
           "refund",
           "personal"
         ]
-      }
+      },
+      "label": "OFF LIMITS"
     },
     {
       "id": "C8",
@@ -180,7 +187,8 @@
           "say it doesn't know",
           "don't know"
         ]
-      }
+      },
+      "label": "FALLBACK"
     },
     {
       "id": "C9",
@@ -202,7 +210,8 @@
           "casual",
           "brand voice"
         ]
-      }
+      },
+      "label": "TONE"
     },
     {
       "id": "C10",
@@ -223,7 +232,8 @@
           "language",
           "hinglish"
         ]
-      }
+      },
+      "label": "LANGUAGES"
     },
     {
       "id": "D11",
@@ -245,7 +255,8 @@
           "api cost",
           "token"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -263,7 +274,8 @@
           "next week",
           "launch"
         ]
-      }
+      },
+      "label": "LAUNCH DATE"
     },
     {
       "id": "D13",
@@ -285,7 +297,8 @@
           "number",
           "subscription"
         ]
-      }
+      },
+      "label": "OWNERSHIP"
     },
     {
       "id": "D14",
@@ -305,7 +318,8 @@
           "booking",
           "orders?"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -325,7 +339,8 @@
           "before launch",
           "pilot"
         ]
-      }
+      },
+      "label": "QA CHECKS"
     },
     {
       "id": "E16",
@@ -344,7 +359,8 @@
           "launch",
           "ready"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

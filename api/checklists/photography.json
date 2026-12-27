@@ -40,7 +40,8 @@
       "deliverable": "Named subject",
       "settles": {
         "named": true
-      }
+      },
+      "label": "SUBJECT"
     },
     {
       "id": "A2",
@@ -63,7 +64,8 @@
           "our place",
           "your studio"
         ]
-      }
+      },
+      "label": "LOCATION"
     },
     {
       "id": "A3",
@@ -80,7 +82,8 @@
           "per person",
           "per look"
         ]
-      }
+      },
+      "label": "SHOT COUNT"
     },
     {
       "id": "A4",
@@ -100,7 +103,8 @@
           "https?://",
           "\\bwww\\."
         ]
-      }
+      },
+      "label": "STYLE"
     },
     {
       "id": "B5",
@@ -121,7 +125,8 @@
           "hair",
           "background"
         ]
-      }
+      },
+      "label": "STYLING"
     },
     {
       "id": "B6",
@@ -141,7 +146,8 @@
           "pick up",
           "return"
         ]
-      }
+      },
+      "label": "LOGISTICS"
     },
     {
       "id": "B7",
@@ -161,7 +167,8 @@
           "backdrop",
           "seamless"
         ]
-      }
+      },
+      "label": "BACKGROUNDS"
     },
     {
       "id": "C8",
@@ -182,7 +189,8 @@
           "300 ?dpi",
           "print"
         ]
-      }
+      },
+      "label": "FILE FORMATS"
     },
     {
       "id": "C9",
@@ -202,7 +210,8 @@
           "unretouched",
           "raw"
         ]
-      }
+      },
+      "label": "RETOUCHING"
     },
     {
       "id": "C10",
@@ -222,7 +231,8 @@
           "usb",
           "email"
         ]
-      }
+      },
+      "label": "DELIVERY"
     },
     {
       "id": "D11",
@@ -243,7 +253,8 @@
           "per day",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -261,7 +272,8 @@
           "next week",
           "shoot date"
         ]
-      }
+      },
+      "label": "SHOOT DATE"
     },
     {
       "id": "D13",
@@ -286,7 +298,8 @@
           "rights",
           "licen[cs]e"
         ]
-      }
+      },
+      "label": "USAGE RIGHTS"
     },
     {
       "id": "D14",
@@ -305,7 +318,8 @@
           "video",
           "design"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -324,7 +338,8 @@
           "refund",
           "revision"
         ]
-      }
+      },
+      "label": "RESHOT POLICY"
     },
     {
       "id": "F16",
@@ -342,7 +357,8 @@
           "handover",
           "selection"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

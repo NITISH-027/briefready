@@ -56,7 +56,8 @@
           "brand film",
           "recruit"
         ]
-      }
+      },
+      "label": "GOAL"
     },
     {
       "id": "A2",
@@ -67,7 +68,8 @@
       "deliverable": "One-line audience",
       "settles": {
         "named": true
-      }
+      },
+      "label": "AUDIENCE"
     },
     {
       "id": "A3",
@@ -85,7 +87,8 @@
           "short form",
           "long form"
         ]
-      }
+      },
+      "label": "DURATION"
     },
     {
       "id": "A4",
@@ -106,7 +109,8 @@
           "https?://",
           "\\bwww\\."
         ]
-      }
+      },
+      "label": "STYLE"
     },
     {
       "id": "B5",
@@ -129,7 +133,8 @@
           "recorded",
           "shot"
         ]
-      }
+      },
+      "label": "FOOTAGE"
     },
     {
       "id": "B6",
@@ -142,7 +147,8 @@
         "any": [
           "\\d+[\\s-]*(?:gb|tb|gigabyte|terabyte|hours?|hrs?|clips|videos)\\b"
         ]
-      }
+      },
+      "label": "FOOTAGE SIZE"
     },
     {
       "id": "B7",
@@ -165,7 +171,8 @@
           "epidemic sound",
           "artlist"
         ]
-      }
+      },
+      "label": "MUSIC RIGHTS"
     },
     {
       "id": "B8",
@@ -184,7 +191,8 @@
           "text on screen",
           "kata"
         ]
-      }
+      },
+      "label": "SUBTITLES"
     },
     {
       "id": "B9",
@@ -207,7 +215,8 @@
           "colour grad|color grad",
           "clean cut"
         ]
-      }
+      },
+      "label": "GRAPHICS"
     },
     {
       "id": "C10",
@@ -230,7 +239,8 @@
           "whatsapp",
           "ads?\\b"
         ]
-      }
+      },
+      "label": "PLATFORM"
     },
     {
       "id": "C11",
@@ -252,7 +262,8 @@
           "portrait",
           "aspect"
         ]
-      }
+      },
+      "label": "ASPECT RATIO"
     },
     {
       "id": "C12",
@@ -271,7 +282,8 @@
           "this weekend",
           "next week"
         ]
-      }
+      },
+      "label": "FIRST CUT"
     },
     {
       "id": "D13",
@@ -291,7 +303,8 @@
           "per month",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D14",
@@ -306,7 +319,8 @@
           "revisions?",
           "changes"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "D15",
@@ -324,7 +338,8 @@
           "just the edit",
           "no (?:shoot|script|design)"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E16",
@@ -345,7 +360,8 @@
           "finished video",
           "final file"
         ]
-      }
+      },
+      "label": "SOURCE FILES"
     },
     {
       "id": "E17",
@@ -363,7 +379,8 @@
           "reshoot",
           "unusable"
         ]
-      }
+      },
+      "label": "LATE FOOTAGE"
     },
     {
       "id": "F18",
@@ -381,7 +398,8 @@
           "upload",
           "deliver"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

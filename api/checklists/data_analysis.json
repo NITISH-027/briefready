@@ -47,7 +47,8 @@
           "grow",
           "report to"
         ]
-      }
+      },
+      "label": "DECISION"
     },
     {
       "id": "A2",
@@ -73,7 +74,8 @@
           "export",
           "attribution"
         ]
-      }
+      },
+      "label": "DATA SOURCE"
     },
     {
       "id": "A3",
@@ -89,7 +91,8 @@
           "thousand",
           "lakh"
         ]
-      }
+      },
+      "label": "DATA VOLUME"
     },
     {
       "id": "A4",
@@ -113,7 +116,8 @@
           "sensitive",
           "no personal"
         ]
-      }
+      },
+      "label": "PRIVACY"
     },
     {
       "id": "B5",
@@ -136,7 +140,8 @@
           "compare",
           "breakdown"
         ]
-      }
+      },
+      "label": "KEY QUESTIONS"
     },
     {
       "id": "B6",
@@ -158,7 +163,8 @@
           "every month",
           "real time"
         ]
-      }
+      },
+      "label": "REFRESH RATE"
     },
     {
       "id": "B7",
@@ -169,7 +175,8 @@
       "deliverable": "Named reader",
       "settles": {
         "named": true
-      }
+      },
+      "label": "AUDIENCE"
     },
     {
       "id": "C8",
@@ -190,7 +197,8 @@
           "slides",
           "summary"
         ]
-      }
+      },
+      "label": "OUTPUT FORM"
     },
     {
       "id": "C9",
@@ -213,7 +221,8 @@
           "notion",
           "dashboard tool"
         ]
-      }
+      },
+      "label": "TOOL"
     },
     {
       "id": "C10",
@@ -234,7 +243,8 @@
           "credentials",
           "api key"
         ]
-      }
+      },
+      "label": "ACCESS"
     },
     {
       "id": "D11",
@@ -253,7 +263,8 @@
           "per month",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -271,7 +282,8 @@
           "next week",
           "monthly"
         ]
-      }
+      },
+      "label": "FIRST VERSION"
     },
     {
       "id": "D13",
@@ -287,7 +299,8 @@
           "changes",
           "iterations?"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "D14",
@@ -306,7 +319,8 @@
           "collect",
           "new data"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -325,7 +339,8 @@
           "you maintain",
           "support"
         ]
-      }
+      },
+      "label": "MAINTAINER"
     },
     {
       "id": "E16",
@@ -343,7 +358,8 @@
           "handover",
           "accept"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

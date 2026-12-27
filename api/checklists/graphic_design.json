@@ -55,7 +55,8 @@
           "creative",
           "social"
         ]
-      }
+      },
+      "label": "PLACEMENT"
     },
     {
       "id": "A2",
@@ -66,7 +67,8 @@
       "deliverable": "One-line audience",
       "settles": {
         "named": true
-      }
+      },
+      "label": "AUDIENCE"
     },
     {
       "id": "A3",
@@ -86,7 +88,8 @@
           "hex",
           "#[0-9a-f]{3,6}"
         ]
-      }
+      },
+      "label": "BRAND ASSETS"
     },
     {
       "id": "A4",
@@ -106,7 +109,8 @@
           "https?://",
           "\\bwww\\."
         ]
-      }
+      },
+      "label": "STYLE"
     },
     {
       "id": "B5",
@@ -127,7 +131,8 @@
           "story",
           "carousel"
         ]
-      }
+      },
+      "label": "ASSET SIZES"
     },
     {
       "id": "B6",
@@ -146,7 +151,8 @@
           "i(?:'ll| will) (?:send|give|provide)",
           "you write"
         ]
-      }
+      },
+      "label": "COPY"
     },
     {
       "id": "B7",
@@ -168,7 +174,8 @@
           "we(?:'ll| will) send",
           "will send"
         ]
-      }
+      },
+      "label": "PHOTOS"
     },
     {
       "id": "B8",
@@ -191,7 +198,8 @@
           "short text",
           "minimal text"
         ]
-      }
+      },
+      "label": "LANGUAGE"
     },
     {
       "id": "C9",
@@ -213,7 +221,8 @@
           "pdf",
           "mp4"
         ]
-      }
+      },
+      "label": "FILE FORMATS"
     },
     {
       "id": "C10",
@@ -232,7 +241,8 @@
           "copy is",
           "details"
         ]
-      }
+      },
+      "label": "FINAL COPY"
     },
     {
       "id": "D11",
@@ -252,7 +262,8 @@
           "per design",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -270,7 +281,8 @@
           "tonight",
           "next week"
         ]
-      }
+      },
+      "label": "DEADLINE"
     },
     {
       "id": "D13",
@@ -285,7 +297,8 @@
           "revisions?",
           "changes"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "D14",
@@ -304,7 +317,8 @@
           "posting",
           "schedule"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -323,7 +337,8 @@
           "source file",
           "editable"
         ]
-      }
+      },
+      "label": "OWNERSHIP"
     },
     {
       "id": "F16",
@@ -341,7 +356,8 @@
           "handover",
           "hand over"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

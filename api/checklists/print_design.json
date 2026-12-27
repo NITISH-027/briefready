@@ -40,7 +40,8 @@
       "deliverable": "Named piece",
       "settles": {
         "named": true
-      }
+      },
+      "label": "PRINT PIECE"
     },
     {
       "id": "A2",
@@ -64,7 +65,8 @@
           "single side",
           "double side"
         ]
-      }
+      },
+      "label": "PAGE SIZE"
     },
     {
       "id": "A3",
@@ -88,7 +90,8 @@
           "in ?store",
           "outdoor"
         ]
-      }
+      },
+      "label": "USAGE"
     },
     {
       "id": "A4",
@@ -109,7 +112,8 @@
           "we have",
           "attached"
         ]
-      }
+      },
+      "label": "REFERENCE"
     },
     {
       "id": "B5",
@@ -129,7 +133,8 @@
           "already",
           "same as"
         ]
-      }
+      },
+      "label": "FINAL COPY"
     },
     {
       "id": "B6",
@@ -150,7 +155,8 @@
           "update",
           "change"
         ]
-      }
+      },
+      "label": "PRICING"
     },
     {
       "id": "B7",
@@ -172,7 +178,8 @@
           "we will send",
           "we have"
         ]
-      }
+      },
+      "label": "PHOTOS"
     },
     {
       "id": "B8",
@@ -193,7 +200,8 @@
           "language",
           "devanagari"
         ]
-      }
+      },
+      "label": "LANGUAGES"
     },
     {
       "id": "C9",
@@ -214,7 +222,8 @@
           "printer",
           "press"
         ]
-      }
+      },
+      "label": "PRINT SPEC"
     },
     {
       "id": "C10",
@@ -233,7 +242,8 @@
           "we will print",
           "you print"
         ]
-      }
+      },
+      "label": "PRINTER"
     },
     {
       "id": "C11",
@@ -255,7 +265,8 @@
           "binding",
           "card"
         ]
-      }
+      },
+      "label": "PAPER FINISH"
     },
     {
       "id": "D12",
@@ -274,7 +285,8 @@
           "rate",
           "per page"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D13",
@@ -292,7 +304,8 @@
           "next week",
           "print date"
         ]
-      }
+      },
+      "label": "DEADLINE"
     },
     {
       "id": "D14",
@@ -307,7 +320,8 @@
           "revisions?",
           "changes"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "D15",
@@ -326,7 +340,8 @@
           "printing",
           "delivery"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E16",
@@ -348,7 +363,8 @@
           "jpg",
           "png"
         ]
-      }
+      },
+      "label": "FILE FORMATS"
     },
     {
       "id": "F17",
@@ -366,7 +382,8 @@
           "to print",
           "handover"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

@@ -40,7 +40,8 @@
       "deliverable": "One-line product description",
       "settles": {
         "named": true
-      }
+      },
+      "label": "PRODUCT"
     },
     {
       "id": "A2",
@@ -64,7 +65,8 @@
           "drop ?off",
           "feedback"
         ]
-      }
+      },
+      "label": "PAIN POINTS"
     },
     {
       "id": "A3",
@@ -86,7 +88,8 @@
           "list",
           "detail"
         ]
-      }
+      },
+      "label": "SCREENS"
     },
     {
       "id": "A4",
@@ -107,7 +110,8 @@
           "app",
           "breakpoint"
         ]
-      }
+      },
+      "label": "PLATFORMS"
     },
     {
       "id": "B5",
@@ -128,7 +132,8 @@
           "prototype",
           "https?://"
         ]
-      }
+      },
+      "label": "EXISTING UI"
     },
     {
       "id": "B6",
@@ -139,7 +144,8 @@
       "deliverable": "One-line user group",
       "settles": {
         "named": true
-      }
+      },
+      "label": "USERS"
     },
     {
       "id": "B7",
@@ -164,7 +170,8 @@
           "don't change",
           "do not change"
         ]
-      }
+      },
+      "label": "CONSTRAINTS"
     },
     {
       "id": "C8",
@@ -185,7 +192,8 @@
           "spec",
           "handoff"
         ]
-      }
+      },
+      "label": "DELIVERABLES"
     },
     {
       "id": "C9",
@@ -204,7 +212,8 @@
           "reusable",
           "variants"
         ]
-      }
+      },
+      "label": "DESIGN SYSTEM"
     },
     {
       "id": "C10",
@@ -224,7 +233,8 @@
           "walkthrough",
           "documentation"
         ]
-      }
+      },
+      "label": "HANDOFF"
     },
     {
       "id": "D11",
@@ -244,7 +254,8 @@
           "rate",
           "hourly"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -262,7 +273,8 @@
           "next week",
           "sprint"
         ]
-      }
+      },
+      "label": "FIRST SCREENS"
     },
     {
       "id": "D13",
@@ -277,7 +289,8 @@
           "revisions?",
           "iterations?"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "D14",
@@ -297,7 +310,8 @@
           "build",
           "copy"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -319,7 +333,8 @@
           "heatmap",
           "session"
         ]
-      }
+      },
+      "label": "USER TESTING"
     },
     {
       "id": "E16",
@@ -338,7 +353,8 @@
           "feedback from users",
           "no testing"
         ]
-      }
+      },
+      "label": "VALIDATION"
     },
     {
       "id": "F17",
@@ -356,7 +372,8 @@
           "handoff",
           "hand over"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

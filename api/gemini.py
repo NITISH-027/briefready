@@ -27,9 +27,9 @@ GROQ_API_ROOT = "https://api.groq.com/openai/v1"
 GROQ_FALLBACK_MODELS = ("openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b")
 
 RETRY_STATUSES = {429, 500, 502, 503, 504}
-# Switch fast when a model is slow or overloaded: 10s per model attempt, 50s total.
+# Switch fast when a model is slow or overloaded: 6 seconds per model attempt, 50s total.
 BACKOFF_SECONDS = (1.0, 2.5)
-REQUEST_TIMEOUT = 10.0
+REQUEST_TIMEOUT = 6.0
 TOTAL_DEADLINE = 50.0
 
 RESPONSE_SCHEMA = {
@@ -74,6 +74,7 @@ Rules you must follow:
 9. Return one object for every item in the checklist, in the checklist's order. Nothing else.
 10. The message may be in another language or mix two languages. A span in that language is still a valid span; copy it exactly.
 11. Mark at most seven items relevant, and never mark an item relevant only because it is important in general.
+- If an item asks what the system should do, and the message only describes what a person does by hand today, return span null. The manual step is the problem being described, not the answer.
 
 Worked example, so the difference between a span and a null is not a matter of taste:
 

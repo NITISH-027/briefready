@@ -55,7 +55,8 @@
           "case study",
           "script"
         ]
-      }
+      },
+      "label": "PLACEMENT"
     },
     {
       "id": "A2",
@@ -66,7 +67,8 @@
       "deliverable": "One-line reader",
       "settles": {
         "named": true
-      }
+      },
+      "label": "AUDIENCE"
     },
     {
       "id": "A3",
@@ -89,7 +91,8 @@
           "get in touch",
           "request"
         ]
-      }
+      },
+      "label": "READER ACTION"
     },
     {
       "id": "A4",
@@ -112,7 +115,8 @@
           "i have",
           "already"
         ]
-      }
+      },
+      "label": "SOURCE INPUT"
     },
     {
       "id": "B5",
@@ -127,7 +131,8 @@
           "word count",
           "words each"
         ]
-      }
+      },
+      "label": "WORD COUNT"
     },
     {
       "id": "B6",
@@ -152,7 +157,8 @@
           "serious",
           "plain"
         ]
-      }
+      },
+      "label": "TONE"
     },
     {
       "id": "B7",
@@ -172,7 +178,8 @@
           "title tag",
           "slug"
         ]
-      }
+      },
+      "label": "KEYWORDS"
     },
     {
       "id": "B8",
@@ -190,7 +197,8 @@
           "we have worked",
           "experience"
         ]
-      }
+      },
+      "label": "FACT CHECK"
     },
     {
       "id": "C9",
@@ -214,7 +222,8 @@
           "uk\\b",
           "language"
         ]
-      }
+      },
+      "label": "LANGUAGE"
     },
     {
       "id": "C10",
@@ -235,7 +244,8 @@
           "cms",
           "wordpress"
         ]
-      }
+      },
+      "label": "DELIVERY"
     },
     {
       "id": "D11",
@@ -256,7 +266,8 @@
           "per piece",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -274,7 +285,8 @@
           "next week",
           "monthly"
         ]
-      }
+      },
+      "label": "FIRST DRAFT"
     },
     {
       "id": "D13",
@@ -290,7 +302,8 @@
           "edits",
           "changes"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "D14",
@@ -309,7 +322,8 @@
           "design",
           "publish"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -328,7 +342,8 @@
           "credit",
           "ghost"
         ]
-      }
+      },
+      "label": "BYLINE"
     },
     {
       "id": "F16",
@@ -346,7 +361,8 @@
           "publish",
           "handover"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

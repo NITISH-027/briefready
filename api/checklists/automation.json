@@ -37,7 +37,8 @@
       "decision": "What process is being automated",
       "default": "One named process, described step by step, replacing a task someone does by hand today.",
       "question": "Which task do you do by hand today that this should do instead?",
-      "deliverable": "Written description of the process"
+      "deliverable": "Written description of the process",
+      "label": "MANUAL TASK"
     },
     {
       "id": "A2",
@@ -45,7 +46,8 @@
       "decision": "What starts it",
       "default": "A new item arriving in one named place starts a run; a manual button can also start one.",
       "question": "What should start it: a new email, a form, a file, a time of day, or a button?",
-      "deliverable": "Trigger definition"
+      "deliverable": "Trigger definition",
+      "label": "TRIGGER"
     },
     {
       "id": "A3",
@@ -53,7 +55,8 @@
       "decision": "What it produces",
       "default": "One output per run, written to one named place, in a format the client already uses.",
       "question": "What should come out of a run, and where should it end up?",
-      "deliverable": "Output format and destination"
+      "deliverable": "Output format and destination",
+      "label": "OUTPUT"
     },
     {
       "id": "A4",
@@ -61,7 +64,8 @@
       "decision": "Where it runs",
       "default": "A scheduled job in the client's own cloud account, with logs the client can read.",
       "question": "Should it run on your computer, a server, or inside a tool you already pay for?",
-      "deliverable": "Hosting for the automation"
+      "deliverable": "Hosting for the automation",
+      "label": "RUNTIME"
     },
     {
       "id": "B5",
@@ -69,7 +73,8 @@
       "decision": "Which systems it connects to",
       "default": "Only the systems named in the request; each new connection is quoted separately.",
       "question": "Which systems does it have to read from and write to?",
-      "deliverable": "Connection list"
+      "deliverable": "Connection list",
+      "label": "INTEGRATIONS"
     },
     {
       "id": "B6",
@@ -77,7 +82,8 @@
       "decision": "Whose accounts and credentials it uses",
       "default": "The client's own accounts, with a dedicated login created for the automation that the client can revoke.",
       "question": "Whose accounts should it use, and who can switch it off?",
-      "deliverable": "Dedicated automation login"
+      "deliverable": "Dedicated automation login",
+      "label": "CREDENTIALS"
     },
     {
       "id": "B7",
@@ -85,7 +91,8 @@
       "decision": "What happens when a connected system changes",
       "default": "A change to an outside system is out of scope; we fix breakage within thirty days of launch at no charge.",
       "question": "Which of these systems changes often, and who should fix it when one does?",
-      "deliverable": "Change and breakage note"
+      "deliverable": "Change and breakage note",
+      "label": "SYSTEM DRIFT"
     },
     {
       "id": "C8",
@@ -93,7 +100,8 @@
       "decision": "What data passes through it",
       "default": "Only the fields the output needs; nothing else is copied.",
       "question": "Which fields does the output actually need?",
-      "deliverable": "Field list"
+      "deliverable": "Field list",
+      "label": "DATA FIELDS"
     },
     {
       "id": "C9",
@@ -101,7 +109,8 @@
       "decision": "What must not be stored or logged",
       "default": "No passwords, card numbers or identity documents in logs; the run log keeps the record id and the outcome only.",
       "question": "Is there anything that must never appear in a log or a file?",
-      "deliverable": "Logging rules"
+      "deliverable": "Logging rules",
+      "label": "LOG LIMITS"
     },
     {
       "id": "D10",
@@ -109,7 +118,8 @@
       "decision": "Budget range",
       "default": "A fixed price for the first version, with new connections quoted separately.",
       "question": "What budget range are you working to?",
-      "deliverable": "Fixed price for the first version"
+      "deliverable": "Fixed price for the first version",
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D11",
@@ -117,7 +127,8 @@
       "decision": "What is out of scope",
       "default": "Cleaning up existing records, new connections after launch, and a dashboard are not included.",
       "question": "Is there anything you expect that is not in the process description?",
-      "deliverable": "Out-of-scope list"
+      "deliverable": "Out-of-scope list",
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "D12",
@@ -125,7 +136,8 @@
       "decision": "Who maintains it after handover",
       "default": "The client runs it; we hand over the code, the login and a one-page runbook, and are available for paid changes.",
       "question": "Who should look after it once it is running?",
-      "deliverable": "Runbook and handover"
+      "deliverable": "Runbook and handover",
+      "label": "MAINTAINER"
     },
     {
       "id": "E13",
@@ -133,7 +145,8 @@
       "decision": "What happens when a run fails",
       "default": "The run retries twice, then stops, writes the failure to the log and emails the person named as owner.",
       "question": "When a run fails, who needs to know, and how?",
-      "deliverable": "Failure alerting"
+      "deliverable": "Failure alerting",
+      "label": "FAILURE ALERT"
     },
     {
       "id": "E14",
@@ -141,7 +154,8 @@
       "decision": "What happens when a run is late or stuck",
       "default": "A run that has not finished in thirty minutes is flagged and the next run is not started.",
       "question": "What should happen if a run takes far longer than usual?",
-      "deliverable": "Stuck-run handling"
+      "deliverable": "Stuck-run handling",
+      "label": "STUCK RUN"
     },
     {
       "id": "F15",
@@ -149,7 +163,8 @@
       "decision": "What counts as done",
       "default": "Done when it has run ten real cases end to end without a manual step, including one case that fails and is reported correctly.",
       "question": "What has to be true on the last day for you to call this finished?",
-      "deliverable": "Ten-case test record"
+      "deliverable": "Ten-case test record",
+      "label": "DONE"
     },
     {
       "id": "F16",
@@ -157,7 +172,8 @@
       "decision": "Who signs it off, and how it is tested",
       "default": "One named person signs off after watching three runs on their own data.",
       "question": "Who signs it off, and on which real examples should it be tested?",
-      "deliverable": "Sign-off"
+      "deliverable": "Sign-off",
+      "label": "SIGN-OFF"
     }
   ]
 }

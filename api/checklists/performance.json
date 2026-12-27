@@ -45,7 +45,8 @@
           "product page",
           "checkout"
         ]
-      }
+      },
+      "label": "TARGET PAGES"
     },
     {
       "id": "A2",
@@ -65,7 +66,8 @@
           "slow",
           "load time"
         ]
-      }
+      },
+      "label": "BASELINE"
     },
     {
       "id": "A3",
@@ -85,7 +87,8 @@
           "faster than",
           "below"
         ]
-      }
+      },
+      "label": "SPEED TARGET"
     },
     {
       "id": "A4",
@@ -105,7 +108,8 @@
           "both",
           "tablet"
         ]
-      }
+      },
+      "label": "DEVICES"
     },
     {
       "id": "B5",
@@ -131,7 +135,8 @@
           "don't know",
           "do not know"
         ]
-      }
+      },
+      "label": "BOTTLENECK"
     },
     {
       "id": "B6",
@@ -150,7 +155,8 @@
           "keep the design",
           "look the same"
         ]
-      }
+      },
+      "label": "DESIGN SCOPE"
     },
     {
       "id": "B7",
@@ -170,7 +176,8 @@
           "cannot change",
           "must keep"
         ]
-      }
+      },
+      "label": "STACK SCOPE"
     },
     {
       "id": "C8",
@@ -194,7 +201,8 @@
           "hosting",
           "database"
         ]
-      }
+      },
+      "label": "FIX PLAN"
     },
     {
       "id": "C9",
@@ -215,7 +223,8 @@
           "content",
           "text"
         ]
-      }
+      },
+      "label": "IMAGE SCOPE"
     },
     {
       "id": "C10",
@@ -236,7 +245,8 @@
           "you do it",
           "staging"
         ]
-      }
+      },
+      "label": "DEPLOY OWNER"
     },
     {
       "id": "D11",
@@ -255,7 +265,8 @@
           "rate",
           "per hour"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -273,7 +284,8 @@
           "next week",
           "launch"
         ]
-      }
+      },
+      "label": "DEADLINE"
     },
     {
       "id": "D13",
@@ -292,7 +304,8 @@
           "undo",
           "safety"
         ]
-      }
+      },
+      "label": "ROLLBACK"
     },
     {
       "id": "D14",
@@ -311,7 +324,8 @@
           "new feature",
           "content"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -332,7 +346,8 @@
           "report",
           "score"
         ]
-      }
+      },
+      "label": "VERIFICATION"
     },
     {
       "id": "E16",
@@ -350,7 +365,8 @@
           "deliver",
           "confirm"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

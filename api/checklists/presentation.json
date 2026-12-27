@@ -50,7 +50,8 @@
           "competition",
           "judge"
         ]
-      }
+      },
+      "label": "GOAL"
     },
     {
       "id": "A2",
@@ -61,7 +62,8 @@
       "deliverable": "Presenter and audience",
       "settles": {
         "named": true
-      }
+      },
+      "label": "AUDIENCE"
     },
     {
       "id": "A3",
@@ -77,7 +79,8 @@
           "one pager",
           "single slide"
         ]
-      }
+      },
+      "label": "SLIDE COUNT"
     },
     {
       "id": "A4",
@@ -93,7 +96,8 @@
           "quick pitch",
           "five minute"
         ]
-      }
+      },
+      "label": "TALK LENGTH"
     },
     {
       "id": "B5",
@@ -114,7 +118,8 @@
           "already",
           "rough"
         ]
-      }
+      },
+      "label": "SOURCE INPUT"
     },
     {
       "id": "B6",
@@ -135,7 +140,8 @@
           "we will write",
           "already written"
         ]
-      }
+      },
+      "label": "NARRATIVE"
     },
     {
       "id": "B7",
@@ -155,7 +161,8 @@
           "metrics",
           "traction"
         ]
-      }
+      },
+      "label": "DATA CHARTS"
     },
     {
       "id": "C8",
@@ -176,7 +183,8 @@
           "organiser",
           "their format"
         ]
-      }
+      },
+      "label": "TEMPLATE"
     },
     {
       "id": "C9",
@@ -198,7 +206,8 @@
           "16:9",
           "4:3"
         ]
-      }
+      },
+      "label": "FILE FORMAT"
     },
     {
       "id": "C10",
@@ -219,7 +228,8 @@
           "chart",
           "visual"
         ]
-      }
+      },
+      "label": "VISUALS"
     },
     {
       "id": "D11",
@@ -238,7 +248,8 @@
           "per slide",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D12",
@@ -256,7 +267,8 @@
           "next week",
           "present on"
         ]
-      }
+      },
+      "label": "DEADLINE"
     },
     {
       "id": "D13",
@@ -271,7 +283,8 @@
           "revisions?",
           "changes"
         ]
-      }
+      },
+      "label": "REVISIONS"
     },
     {
       "id": "D14",
@@ -291,7 +304,8 @@
           "model",
           "present it"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -311,7 +325,8 @@
           "images",
           "files"
         ]
-      }
+      },
+      "label": "SOURCE FILES"
     },
     {
       "id": "E16",
@@ -329,7 +344,8 @@
           "handover",
           "present"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }

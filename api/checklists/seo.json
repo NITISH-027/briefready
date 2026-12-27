@@ -40,7 +40,8 @@
       "deliverable": "One-line business description",
       "settles": {
         "named": true
-      }
+      },
+      "label": "BUSINESS"
     },
     {
       "id": "A2",
@@ -61,7 +62,8 @@
           "shopify",
           "wix"
         ]
-      }
+      },
+      "label": "TARGET PAGES"
     },
     {
       "id": "A3",
@@ -83,7 +85,8 @@
           "near me",
           "queries?"
         ]
-      }
+      },
+      "label": "KEYWORDS"
     },
     {
       "id": "A4",
@@ -109,7 +112,8 @@
           "nationwide",
           "global"
         ]
-      }
+      },
+      "label": "LOCATION"
     },
     {
       "id": "B5",
@@ -128,7 +132,8 @@
           "others",
           "no competitor"
         ]
-      }
+      },
+      "label": "COMPETITORS"
     },
     {
       "id": "B6",
@@ -151,7 +156,8 @@
           "no traffic",
           "zero"
         ]
-      }
+      },
+      "label": "BASELINE"
     },
     {
       "id": "B7",
@@ -173,7 +179,8 @@
           "we can",
           "give access"
         ]
-      }
+      },
+      "label": "SITE ACCESS"
     },
     {
       "id": "C8",
@@ -195,7 +202,8 @@
           "structure",
           "schema"
         ]
-      }
+      },
+      "label": "ON-PAGE SEO"
     },
     {
       "id": "C9",
@@ -219,7 +227,8 @@
           "https",
           "mobile friendly"
         ]
-      }
+      },
+      "label": "TECH SEO"
     },
     {
       "id": "C10",
@@ -239,7 +248,8 @@
           "pages?",
           "copy"
         ]
-      }
+      },
+      "label": "NEW CONTENT"
     },
     {
       "id": "C11",
@@ -258,7 +268,8 @@
           "guest post",
           "citation"
         ]
-      }
+      },
+      "label": "BACKLINKS"
     },
     {
       "id": "D12",
@@ -279,7 +290,8 @@
           "retainer",
           "rate"
         ]
-      }
+      },
+      "label": "BUDGET RANGE"
     },
     {
       "id": "D13",
@@ -298,7 +310,8 @@
           "three months",
           "six months"
         ]
-      }
+      },
+      "label": "DURATION"
     },
     {
       "id": "D14",
@@ -318,7 +331,8 @@
           "design",
           "development"
         ]
-      }
+      },
+      "label": "OUT OF SCOPE"
     },
     {
       "id": "E15",
@@ -340,7 +354,8 @@
           "track",
           "measure"
         ]
-      }
+      },
+      "label": "REPORTING"
     },
     {
       "id": "E16",
@@ -358,7 +373,8 @@
           "refund",
           "guarantee"
         ]
-      }
+      },
+      "label": "NO MOVEMENT"
     },
     {
       "id": "F17",
@@ -376,7 +392,8 @@
           "report",
           "handover"
         ]
-      }
+      },
+      "label": "DONE"
     }
   ]
 }
