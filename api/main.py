@@ -184,6 +184,18 @@ def error(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
 
 
+def _recorded_mode() -> bool:
+    return os.environ.get("BRIEFREADY_RECORDED", "").strip() == "1"
+
+
+def _load_recorded_fixture() -> tuple[dict, dict]:
+    fixture_path = FIXTURE_DIR / "recorded_website.json"
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    checklists = load_checklists()
+    checklist = checklists.get(fixture["project_type"])
+    return fixture, checklist
+
+
 # --------------------------------------------------------------------------
 # routes
 # --------------------------------------------------------------------------
@@ -195,6 +207,7 @@ async def health() -> dict:
         "version": app.version,
         "model": gemini.DEFAULT_MODEL,
         "key_configured": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
+        "recorded": _recorded_mode(),
         "checklists": sorted(checklists),
         "max_paste_chars": MAX_PASTE_CHARS,
         "vagueness": vagueness.status(),
@@ -257,6 +270,14 @@ async def classify(body: ClassifyRequest, request: Request) -> JSONResponse:
         )
         response.headers["retry-after"] = str(retry_after)
         return response
+
+    if _recorded_mode():
+        return JSONResponse({
+            "kind": "website",
+            "model": "recorded",
+            "latency_ms": 0,
+            "kinds": len(load_checklists()),
+        })
 
     kinds = [
         {
@@ -357,6 +378,27 @@ async def check(body: CheckRequest, request: Request) -> JSONResponse:
         )
         response.headers["retry-after"] = str(retry_after)
         return response
+
+    if _recorded_mode():
+        fixture, rec_checklist = _load_recorded_fixture()
+        if rec_checklist is None:
+            return error(500, "missing_checklist", "The recorded example's checklist is missing.")
+        run = status_engine.evaluate(fixture["source_text"], rec_checklist, fixture["items"])
+        run["shown"] = select_shown(run["rows"], fixture["items"])
+        run["no_request"] = False
+        return JSONResponse(content={
+            "project_type": rec_checklist["id"],
+            "checklist": checklist_summary(rec_checklist),
+            "run": {
+                **run,
+                "model": "recorded response (no model call)",
+                "attempts": 0,
+                "latency_ms": 0,
+                "recorded": True,
+            },
+            "checked_chars": len(body.text),
+            "max_paste_chars": MAX_PASTE_CHARS,
+        })
 
     try:
         result = await gemini.generate(checklist, text)
