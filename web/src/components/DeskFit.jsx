@@ -14,12 +14,21 @@ const DESIGN_WIDTH = 1440
    opening wrong. The desk is drawn at its design width and the page scrolls.
    The only scale left is a shrink when the window is narrower than the design,
    and that changes with the window, never with the content. */
+/* Below this width the desk stops being a scaled sheet and becomes a narrow
+   column of its own. Scaling 1440 down to a phone produced a readable
+   composition only at postage-stamp size, so the narrow layout is real CSS
+   instead: the same paper, one column, notes stacked under the message. */
+const NARROW_WIDTH = 900
+
 export default function DeskFit({ children }) {
   const [scale, setScale] = useState(1)
+  const [narrow, setNarrow] = useState(false)
 
   useLayoutEffect(() => {
     const measure = () => {
-      const next = Math.min(1, window.innerWidth / DESIGN_WIDTH)
+      const isNarrow = window.innerWidth < NARROW_WIDTH
+      const next = isNarrow ? 1 : Math.min(1, window.innerWidth / DESIGN_WIDTH)
+      setNarrow(isNarrow)
       setScale((prev) => (Math.abs(prev - next) < 0.002 ? prev : next))
     }
     measure()
@@ -37,7 +46,7 @@ export default function DeskFit({ children }) {
       : new URLSearchParams(window.location.search).get('bg') || 'off'
 
   return (
-    <div className={`desk-fit desk-fit--${bgMode}`}>
+    <div className={`desk-fit desk-fit--${bgMode}${narrow ? ' desk-fit--narrow' : ''}`}>
       <div className="desk-ambient" aria-hidden="true">
         <span className="amb amb-a" />
         <span className="amb amb-b" />
