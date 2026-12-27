@@ -121,3 +121,16 @@ Additional project quality docs: [CONSTRAINTS.md](CONSTRAINTS.md) and [CLASSIFIE
 - **External model APIs:** Live checks call Google Gemini (`generativelanguage.googleapis.com`) using `GEMINI_API_KEY`. When Gemini fails, times out, or returns an auth error, `api/gemini.py` falls back to Groq (`api.groq.com/openai/v1`) when `GROQ_API_KEY` is configured.
 - **Optional client-side service:** `web/.env` accepts `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for profile/history features. No server-side secret keys are sent to the browser.
 - **No paid analytics or ad trackers.**
+
+## Roadmap
+
+One thing is planned, and it is the half of the loop the product does not do yet.
+
+**Automate the chase with n8n.** Today the brief leaves the app three ways: by print, by `mailto:`, and by a share link. The client's answer comes back by pasting it in. The next step wires that into an n8n workflow. It will send the questions, remind at three days, and take the reply back into the same brief without the freelancer copying anything. `POST /api/merge` already does the merging, so the workflow calls an endpoint that exists rather than new logic.
+
+Why it is the only item: everything else is either built or a stated design decision. Accounts and uploads are deliberately out. History is per device and written only on Save. The eighteen checklists already cover the kinds of work in a working freelancer's inbox. Adding features would not make the loop tighter. Closing the chase would.
+
+## License
+
+MIT License. Copyright (c) 2026 Nitish Prabagaran. See [LICENSE](LICENSE).
+
