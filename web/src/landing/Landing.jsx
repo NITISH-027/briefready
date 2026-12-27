@@ -371,6 +371,17 @@ export default function Landing() {
               the client’s name.
             </p>
           </div>
+
+          <div className="l-problem-count">
+            <p className="l-count-n">
+              <span>1</span>
+              <i>/ 20</i>
+            </p>
+            <p className="l-count-cap">decisions behind four lines of a message</p>
+            <p className="l-count-note">
+              The table below lists five of the twenty, with what happens if you guess them.
+            </p>
+          </div>
         </div>
 
         <div className="l-scrolly" data-scrolly>
@@ -397,12 +408,18 @@ export default function Landing() {
             <div className="l-steps">
               {STEPS.map((s, i) => (
                 <div className="l-step" data-step={i} key={s.id}>
+                  <span className="l-step-id">{s.id}</span>
                   <p className="l-step-n">{String(i + 1).padStart(2, '0')}</p>
                   <p className="l-step-said">“{s.said}”</p>
                   <p className="l-step-h">{s.decision}</p>
                   <p className="l-step-body">{s.guess}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="l-scrolly-foot">
+              <span>One of the twenty is not even hinted at: who writes the words.</span>
+              <span>Five of the twenty, below.</span>
             </div>
           </div>
         </div>
