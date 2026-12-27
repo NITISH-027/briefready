@@ -20,6 +20,9 @@ jobs:
       - name: Run fast test suite
         run: python -m pytest -q
 
+      - name: Install frontend dev dependencies (axe-core for the a11y test)
+        run: npm ci --prefix web
+
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
 
