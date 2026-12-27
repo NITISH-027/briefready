@@ -519,9 +519,9 @@
 .clerk-mark {
   position: absolute;
   right: 0;
-  bottom: calc(100% + 5px);
-  width: 44px;
-  aspect-ratio: 290 / 355;
+  bottom: calc(100% + 2px);
+  width: 40px;
+  aspect-ratio: 120 / 170;
   pointer-events: none;
 }
 .clerk-tap {
