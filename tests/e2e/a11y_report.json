@@ -1,0 +1,73 @@
+[
+  {
+    "station": "paste",
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+    "help": "Page should contain a level-one heading",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+    "nodes": [
+      [
+        "html"
+      ]
+    ]
+  },
+  {
+    "station": "annotate",
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+    "help": "Page should contain a level-one heading",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+    "nodes": [
+      [
+        "html"
+      ]
+    ]
+  },
+  {
+    "station": "resolve",
+    "id": "color-contrast",
+    "impact": "serious",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+    "nodes": [
+      [
+        ".card-flag"
+      ],
+      [
+        ".key-dark"
+      ],
+      [
+        ".key-line"
+      ]
+    ]
+  },
+  {
+    "station": "resolve",
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+    "help": "Page should contain a level-one heading",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+    "nodes": [
+      [
+        "html"
+      ]
+    ]
+  },
+  {
+    "station": "send",
+    "id": "color-contrast",
+    "impact": "serious",
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+    "nodes": [
+      [
+        ".slip-badge"
+      ]
+    ]
+  }
+]
