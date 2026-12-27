@@ -44,7 +44,5 @@ This file is BriefReady's written quality contract. Read it before writing code.
 
 ## Exceptions
 
-| ID | Rule | Path | Reason | Owner | Expires |
-|----|------|------|--------|-------|---------|
-| A11Y-1 | WCAG AA `color-contrast` (serious) | `web/src/screens/desk.css` (`.card-flag`, `.key-dark`, `.key-line`, `.slip-badge`) | Fixing changes visual colours; held for screenshot approval per floor rule | repo owner | 2027-03-27 |
-| A11Y-2 | `page-has-heading-one` (moderate) | `web/src/screens/Sheet.jsx` (`paste`, `annotate`, `resolve`) | Adding visible `<h1>` changes layout; held for screenshot approval per floor rule | repo owner | 2027-03-27 |
+None.
+

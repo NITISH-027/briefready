@@ -12,6 +12,7 @@ REPORT_PATH = Path(__file__).resolve().parent / "a11y_report.json"
 
 
 def run_axe(page, station: str) -> list[dict]:
+    page.wait_for_timeout(300)
     page.add_script_tag(path=str(AXE_PATH))
     result = page.evaluate("() => axe.run()")
     return [

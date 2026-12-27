@@ -374,7 +374,7 @@ function Intake({
         <InkDefs />
         <Texture />
         <div className="sheet-head">
-          <span className="sheet-label is-plain">The client's message</span>
+          <h1 className="sheet-label is-plain">The client's message</h1>
           <span className="sheet-rule" aria-hidden="true" />
         </div>
         <p className="paste-hint">paste the raw email, Slack DM or brief.</p>
@@ -842,7 +842,7 @@ function LetterSheet({
         <InkDefs />
         <Texture />
         <div className="sheet-head">
-          <span className="sheet-label">The client's message</span>
+          <h1 className="sheet-label">The client's message</h1>
           <span className="sheet-rule" aria-hidden="true" />
         </div>
 
