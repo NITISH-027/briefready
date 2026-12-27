@@ -578,12 +578,6 @@ def find_span(source_text: str, span: Any) -> tuple[int, int] | None:
     if exact >= 0:
         return (exact, exact + len(needle))
 
-    folded_source = source_text.lower()
-    folded_needle = needle.lower()
-    loose = folded_source.find(folded_needle)
-    if loose >= 0:
-        return (loose, loose + len(needle))
-
     norm_source, index_map = normalise(source_text)
     norm_needle, _ = normalise(needle)
     norm_needle = norm_needle.strip()
