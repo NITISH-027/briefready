@@ -494,14 +494,69 @@
 .station-short {
   display: none;
 }
-/* The printer's mark: the clerk, in pencil, standing on the rule. */
+/* The printer's mark: the clerk, in pencil, standing on the rule. Three frames,
+   one body: raised, lowered, touching. It taps once every seven seconds and is
+   still the rest of the time, so the desk has a heartbeat without a loop. */
 .clerk-mark {
   position: absolute;
   right: 0;
   bottom: calc(100% + 5px);
   width: 44px;
-  height: auto;
+  aspect-ratio: 290 / 355;
   pointer-events: none;
+}
+.clerk-tap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.clerk-tap-a {
+  animation: clerk-raise 7s steps(1, end) infinite;
+}
+.clerk-tap-b {
+  animation: clerk-lower 7s steps(1, end) infinite;
+}
+.clerk-tap-c {
+  animation: clerk-touch 7s steps(1, end) infinite;
+}
+@keyframes clerk-raise {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  90.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes clerk-lower {
+  0%,
+  90% {
+    opacity: 0;
+  }
+  90.5%,
+  92% {
+    opacity: 1;
+  }
+  92.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes clerk-touch {
+  0%,
+  92% {
+    opacity: 0;
+  }
+  92.5%,
+  94.5% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1827,6 +1882,14 @@
   .mascot-ink,
   .mascot-spark {
     opacity: 0 !important;
+  }
+  .clerk-tap-b,
+  .clerk-tap-c {
+    display: none !important;
+  }
+  .clerk-tap-a {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }
 

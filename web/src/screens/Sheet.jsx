@@ -137,7 +137,8 @@ function Stamp({ mark, name }) {
    they sit on one hairline as typewritten folio entries. The fifth leaf is not a
    step: it is every brief you have kept, so it stands apart past a tick, with the
    clerk in its pencil pose on the rule above it, the way a printer's mark sits on
-   a title page. Nothing is hidden behind a menu: every place in the product is a
+   a title page. Once every seven seconds it taps the pencil down and back up: the
+   one moving thing on the desk, and the only hint that the folio is kept, not read. Nothing is hidden behind a menu: every place in the product is a
    word on this line. */
 function Stations({ stage, reachable, onGo, onOpenProfile }) {
   return (
@@ -164,7 +165,11 @@ function Stations({ stage, reachable, onGo, onOpenProfile }) {
         title="Your briefs, profile and history"
       >
         <span className="folio-tick" aria-hidden="true" />
-        <img className="clerk-mark" src="/mascot/clerk-cream.png" alt="" aria-hidden="true" />
+        <span className="clerk-mark" aria-hidden="true">
+          <img className="clerk-tap clerk-tap-a" src="/mascot/clerk-tap-1.png" alt="" />
+          <img className="clerk-tap clerk-tap-b" src="/mascot/clerk-tap-2.png" alt="" />
+          <img className="clerk-tap clerk-tap-c" src="/mascot/clerk-tap-3.png" alt="" />
+        </span>
         <span className="station-n">05</span>{' '}
         <span className="station-full">YOUR BRIEFS</span>
         <span className="station-short">BRIEFS</span>
