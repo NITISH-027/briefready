@@ -1,7 +1,7 @@
 {
   "url": "http://127.0.0.1:8127/",
   "performance": 100,
-  "accessibility": 98,
+  "accessibility": 100,
   "best_practices": 100,
   "seo": 100
 }

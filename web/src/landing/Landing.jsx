@@ -141,6 +141,7 @@ export default function Landing() {
         </a>
       </header>
 
+      <main style={{ display: 'contents' }}>
       <section className="l-hero">
         <div className="l-hero-copy">
           <div className="l-hero-tags" aria-hidden="true">
@@ -344,6 +345,7 @@ export default function Landing() {
         </div>
         <Momo pose="wave" className="l-limits-momo" label="Momo, the BriefReady mascot, waving. Press to make it blink." />
       </section>
+      </main>
 
       <footer className="l-foot">
         <div className="l-foot-row">
