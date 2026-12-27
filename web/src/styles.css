@@ -2240,3 +2240,44 @@ button {
     display: none;
   }
 }
+/* ---------------------------------------------------------------------------
+   BriefReady pointer: direction 01 "Ink & Marker"
+   Three 32x32 PNGs live in web/public/cursor/ and are served from /cursor/.
+   Hotspot for the arrow is 3 3 (the visible tip), for the I-beam 8 11 (the
+   stem centre). The keyword after each url() is what the browser renders if
+   the image fails to load, so the page falls back to the system pointer.
+   --------------------------------------------------------------------------- */
+:root{
+  --br-cur:       url("/cursor/br-arrow-ink.png")    3 3,  default;
+  --br-cur-hover: url("/cursor/br-arrow-marker.png") 3 3,  pointer;
+  --br-cur-text:  url("/cursor/br-ibeam-ink.png")    8 11, text;
+}
+
+/* rest: everything that is not a control or a text field */
+html, body, html body *{
+  cursor: var(--br-cur) !important;
+}
+
+/* hover: links, buttons and anything inside them */
+html body a, html body a *,
+html body button, html body button *,
+html body [role="button"], html body [role="button"] *,
+html body summary, html body select, html body label[for]{
+  cursor: var(--br-cur-hover) !important;
+}
+
+/* text: fields and editable regions */
+html body input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html body textarea,
+html body [contenteditable="true"],
+html body [contenteditable=""]{
+  cursor: var(--br-cur-text) !important;
+}
+
+/* locked and disabled controls stay on the rest pointer: not changing is the
+   cue that they are not clickable, and the page keeps one cursor throughout */
+html body :disabled, html body :disabled *,
+html body .is-locked, html body .is-locked *{
+  cursor: var(--br-cur) !important;
+}
+
