@@ -24,4 +24,4 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Run E2E test suite
-        run: python -m pytest tests/e2e -q
+        run: python -m pytest tests/e2e -m e2e -q
