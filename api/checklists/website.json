@@ -109,6 +109,16 @@
           "brand guidel"
         ]
       },
+      "recover": {
+        "any": [
+          "reference",
+          "https?://",
+          "\\bwww\\.",
+          "similar to",
+          "inspired by",
+          "same as"
+        ]
+      },
       "label": "DESIGN"
     },
     {

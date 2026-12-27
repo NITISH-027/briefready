@@ -43,6 +43,22 @@ Two questions decide the middle line, and they are asked in this order.
 
 An item with no `settles` block keeps the old behaviour, so a checklist file
 written before this layer existed still works.
+
+Two more blocks cover the cases where the span is the wrong words rather than
+the wrong wording. Both are opt-in per item, so a checklist that carries
+neither reads exactly as it did before:
+
+    attribute   the item asks for an attribute of a thing (which fields a
+                document needs). A span that names only the thing carries no
+                attribute at all, so it is not evidence and the row is
+                Missing, not Unclear.
+
+    recover     the item can be settled by words the model did not quote. When
+                the quote leaves the row open, the engine looks for those
+                words in the message and answers on the client's sentence that
+                holds them. A recovered span has to pass the same checks the
+                quote had to pass, so recovery cannot talk a row into Confirmed
+                on vague words.
 """
 
 from __future__ import annotations
@@ -450,31 +466,55 @@ def is_vague(span: str) -> bool:
 _SETTLES_KEYS = {"any", "all", "none", "named"}
 
 
-def validate_settles(spec: Any) -> list[str]:
-    """A `settles` block has to be four kinds of list and compile."""
+def _validate_patterns(
+    name: str,
+    spec: Any,
+    allowed: tuple[str, ...],
+    pattern_keys: tuple[str, ...],
+) -> list[str]:
+    """A rule block is a small dict of pattern lists, and every pattern has to
+    compile before the checklist it sits in is allowed to load."""
     if spec is None:
         return []
     if not isinstance(spec, dict):
-        return ["settles must be an object"]
+        return [f"{name} must be an object"]
     problems: list[str] = []
     for key in spec:
-        if key not in _SETTLES_KEYS:
-            problems.append(f"settles has unknown key {key}")
-    for key in ("any", "all", "none"):
+        if key not in allowed:
+            problems.append(f"{name} has unknown key {key}")
+    for key in pattern_keys:
         value = spec.get(key)
         if value is None:
             continue
         if not isinstance(value, list) or not all(isinstance(entry, str) for entry in value):
-            problems.append(f"settles.{key} must be a list of patterns")
+            problems.append(f"{name}.{key} must be a list of patterns")
             continue
         for pattern in value:
             try:
                 re.compile(pattern)
             except re.error as exc:
-                problems.append(f"settles.{key} has a bad pattern ({exc})")
-    if "named" in spec and not isinstance(spec["named"], bool):
+                problems.append(f"{name}.{key} has a bad pattern ({exc})")
+    return problems
+
+
+def validate_settles(spec: Any) -> list[str]:
+    """A `settles` block has to be four kinds of list and compile."""
+    problems = _validate_patterns("settles", spec, ("any", "all", "none", "named"), ("any", "all", "none"))
+    if isinstance(spec, dict) and "named" in spec and not isinstance(spec["named"], bool):
         problems.append("settles.named must be true or false")
     return problems
+
+
+def validate_attribute(spec: Any) -> list[str]:
+    """An `attribute` block lists the words that name the attribute an item
+    asks for. Only `any` is read."""
+    return _validate_patterns("attribute", spec, ("any",), ("any",))
+
+
+def validate_recover(spec: Any) -> list[str]:
+    """A `recover` block lists the words whose sentence answers an item when
+    the model quoted something that does not. Only `any` is read."""
+    return _validate_patterns("recover", spec, ("any",), ("any",))
 
 
 def _matches(pattern: str, text: str) -> bool:
@@ -482,6 +522,55 @@ def _matches(pattern: str, text: str) -> bool:
         return re.search(pattern, text or "", re.IGNORECASE) is not None
     except re.error:
         return False
+
+
+def names_attribute(span: str, spec: dict | None) -> bool:
+    """Does the span name the attribute itself?
+
+    An item that asks which fields a document needs is not answered by the
+    document's name: "supplier invoices" names the thing a field list would be
+    read from, not the fields. `attribute` lists the words that do answer it,
+    and a span that carries none of them is not evidence for that item.
+
+    The span alone is read, not the sentence around it, because the words in
+    that sentence are what makes the mistake: "we get 200 supplier invoices a
+    week by email" mentions email without saying that email is one of the
+    fields wanted.
+
+    An item with no `attribute` block asks nothing of the sort, so this never
+    takes a span away from it.
+    """
+    if not spec:
+        return True
+    patterns = spec.get("any") or []
+    if not patterns:
+        return True
+    return any(_matches(pattern, span) for pattern in patterns)
+
+
+def recover_span(source_text: str, spec: dict | None) -> tuple[int, int] | None:
+    """The sentence carrying words this decision is settled by, or None.
+
+    A model returns one span per item, and a message can carry two things that
+    bear on the same decision. Asked for visual direction, it can quote "warm
+    and hand made" and leave the two reference sites the client also named
+    unquoted. An item can list, in `recover`, the words that answer it; the
+    engine then looks for those words itself and answers on the sentence that
+    holds them. The earliest match wins, so the first reference in the message
+    is the one quoted.
+    """
+    patterns = (spec or {}).get("any") or []
+    earliest: int | None = None
+    for pattern in patterns:
+        try:
+            match = re.search(pattern, source_text or "", re.IGNORECASE)
+        except re.error:
+            continue
+        if match and (earliest is None or match.start() < earliest):
+            earliest = match.start()
+    if earliest is None:
+        return None
+    return _sentence_bounds(source_text, earliest, earliest + 1)
 
 
 def settles(span: str, sentence: str, spec: dict | None) -> bool:
@@ -511,17 +600,42 @@ def settles(span: str, sentence: str, spec: dict | None) -> bool:
     return True
 
 
-def _sentence_around(text: str, start: int, end: int) -> str:
-    stop = ".!?\n"
+def _sentence_bounds(text: str, start: int, end: int) -> tuple[int, int]:
+    """The offsets of the client's sentence around a span.
+
+    The sentence is the unit a decision is read in, because a model often
+    quotes two words out of a sentence that says more, and because a recovered
+    span has to be quoted back to the client as they wrote it.
+
+    A full stop only ends a sentence when a space follows it, so the stops
+    inside a domain ("monsieurbakery.com") or a decimal stay where they are.
+    """
     left = start
-    while left > 0 and text[left - 1] not in stop:
+    while left > 0:
+        char = text[left - 1]
+        if char == "\n" or (char in ".!?" and (left >= len(text) or text[left].isspace())):
+            break
         left -= 1
     right = end
-    while right < len(text) and text[right] not in stop:
+    while right < len(text):
+        char = text[right]
+        if char == "\n":
+            right += 1
+            break
+        if char in ".!?" and (right + 1 >= len(text) or text[right + 1].isspace()):
+            right += 1
+            break
         right += 1
-    if right < len(text):
-        right += 1
-    return text[left:right].strip()
+    while left < right and text[left].isspace():
+        left += 1
+    while right > left and text[right - 1].isspace():
+        right -= 1
+    return (left, right)
+
+
+def _sentence_around(text: str, start: int, end: int) -> str:
+    left, right = _sentence_bounds(text, start, end)
+    return text[left:right]
 
 
 # --------------------------------------------------------------------------
@@ -595,6 +709,32 @@ def find_span(source_text: str, span: Any) -> tuple[int, int] | None:
 # the decision
 # --------------------------------------------------------------------------
 
+def _recovered(source_text: str, item: dict) -> tuple[int, int] | None:
+    """The span to answer on when the model's quote did not settle the item.
+
+    A recovered span has to pass every check the model's own quote had to
+    pass: it must name the attribute when the item asks for one, must not be
+    vague in its own right, and must settle the decision. A message with no
+    such sentence recovers nothing, so a row the model quoted badly stays
+    Unclear rather than being talked into Confirmed.
+    """
+    bounds = recover_span(source_text, item.get("recover"))
+    if bounds is None:
+        return None
+    if bounds[1] - bounds[0] > MAX_SPAN_CHARS:
+        return None
+    recovered = source_text[bounds[0]:bounds[1]]
+    if _only_contact(recovered):
+        return None
+    if not names_attribute(recovered, item.get("attribute")):
+        return None
+    if vague_signal(recovered, recovered)[0]:
+        return None
+    if not settles(recovered, recovered, item.get("settles")):
+        return None
+    return bounds
+
+
 def decide(
     source_text: str,
     span: Any,
@@ -614,17 +754,28 @@ def decide(
     if _only_contact(matched):
         return (MISSING, None, False, "contact_only")
     sentence = _sentence_around(source_text, offsets[0], offsets[1])
+    item = item or {}
+
+    # An item that asks for an attribute of a thing is not answered by the
+    # thing's own name, so those words are not evidence and the row is Missing
+    # rather than Unclear. The client named the object, not the answer.
+    if not names_attribute(matched, item.get("attribute")):
+        return (MISSING, None, False, "attribute_unnamed")
+
     code_vague, signal = vague_signal(matched, sentence)
     vague = bool(vague_flag) or code_vague
-    if vague:
-        return (UNCLEAR, offsets, True, signal)
+    if not vague and not settles(matched, sentence, item.get("settles")):
+        vague, signal = True, "not_settled"
+    if not vague:
+        return (CONFIRMED, offsets, False, signal)
 
-    spec = (item or {}).get("settles")
-    if spec:
-        if not settles(matched, sentence, spec):
-            return (UNCLEAR, offsets, True, "not_settled")
-
-    return (CONFIRMED, offsets, False, signal)
+    # The quote does not settle the item. The message may still hold the words
+    # that do, in a sentence the model passed over, so the item gets one more
+    # look before the row is left open.
+    recovered = _recovered(source_text, item)
+    if recovered is not None:
+        return (CONFIRMED, recovered, False, "recovered")
+    return (UNCLEAR, offsets, True, signal)
 
 
 def status_for(source_text: str, span: Any, vague_flag: bool) -> tuple[str, tuple[int, int] | None, bool]:

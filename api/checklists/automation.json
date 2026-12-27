@@ -101,6 +101,25 @@
       "default": "Only the fields the output needs; nothing else is copied.",
       "question": "Which fields does the output actually need?",
       "deliverable": "Field list",
+      "attribute": {
+        "any": [
+          "fields?",
+          "columns?",
+          "data (?:points?|fields?|items?)",
+          "field names?",
+          "invoice (?:no|number)",
+          "supplier name",
+          "customer name",
+          "dates?",
+          "amounts?",
+          "totals?",
+          "prices?",
+          "quantit(?:y|ies)",
+          "address(?:es)?",
+          "gst",
+          "vat"
+        ]
+      },
       "label": "DATA FIELDS"
     },
     {

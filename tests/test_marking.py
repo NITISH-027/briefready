@@ -245,3 +245,123 @@ def test_settles_checks_the_sentence_when_the_quote_is_narrow():
     item = next(entry for entry in load_checklists()["website"]["items"] if entry["id"] == "A3")
     row = row_for(LETTER, "a few key pages", item=item)
     assert row["status"] == engine.CONFIRMED
+
+
+# --------------------------------------------------------------------------
+# an item that asks for an attribute is not answered by the thing's name
+# --------------------------------------------------------------------------
+
+INVOICE = (
+    "We get about 200 supplier invoices a week by email. Someone types them into a sheet. "
+    "Can this be automated? Budget is tight but the owner is keen."
+)
+
+
+def invoice_item(id_):
+    return next(entry for entry in load_checklists()["automation"]["items"] if entry["id"] == id_)
+
+
+def test_naming_the_document_does_not_settle_which_fields_it_needs():
+    """The words are the client's, and they are about the work, and they still
+    do not say which fields the output needs: "supplier invoices" is the
+    document, not the field list. Missing, not Confirmed."""
+    row = row_for(INVOICE, "supplier invoices", item=invoice_item("C8"))
+    assert row["status"] == engine.MISSING
+    assert row["span"] is None
+    assert row["vague_signal"] == "attribute_unnamed"
+
+
+def test_a_field_list_does_settle_it():
+    source = INVOICE + " We need the invoice number, the date, the supplier name and the total."
+    row = row_for(source, "the invoice number, the date, the supplier name and the total",
+                  item=invoice_item("C8"))
+    assert row["status"] == engine.CONFIRMED
+
+
+def test_the_rest_of_the_invoice_message_is_marked_as_it_was():
+    """The four rows that were right stay right; the fix moves one row."""
+    checklist = load_checklists()["automation"]
+    items = [
+        {"id": "A1", "span": "Someone types them into a sheet", "vague": False},
+        {"id": "A2", "span": "We get about 200 supplier invoices a week by email", "vague": False},
+        {"id": "A3", "span": "types them into a sheet", "vague": False},
+        {"id": "B5", "span": "email", "vague": False},
+        {"id": "C8", "span": "supplier invoices", "vague": False},
+        {"id": "D10", "span": "Budget is tight", "vague": True},
+    ]
+    run = engine.evaluate(INVOICE, checklist, items)
+    got = {row["id"]: row["status"] for row in run["rows"] if row["status"] != engine.MISSING}
+    assert got == {
+        "A1": engine.CONFIRMED,
+        "A2": engine.CONFIRMED,
+        "A3": engine.CONFIRMED,
+        "B5": engine.CONFIRMED,
+        "D10": engine.UNCLEAR,   # "tight" is not a number
+    }
+
+
+def test_an_item_without_an_attribute_block_is_untouched_by_the_rule():
+    row = row_for(INVOICE, "supplier invoices", item=invoice_item("A3"))
+    assert row["status"] == engine.CONFIRMED
+
+
+# --------------------------------------------------------------------------
+# a quote that does not settle the item does not lose the sentence that does
+# --------------------------------------------------------------------------
+
+BAKERY_BRIEF = (
+    "Hi, we need a 4 page website for our bakery: Home, Menu, About, Contact. "
+    "We have the logo and photos ready. Copy we will write ourselves. Budget is 45000 rupees, launch by 15 February. "
+    "Reference sites are monsieurbakery.com and poilane.com. We want it to feel warm and hand made."
+)
+
+DESIGN_REFERENCES = "Reference sites are monsieurbakery.com and poilane.com."
+
+
+def design_item():
+    return next(entry for entry in load_checklists()["website"]["items"] if entry["id"] == "A4")
+
+
+@pytest.mark.parametrize("span", [
+    "warm and hand made",
+    "We want it to feel warm and hand made.",
+])
+def test_a_style_phrase_does_not_lose_the_references_the_client_named(span):
+    """The model gets one span per item and it can spend it on the mood of the
+    message instead of the two sites the client named. The decision is settled
+    either way, so the row answers on the client's own reference sentence."""
+    row = row_for(BAKERY_BRIEF, span, vague=True, item=design_item())
+    assert row["status"] == engine.CONFIRMED
+    assert row["span"] == DESIGN_REFERENCES
+    assert row["vague_signal"] == "recovered"
+
+
+def test_recovery_does_not_invent_a_reference_that_is_not_there():
+    row = row_for(LETTER, "I'm thinking something minimal, modern, and in line with our brand",
+                  item=design_item())
+    assert row["status"] == engine.UNCLEAR
+
+
+def test_recovery_never_turns_silence_into_evidence():
+    """Recovery only rescues a quote that was there and did not settle the
+    item. A row the model left empty stays Missing."""
+    row = row_for(BAKERY_BRIEF, None, item=design_item())
+    assert row["status"] == engine.MISSING
+
+
+def test_a_broken_attribute_or_recover_block_is_refused():
+    assert engine.validate_attribute("nope") == ["attribute must be an object"]
+    assert "unknown key" in " ".join(engine.validate_attribute({"al": ["x"]}))
+    assert engine.validate_attribute({"any": "not a list"})
+    assert any("bad pattern" in problem for problem in engine.validate_recover({"any": ["("]}))
+    assert engine.validate_attribute(None) == []
+    assert engine.validate_recover(None) == []
+
+
+def test_a_full_stop_inside_a_domain_does_not_end_the_sentence():
+    """The recovered quote has to reach the second reference too, so the stops
+    inside "monsieurbakery.com" cannot end the sentence."""
+    assert engine._sentence_bounds(BAKERY_BRIEF, BAKERY_BRIEF.index("Reference"), BAKERY_BRIEF.index("Reference") + 9) == (
+        BAKERY_BRIEF.index(DESIGN_REFERENCES),
+        BAKERY_BRIEF.index(DESIGN_REFERENCES) + len(DESIGN_REFERENCES),
+    )

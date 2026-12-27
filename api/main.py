@@ -103,6 +103,10 @@ def validate_checklist(data: dict) -> list[str]:
         seen.add(item.get("id"))
         for problem in status_engine.validate_settles(item.get("settles")):
             problems.append(f"item {item.get('id', '?')}: {problem}")
+        for problem in status_engine.validate_attribute(item.get("attribute")):
+            problems.append(f"item {item.get('id', '?')}: {problem}")
+        for problem in status_engine.validate_recover(item.get("recover")):
+            problems.append(f"item {item.get('id', '?')}: {problem}")
     return problems
 
 

@@ -36,9 +36,14 @@ The model never returns a status. It returns `{ id, span, vague, relevant }` for
 | --- | --- |
 | **Confirmed** | The span appears verbatim in the pasted text (exact match, or 1-to-1 `normalise()` index mapping), is at most 400 characters, is not vague, and satisfies the item's `settles` rule. |
 | **Unclear** | The span appears in the text, but wording leaves the answer open (`numeric_alternative`, `alternative`, `open_count`, `quality_only`, classifier/lexicon, or model `vague` flag) or does not satisfy the item's `settles` rule. |
-| **Missing** | No span was returned, the span was longer than 400 characters, the span only contained contact details, or the span could not be found in the pasted text. |
+| **Missing** | No span was returned, the span was longer than 400 characters, the span only contained contact details, the span could not be found in the pasted text, or the span named the thing an item asks about without naming the attribute it asks for. |
 
 A hedged number, price, or duration (`"around ₹50,000"`, `"within 3 weeks if possible"`) counts as a value and can be **Confirmed**. Quality-only directions (`"modern"`, `"minimal"`, `"load fast"`) stay **Unclear**.
+
+Two item-level blocks in the checklist files cover the cases where the model quotes the wrong words rather than the wrong wording, and both are opt-in, so a checklist that carries neither reads exactly as it did before:
+
+- `attribute` lists the words that name the attribute an item asks for. "Which fields does the output need?" is not answered by `"supplier invoices"` — that is the document, not the fields — so a span carrying none of the listed words is **Missing**, not **Confirmed**.
+- `recover` lists the words that settle an item when the model's own quote does not. Asked for visual direction, the model can spend its one span on `"warm and hand made"` and leave the two reference sites the client named unquoted; the engine then answers on the client's sentence that holds them, `"Reference sites are monsieurbakery.com and poilane.com."`. A recovered sentence has to pass the same checks the quote had to pass, so recovery cannot confirm vague words or rescue a row the model left empty.
 
 When a client replies to your follow-up questions, `POST /api/merge` runs the reply through `api/status_engine.py` and merges upward only via `api/merge.py` (`Missing < Unclear < Confirmed`).
 
