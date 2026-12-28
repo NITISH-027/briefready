@@ -124,7 +124,7 @@ Additional project quality docs: [CONSTRAINTS.md](CONSTRAINTS.md) and [CLASSIFIE
 
 ## Disclosure of AI assistance and external services
 
-- **AI assistance:** Code, tests, and documentation in this repository were developed with AI coding assistance under the author's direction.
+- **AI assistance:** tests, and documentation in this repository were developed with AI assistance under the my direction.
 - **External model APIs:** Live checks call Google Gemini (`generativelanguage.googleapis.com`) using `GEMINI_API_KEY`. When Gemini fails, times out, or returns an auth error, `api/gemini.py` falls back to Groq (`api.groq.com/openai/v1`) when `GROQ_API_KEY` is configured.
 - **Optional client-side service:** `web/.env` accepts `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for profile/history features. No server-side secret keys are sent to the browser.
 - **No paid analytics or ad trackers.**
