@@ -161,7 +161,6 @@ function Stations({ stage, reachable, onGo, onOpenProfile }) {
         type="button"
         className="station station-own"
         onClick={onOpenProfile}
-        aria-label="05 Your briefs, profile and history"
         title="Your briefs, profile and history"
       >
         <span className="folio-tick" aria-hidden="true" />
@@ -293,6 +292,8 @@ function Mascot({ station }) {
   )
 }
 
+import { extractImage } from '../lib/api.js'
+
 /* ---------------------------------------------------------------- station 01 */
 
 function Intake({
@@ -314,7 +315,62 @@ function Intake({
   sections,
 }) {
   const fieldRef = useRef(null)
+  const fileRef = useRef(null)
   const [pickerOpen, setPickerOpen] = useState(false)
+  const [imgBusy, setImgBusy] = useState(false)
+  const [imgNotice, setImgNotice] = useState(null)
+  const [dragActive, setDragActive] = useState(false)
+
+  async function handleImageFile(file) {
+    if (!file || !file.type || !file.type.startsWith('image/')) return
+    setImgBusy(true)
+    setImgNotice(null)
+    try {
+      const result = await extractImage(file)
+      if (result?.readable && result.text) {
+        onTextChange(result.text)
+        setImgNotice(null)
+        fieldRef.current?.focus()
+      } else {
+        setImgNotice(
+          result?.reason ||
+            "Couldn't read that screenshot cleanly — paste or type the message below.",
+        )
+        fieldRef.current?.focus()
+      }
+    } catch (err) {
+      setImgNotice(
+        err?.message ||
+          "Couldn't read that screenshot cleanly — paste or type the message below.",
+      )
+      fieldRef.current?.focus()
+    } finally {
+      setImgBusy(false)
+    }
+  }
+
+  function handlePaste(event) {
+    const items = event.clipboardData?.items || []
+    for (const item of items) {
+      if (item.type && item.type.startsWith('image/')) {
+        const file = item.getAsFile()
+        if (file) {
+          event.preventDefault()
+          handleImageFile(file)
+          return
+        }
+      }
+    }
+  }
+
+  function handleDrop(event) {
+    event.preventDefault()
+    setDragActive(false)
+    const file = event.dataTransfer?.files?.[0]
+    if (file && file.type && file.type.startsWith('image/')) {
+      handleImageFile(file)
+    }
+  }
   const label = checklists.find((entry) => entry.id === projectType)?.label || projectType
   const names = sections.length
     ? sections.slice(0, 4).map((section) => section.title.toLowerCase())
@@ -350,14 +406,22 @@ function Intake({
 
   return (
     <section className={`stage stage-paste${isNotice ? ' has-notice' : ''}`}>
-      <div className="sheet paste-sheet">
+      <div
+        className={`sheet paste-sheet${dragActive ? ' is-drag' : ''}`}
+        onDragOver={(event) => {
+          event.preventDefault()
+          setDragActive(true)
+        }}
+        onDragLeave={() => setDragActive(false)}
+        onDrop={handleDrop}
+      >
         <InkDefs />
         <Texture />
         <div className="sheet-head">
           <h1 className="sheet-label is-plain">The client's message</h1>
           <span className="sheet-rule" aria-hidden="true" />
         </div>
-        <p className="paste-hint">paste the raw email, Slack DM or brief.</p>
+        <p className="paste-hint">paste the raw email, Slack DM, brief, or a screenshot.</p>
 
         <textarea
           id="client-message"
@@ -366,9 +430,24 @@ function Intake({
           value={text}
           maxLength={maxChars}
           onChange={(event) => onTextChange(event.target.value)}
+          onPaste={handlePaste}
           placeholder={'Hi, can you help build a website for my business?\nI’m looking for something modern and clean.'}
           spellCheck="false"
           aria-label="The client's message"
+        />
+
+        <input
+          ref={fileRef}
+          id="screenshot-upload"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          className="visually-hidden"
+          aria-label="Upload a screenshot of the client's message"
+          onChange={(event) => {
+            const file = event.target.files?.[0]
+            if (file) handleImageFile(file)
+            event.target.value = ''
+          }}
         />
 
         <div className="paste-meta">
@@ -433,14 +512,28 @@ function Intake({
             {scopeLine}
           </p>
           <div className="paste-actions">
-            <button type="button" className="key-primary" onClick={onCheck} disabled={busy || !text.trim()}>
+            <button type="button" className="key-primary" onClick={onCheck} disabled={busy || imgBusy || !text.trim()}>
               {busy ? `Checking ${elapsed}s` : 'Check this request'}
             </button>
-            <button type="button" className="quiet-link" onClick={onRecorded} disabled={busy}>
+            <button
+              type="button"
+              className="quiet-link paste-image-btn"
+              onClick={() => fileRef.current?.click()}
+              disabled={busy || imgBusy}
+            >
+              {imgBusy ? 'Reading screenshot…' : 'upload a screenshot'}
+            </button>
+            <button type="button" className="quiet-link" onClick={onRecorded} disabled={busy || imgBusy}>
               see it on a real request.
             </button>
           </div>
                   </div>
+
+        {imgNotice ? (
+          <div className="paste-image-notice" role="status">
+            <p>{imgNotice}</p>
+          </div>
+        ) : null}
 
         {error ? (
           <div
@@ -1156,6 +1249,13 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
 
   const settled = rows.filter((row) => ['confirmed', 'assumed'].includes(marks[row.id]))
   const open = rows.filter((row) => ['unclear', 'missing'].includes(marks[row.id]))
+  const unclearCount = rows.filter((row) => marks[row.id] === 'unclear').length
+  const missingCount = rows.filter((row) => marks[row.id] === 'missing').length
+  const [guardOverride, setGuardOverride] = useState(false)
+  useEffect(() => {
+    setGuardOverride(false)
+  }, [run, open.length])
+  const isGuardBlocked = open.length > 0 && !guardOverride
   const budget = rows.find((row) => /budget/i.test(row.decision))
   const listed = settled.filter((row) => row !== budget)
 
@@ -1241,6 +1341,35 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
       </div>
 
 
+      {open.length > 0 ? (
+        <div
+          className={`scope-guard${guardOverride ? ' is-overridden' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          {isGuardBlocked ? (
+            <>
+              <p className="scope-guard-text">
+                <strong>Quote blocked:</strong>{' '}
+                {unclearCount} unclear, {missingCount} missing. Resolve open decisions or send the questions first.
+              </p>
+              <button
+                type="button"
+                className="scope-guard-override"
+                onClick={() => setGuardOverride(true)}
+              >
+                Override &amp; quote anyway
+              </button>
+            </>
+          ) : (
+            <p className="scope-guard-text">
+              <strong>Override active:</strong> quoting with {open.length} open{' '}
+              {open.length === 1 ? 'item' : 'items'} left on the checklist.
+            </p>
+          )}
+        </div>
+      ) : null}
+
       <div className="slip">
         <div className="perforation" aria-hidden="true" />
         <div className="slip-main">
@@ -1272,15 +1401,26 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
             >
               Save to history
             </button>
-            <button type="button" className="slip-key slip-key--wide" onClick={() => window.print()}>
+            <button
+              type="button"
+              className="slip-key slip-key--wide"
+              disabled={isGuardBlocked}
+              onClick={() => window.print()}
+            >
               Print or save as PDF
             </button>
-            <button type="button" className={`slip-key${copyState === 'slip' ? ' is-done' : ''}`} onClick={() => onCopy('slip', slipText)}>
+            <button
+              type="button"
+              className={`slip-key${copyState === 'slip' ? ' is-done' : ''}`}
+              disabled={isGuardBlocked}
+              onClick={() => onCopy('slip', slipText)}
+            >
               {copyState === 'slip' ? 'Copied' : 'Copy'}
             </button>
             <button
               type="button"
               className={`slip-key${copyState === 'link' ? ' is-done' : ''}`}
+              disabled={isGuardBlocked}
               onClick={() => onCopy('link')}
             >
               {copyState === 'link' ? 'Link copied' : 'Copy link'}

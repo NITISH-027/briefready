@@ -72,6 +72,11 @@ def test_full_journey_paste_to_send(base_url, desktop_page):
     assert "confirmed decisions" in send_text.lower()
     assert "not said" in send_text.lower()
 
+    # Override scope guard before copying the quote brief
+    override_btn = page.get_by_role("button", name="Override & quote anyway")
+    if override_btn.count() > 0:
+        override_btn.click()
+
     # Copy button writes text to clipboard
     page.get_by_role("button", name="Copy", exact=True).click()
     page.wait_for_timeout(300)

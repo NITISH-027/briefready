@@ -526,7 +526,7 @@ export default function Landing() {
           <div className="l-frames-pin">
           <Momo pose="peek" className="l-frames-momo" label="Momo, the BriefReady mascot, peeking over the screens. Press to make it blink." />
 
-            <div className="l-frames" data-track>
+            <div className="l-frames" data-track tabIndex={0} role="region" aria-label="Product screens">
             <Frame caption="PASTE" className="is-a">
               <h4 className="l-frame-h">Paste the client request</h4>
               <div className="l-frame-field">

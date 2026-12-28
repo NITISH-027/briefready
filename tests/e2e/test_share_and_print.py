@@ -108,6 +108,10 @@ def test_share_link_round_trips_the_brief_and_never_reaches_the_server(
     open_the_brief(page, base_url)
     tally = page.locator(".brief-notsaid").inner_text()
 
+    override_btn = page.get_by_role("button", name="Override & quote anyway")
+    if override_btn.count() > 0:
+        override_btn.click()
+
     page.get_by_role("button", name="Copy link").click()
     page.wait_for_timeout(400)
     link = page.evaluate("() => navigator.clipboard.readText()")

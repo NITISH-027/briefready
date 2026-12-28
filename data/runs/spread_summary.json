@@ -1,0 +1,39 @@
+{
+  "runs": 3,
+  "temperature": 0.15,
+  "rows_per_run": 929,
+  "agrees": [
+    764,
+    753,
+    762
+  ],
+  "rates": [
+    0.8224,
+    0.8105,
+    0.8202
+  ],
+  "min_rate": 0.8105,
+  "max_rate": 0.8224,
+  "mean_rate": 0.8177,
+  "stdev_rate": 0.0063,
+  "decision_flips": 111,
+  "total_decisions": 929,
+  "flip_rate": 0.1195,
+  "models_per_run": [
+    {
+      "gemini-3.1-flash-lite": 15,
+      "gemini-3.5-flash-lite": 30,
+      "groq/openai/gpt-oss-120b": 7
+    },
+    {
+      "gemini-3.1-flash-lite": 23,
+      "gemini-3.5-flash-lite": 20,
+      "groq/openai/gpt-oss-120b": 9
+    },
+    {
+      "gemini-3.1-flash-lite": 19,
+      "gemini-3.5-flash-lite": 24,
+      "groq/openai/gpt-oss-120b": 9
+    }
+  ]
+}

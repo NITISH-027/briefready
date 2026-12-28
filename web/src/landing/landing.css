@@ -1365,7 +1365,7 @@ body.is-landing {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.14em;
-  color: var(--olive);
+  color: #e0c25f;
   margin: 0 0 10px;
 }
 
@@ -1438,7 +1438,7 @@ body.is-landing {
 }
 
 .l-motion .l-phrase {
-  opacity: 0.32;
+  opacity: 0.78;
 }
 
 .l-motion .l-phrase.is-on {
@@ -1625,7 +1625,7 @@ body.is-landing {
 
 .l-scrolly-count {
   display: none;
-  color: var(--olive);
+  color: #e0c25f;
   letter-spacing: 0.2em;
 }
 
@@ -1717,6 +1717,14 @@ body.is-landing {
   .l-motion .l-step {
     display: block;
     padding-left: 18px;
+  }
+
+  .l-step-n {
+    color: #e0c25f;
+  }
+
+  .l-step[data-step="0"] > .l-step-n {
+    color: #14231c;
   }
 }
 

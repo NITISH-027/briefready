@@ -25,6 +25,7 @@ E2E_BASE_URL = f"http://127.0.0.1:{E2E_PORT}"
 def start_server(port: int, extra_env: dict[str, str] | None = None) -> tuple[subprocess.Popen, str]:
     env = os.environ.copy()
     env["BRIEFREADY_RECORDED"] = "1"
+    env["RATE_LIMIT"] = "100"
     env.pop("BRIEFREADY_TOKEN", None)
     if extra_env:
         for key, value in extra_env.items():

@@ -56,10 +56,13 @@ season or festival boundary counts as vague ("before the new year").
 What this data is **not**: real client messages, and not a sample of anything.
 The phrases were written by the same person who wrote the agreement set, in the
 same week, so a score measured on them is a score on this style of English with
-some Hinglish and Tanglish shapes mixed in. It says nothing about how the model
-behaves on a real client's writing. The agreement set is the honest test of
-that, and its number is not in this file because it has not been run yet (see
-the README).
+some Hinglish and Tanglish shapes mixed in. It says nothing on its own about how the model behaves on a real client's
+writing. The honest test of that is the 52-brief agreement evaluation across three repeat
+live runs (`temp = 0.15`, `data/runs/spread_summary.json`): **764**, **753**,
+and **762 of 929** (**mean 81.77%**, min **81.05%**, max **82.24%**,
+**111 flips** / `11.95%`), plus the frozen 26/26 split at commit `b047e1b`
+(`data/split_report.json`: tuning **81.43%** mean, held-out **82.12%** mean).
+See `docs/eval.md` for every source file and reproduction command.
 
 ## The split, and the held-out score
 

@@ -15,13 +15,13 @@ import time
 from collections import defaultdict, deque
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, File, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from api import gemini, merge, status_engine, vagueness
+from api import cache, gemini, merge, status_engine, vagueness
 
 BASE_DIR = Path(__file__).resolve().parent
 CHECKLIST_DIR = BASE_DIR / "checklists"
@@ -161,6 +161,8 @@ def rate_limited(ip: str) -> tuple[bool, int]:
 class CheckRequest(BaseModel):
     text: str = Field(default="")
     project_type: str = Field(default="website")
+    temperature: float | None = Field(default=None)
+    no_cache: bool = Field(default=False)
 
 
 class ClassifyRequest(BaseModel):
@@ -383,6 +385,29 @@ async def check(body: CheckRequest, request: Request) -> JSONResponse:
         response.headers["retry-after"] = str(retry_after)
         return response
 
+    temp = gemini.MODEL_TEMPERATURE if body.temperature is None else float(body.temperature)
+    bypass_cache = bool(body.no_cache) or request.headers.get("x-briefready-no-cache", "") == "1"
+    chash = cache.checklist_hash(checklist)
+    configured_model = gemini.DEFAULT_MODEL
+    cache_key = cache.make_key(
+        project_type=checklist["id"],
+        text=text,
+        model=configured_model,
+        temperature=temp,
+        chash=chash,
+    )
+
+    if not _recorded_mode() and not bypass_cache:
+        hit = cache.get(cache_key)
+        if hit is not None:
+            hit_run = dict(hit.get("run", {}))
+            hit_run["cached"] = True
+            hit_run["cache_key"] = cache_key[:12]
+            hit_run["latency_ms"] = 0
+            resp = JSONResponse(content={**hit, "run": hit_run})
+            resp.headers["x-cache"] = "HIT"
+            return resp
+
     if _recorded_mode():
         fixture, rec_checklist = _load_recorded_fixture()
         if rec_checklist is None:
@@ -396,16 +421,22 @@ async def check(body: CheckRequest, request: Request) -> JSONResponse:
             "run": {
                 **run,
                 "model": "recorded response (no model call)",
+                "temperature": temp,
                 "attempts": 0,
                 "latency_ms": 0,
                 "recorded": True,
+                "cached": False,
+                "cache_key": cache_key[:12],
             },
             "checked_chars": len(body.text),
             "max_paste_chars": MAX_PASTE_CHARS,
         })
 
     try:
-        result = await gemini.generate(checklist, text)
+        if body.temperature is None:
+            result = await gemini.generate(checklist, text)
+        else:
+            result = await gemini.generate(checklist, text, temperature=temp)
     except gemini.ModelError as exc:
         return error(502 if exc.code != "missing_key" else 503, exc.code, exc.message)
 
@@ -426,19 +457,93 @@ async def check(body: CheckRequest, request: Request) -> JSONResponse:
             "There is no project request in this message. Paste what the client sent you, "
             "the message that asks for something to be built."
         )
-    return JSONResponse(content={
+    response_payload = {
         "project_type": checklist["id"],
         "checklist": checklist_summary(checklist),
         "run": {
             **run,
             "model": result["model"],
+            "temperature": result.get("temperature", temp),
             "attempts": result["attempts"],
             "latency_ms": result["latency_ms"],
             "recorded": False,
+            "cached": False,
+            "cache_key": cache_key[:12],
+            "raw_items": result.get("raw_items", result["items"]),
         },
         "checked_chars": len(body.text),
         "max_paste_chars": MAX_PASTE_CHARS,
-    })
+    }
+    cache.set(cache_key, response_payload)
+    # Also store under the actual resolved model if fallback fired
+    actual_model = str(result.get("model") or configured_model)
+    if actual_model != configured_model:
+        actual_key = cache.make_key(
+            project_type=checklist["id"],
+            text=text,
+            model=actual_model,
+            temperature=temp,
+            chash=chash,
+        )
+        cache.set(actual_key, response_payload)
+    resp = JSONResponse(content=response_payload)
+    resp.headers["x-cache"] = "MISS"
+    return resp
+
+
+ALLOWED_IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp"}
+MAX_IMAGE_BYTES = 4 * 1024 * 1024  # 4 MB
+
+
+@app.post("/api/extract-image")
+async def extract_image(request: Request, file: UploadFile = File(...)) -> JSONResponse:
+    """Extract verbatim text from a screenshot of a client's message.
+
+    Nothing is written to disk. When the image is unreadable or vision fails,
+    returns HTTP 200 with `readable: false` so the UI cleanly falls back to
+    manual paste or typing.
+    """
+    if BRIEFREADY_TOKEN and request.headers.get("authorization", "") != f"Bearer {BRIEFREADY_TOKEN}":
+        return error(401, "bad_token", "This instance requires an Authorization: Bearer token.")
+    mime = (file.content_type or "").split(";")[0].strip().lower()
+    if mime not in ALLOWED_IMAGE_TYPES:
+        return error(
+            422,
+            "unsupported_image",
+            "Upload a PNG, JPEG, or WebP screenshot of the client's message.",
+        )
+    data = await file.read()
+    if not data:
+        return error(422, "empty_image", "That image file is empty.")
+    if len(data) > MAX_IMAGE_BYTES:
+        return error(
+            413,
+            "image_too_large",
+            "That screenshot is over 4 MB. Crop or compress it and try again.",
+        )
+    limited, retry_after = rate_limited(client_ip(request))
+    if limited:
+        response = error(
+            429,
+            "rate_limited",
+            f"That is {RATE_LIMIT} checks in under {RATE_WINDOW_SECONDS // 60} minutes. "
+            f"Try again in {retry_after} seconds.",
+        )
+        response.headers["retry-after"] = str(retry_after)
+        return response
+
+    if _recorded_mode():
+        fixture, _ = _load_recorded_fixture()
+        return JSONResponse(content={
+            "text": fixture["source_text"],
+            "readable": True,
+            "model": "recorded",
+            "latency_ms": 0,
+            "reason": "",
+        })
+
+    result = await gemini.extract_text_from_image(data, mime)
+    return JSONResponse(content=result)
 
 
 @app.post("/api/merge")

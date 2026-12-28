@@ -1,0 +1,307 @@
+{
+  "rules_commit": "b047e1b",
+  "split_file": "data/split_52.json",
+  "split_seed": 20261228,
+  "run_files": [
+    "data/runs/run_1.json",
+    "data/runs/run_2.json",
+    "data/runs/run_3.json"
+  ],
+  "overall": {
+    "runs": 3,
+    "min_rate": 0.8105,
+    "max_rate": 0.8224,
+    "mean_rate": 0.8177,
+    "stdev_rate": 0.0063,
+    "flips": 111,
+    "total_decisions": 929,
+    "flip_rate": 0.1195,
+    "per_run": [
+      {
+        "requests": 52,
+        "rows": 929,
+        "agree": 764,
+        "rate": 0.8224,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8265,
+            "recall": 0.6962,
+            "tp": 181,
+            "fp": 38,
+            "fn": 79
+          },
+          "Unclear": {
+            "precision": 0.3333,
+            "recall": 0.2688,
+            "tp": 25,
+            "fp": 50,
+            "fn": 68
+          },
+          "Missing": {
+            "precision": 0.8787,
+            "recall": 0.9688,
+            "tp": 558,
+            "fp": 77,
+            "fn": 18
+          }
+        }
+      },
+      {
+        "requests": 52,
+        "rows": 929,
+        "agree": 753,
+        "rate": 0.8105,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8056,
+            "recall": 0.6692,
+            "tp": 174,
+            "fp": 42,
+            "fn": 86
+          },
+          "Unclear": {
+            "precision": 0.284,
+            "recall": 0.2473,
+            "tp": 23,
+            "fp": 58,
+            "fn": 70
+          },
+          "Missing": {
+            "precision": 0.8797,
+            "recall": 0.9653,
+            "tp": 556,
+            "fp": 76,
+            "fn": 20
+          }
+        }
+      },
+      {
+        "requests": 52,
+        "rows": 929,
+        "agree": 762,
+        "rate": 0.8202,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8429,
+            "recall": 0.6808,
+            "tp": 177,
+            "fp": 33,
+            "fn": 83
+          },
+          "Unclear": {
+            "precision": 0.3378,
+            "recall": 0.2688,
+            "tp": 25,
+            "fp": 49,
+            "fn": 68
+          },
+          "Missing": {
+            "precision": 0.8682,
+            "recall": 0.9722,
+            "tp": 560,
+            "fp": 85,
+            "fn": 16
+          }
+        }
+      }
+    ]
+  },
+  "tuning_26": {
+    "runs": 3,
+    "min_rate": 0.7948,
+    "max_rate": 0.8251,
+    "mean_rate": 0.8143,
+    "stdev_rate": 0.0169,
+    "flips": 63,
+    "total_decisions": 463,
+    "flip_rate": 0.1361,
+    "per_run": [
+      {
+        "requests": 26,
+        "rows": 463,
+        "agree": 382,
+        "rate": 0.8251,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8411,
+            "recall": 0.687,
+            "tp": 90,
+            "fp": 17,
+            "fn": 41
+          },
+          "Unclear": {
+            "precision": 0.3,
+            "recall": 0.2727,
+            "tp": 12,
+            "fp": 28,
+            "fn": 32
+          },
+          "Missing": {
+            "precision": 0.8861,
+            "recall": 0.9722,
+            "tp": 280,
+            "fp": 36,
+            "fn": 8
+          }
+        }
+      },
+      {
+        "requests": 26,
+        "rows": 463,
+        "agree": 368,
+        "rate": 0.7948,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.81,
+            "recall": 0.6183,
+            "tp": 81,
+            "fp": 19,
+            "fn": 50
+          },
+          "Unclear": {
+            "precision": 0.2128,
+            "recall": 0.2273,
+            "tp": 10,
+            "fp": 37,
+            "fn": 34
+          },
+          "Missing": {
+            "precision": 0.8766,
+            "recall": 0.9618,
+            "tp": 277,
+            "fp": 39,
+            "fn": 11
+          }
+        }
+      },
+      {
+        "requests": 26,
+        "rows": 463,
+        "agree": 381,
+        "rate": 0.8229,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8713,
+            "recall": 0.6718,
+            "tp": 88,
+            "fp": 13,
+            "fn": 43
+          },
+          "Unclear": {
+            "precision": 0.3,
+            "recall": 0.2727,
+            "tp": 12,
+            "fp": 28,
+            "fn": 32
+          },
+          "Missing": {
+            "precision": 0.8727,
+            "recall": 0.9757,
+            "tp": 281,
+            "fp": 41,
+            "fn": 7
+          }
+        }
+      }
+    ]
+  },
+  "held_out_26": {
+    "runs": 3,
+    "min_rate": 0.8176,
+    "max_rate": 0.8262,
+    "mean_rate": 0.8212,
+    "stdev_rate": 0.0045,
+    "flips": 48,
+    "total_decisions": 466,
+    "flip_rate": 0.103,
+    "per_run": [
+      {
+        "requests": 26,
+        "rows": 466,
+        "agree": 382,
+        "rate": 0.8197,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8125,
+            "recall": 0.7054,
+            "tp": 91,
+            "fp": 21,
+            "fn": 38
+          },
+          "Unclear": {
+            "precision": 0.3714,
+            "recall": 0.2653,
+            "tp": 13,
+            "fp": 22,
+            "fn": 36
+          },
+          "Missing": {
+            "precision": 0.8715,
+            "recall": 0.9653,
+            "tp": 278,
+            "fp": 41,
+            "fn": 10
+          }
+        }
+      },
+      {
+        "requests": 26,
+        "rows": 466,
+        "agree": 385,
+        "rate": 0.8262,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8017,
+            "recall": 0.7209,
+            "tp": 93,
+            "fp": 23,
+            "fn": 36
+          },
+          "Unclear": {
+            "precision": 0.3824,
+            "recall": 0.2653,
+            "tp": 13,
+            "fp": 21,
+            "fn": 36
+          },
+          "Missing": {
+            "precision": 0.8829,
+            "recall": 0.9688,
+            "tp": 279,
+            "fp": 37,
+            "fn": 9
+          }
+        }
+      },
+      {
+        "requests": 26,
+        "rows": 466,
+        "agree": 381,
+        "rate": 0.8176,
+        "by_status": {
+          "Confirmed": {
+            "precision": 0.8165,
+            "recall": 0.6899,
+            "tp": 89,
+            "fp": 20,
+            "fn": 40
+          },
+          "Unclear": {
+            "precision": 0.3824,
+            "recall": 0.2653,
+            "tp": 13,
+            "fp": 21,
+            "fn": 36
+          },
+          "Missing": {
+            "precision": 0.8638,
+            "recall": 0.9688,
+            "tp": 279,
+            "fp": 44,
+            "fn": 9
+          }
+        }
+      }
+    ]
+  }
+}

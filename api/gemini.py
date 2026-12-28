@@ -11,6 +11,7 @@ print instead of a stack trace.
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import os
 import random
@@ -22,6 +23,7 @@ import httpx
 API_ROOT = "https://generativelanguage.googleapis.com/v1beta"
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 FALLBACK_MODELS = ("gemini-3.1-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash")
+MODEL_TEMPERATURE = float(os.environ.get("GEMINI_TEMPERATURE", "0.15"))
 
 GROQ_API_ROOT = "https://api.groq.com/openai/v1"
 GROQ_FALLBACK_MODELS = ("openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b")
@@ -110,9 +112,15 @@ def build_prompt(checklist: dict, source_text: str) -> str:
     )
 
 
-def _payload(checklist: dict, source_text: str, with_schema: bool, with_thinking: bool = True) -> dict:
+def _payload(
+    checklist: dict,
+    source_text: str,
+    with_schema: bool,
+    with_thinking: bool = True,
+    temperature: float = MODEL_TEMPERATURE,
+) -> dict:
     config: dict[str, Any] = {
-        "temperature": 0.15,
+        "temperature": temperature,
         "maxOutputTokens": 4096,
         "responseMimeType": "application/json",
     }
@@ -173,13 +181,20 @@ def _groq_candidates() -> list[str]:
     return models
 
 
-async def generate(checklist: dict, source_text: str, api_key: str | None = None) -> dict:
+async def generate(
+    checklist: dict,
+    source_text: str,
+    api_key: str | None = None,
+    temperature: float | None = None,
+    model_override: str | None = None,
+) -> dict:
     """One batched call. Falls back across fast Gemini models, then Groq.
 
-    Returns {items, model, attempts, latency_ms}.
+    Returns {items, raw_items, model, temperature, attempts, latency_ms}.
     """
     key = (api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    temp = MODEL_TEMPERATURE if temperature is None else float(temperature)
     if not key and not groq_key:
         raise ModelError(
             "No Gemini API key is set on the server. Add GEMINI_API_KEY to the environment and restart.",
@@ -189,11 +204,16 @@ async def generate(checklist: dict, source_text: str, api_key: str | None = None
     started = time.monotonic()
     attempts = 0
     last_error: str | None = None
+    candidates_list = (
+        (model_override.strip(),)
+        if model_override and model_override.strip()
+        else _model_candidates()
+    )
 
     async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
         if key:
             gemini_auth_failed = False
-            for model in _model_candidates():
+            for model in candidates_list:
                 if gemini_auth_failed:
                     break
                 url = f"{API_ROOT}/models/{model}:generateContent"
@@ -213,7 +233,7 @@ async def generate(checklist: dict, source_text: str, api_key: str | None = None
                         response = await client.post(
                             url,
                             headers={"x-goog-api-key": key, "content-type": "application/json"},
-                            json=_payload(checklist, source_text, with_schema, with_thinking),
+                            json=_payload(checklist, source_text, with_schema, with_thinking, temperature=temp),
                         )
                     except httpx.HTTPError as exc:
                         last_error = f"Could not reach Gemini ({model}: {exc.__class__.__name__})."
@@ -237,7 +257,9 @@ async def generate(checklist: dict, source_text: str, api_key: str | None = None
                             break
                         return {
                             "items": items,
+                            "raw_items": items,
                             "model": model,
+                            "temperature": temp,
                             "attempts": attempts,
                             "latency_ms": int((time.monotonic() - started) * 1000),
                         }
@@ -293,7 +315,7 @@ async def generate(checklist: dict, source_text: str, api_key: str | None = None
                         json={
                             "model": model,
                             "messages": [{"role": "user", "content": prompt}],
-                            "temperature": 0.15,
+                            "temperature": temp,
                             "max_tokens": 4096,
                             "response_format": {"type": "json_object"},
                         },
@@ -313,7 +335,9 @@ async def generate(checklist: dict, source_text: str, api_key: str | None = None
                         continue
                     return {
                         "items": items,
+                        "raw_items": items,
                         "model": f"groq/{model}",
+                        "temperature": temp,
                         "attempts": attempts,
                         "latency_ms": int((time.monotonic() - started) * 1000),
                     }
@@ -476,3 +500,89 @@ async def classify_kind(source_text: str, kinds: list[dict], api_key: str | None
             if kind:
                 return result
     return result
+
+
+# --------------------------------------------------------------------------
+# screenshot paste: verbatim OCR via Gemini multimodal vision
+# --------------------------------------------------------------------------
+VISION_INSTRUCTIONS = (
+    "Transcribe the client's project message from this screenshot verbatim, keeping the exact "
+    "spelling, casing, numbers, punctuation, and line breaks. Strip only app chrome (timestamps, "
+    "battery bars, nav buttons). Do not summarize, translate, or invent text. "
+    "If the image is unreadable or contains no message text, return an empty string and nothing else."
+)
+
+
+async def extract_text_from_image(
+    image_bytes: bytes,
+    mime_type: str,
+    api_key: str | None = None,
+) -> dict:
+    """Best effort verbatim OCR using Gemini vision. Never raises; falls back to empty text."""
+    started = time.monotonic()
+    key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return {
+            "text": "",
+            "readable": False,
+            "model": None,
+            "latency_ms": 0,
+            "reason": "No Gemini vision key is set on the server. Paste or type the message instead.",
+        }
+    encoded = base64.b64encode(image_bytes).decode("ascii")
+    payload = {
+        "contents": [
+            {
+                "role": "user",
+                "parts": [
+                    {"text": VISION_INSTRUCTIONS},
+                    {"inline_data": {"mime_type": mime_type, "data": encoded}},
+                ],
+            }
+        ],
+        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 2048},
+    }
+    last_reason = "The screenshot could not be read."
+    async with httpx.AsyncClient(timeout=max(REQUEST_TIMEOUT, 15.0)) as client:
+        for model in _model_candidates():
+            try:
+                response = await client.post(
+                    f"{API_ROOT}/models/{model}:generateContent",
+                    headers={"x-goog-api-key": key, "content-type": "application/json"},
+                    json=payload,
+                )
+            except httpx.HTTPError as exc:
+                last_reason = f"Could not reach vision model ({exc.__class__.__name__})."
+                continue
+            if response.status_code != 200:
+                last_reason = f"Vision call failed with HTTP {response.status_code}."
+                if response.status_code in (401, 403):
+                    break
+                continue
+            data = response.json()
+            candidates = data.get("candidates") or []
+            parts = (candidates[0].get("content", {}).get("parts", []) if candidates else []) or []
+            text = "".join(part.get("text", "") for part in parts).strip()
+            latency = int((time.monotonic() - started) * 1000)
+            if not text:
+                return {
+                    "text": "",
+                    "readable": False,
+                    "model": model,
+                    "latency_ms": latency,
+                    "reason": "No readable client message was found in that image.",
+                }
+            return {
+                "text": text,
+                "readable": True,
+                "model": model,
+                "latency_ms": latency,
+                "reason": "",
+            }
+    return {
+        "text": "",
+        "readable": False,
+        "model": None,
+        "latency_ms": int((time.monotonic() - started) * 1000),
+        "reason": last_reason,
+    }

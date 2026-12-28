@@ -1,1 +1,79 @@
-[]
+{
+  "generated_at": "2026-12-28T17:25:44.308585+00:00",
+  "axe_version": "4.14.1",
+  "contexts_audited": [
+    {
+      "context": "landing-desktop",
+      "passes": 44,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "landing-mobile",
+      "passes": 43,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "desktop:paste",
+      "passes": 32,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "desktop:annotate",
+      "passes": 38,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "desktop:resolve",
+      "passes": 38,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "desktop:send",
+      "passes": 38,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "mobile:paste",
+      "passes": 32,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "mobile:annotate",
+      "passes": 38,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "mobile:resolve",
+      "passes": 38,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "mobile:send",
+      "passes": 38,
+      "incomplete": 1,
+      "violations": 0
+    },
+    {
+      "context": "print:send",
+      "passes": 31,
+      "incomplete": 1,
+      "violations": 0
+    }
+  ],
+  "totals": {
+    "contexts": 11,
+    "passes": 410,
+    "incomplete": 11,
+    "violations": 0
+  },
+  "violations": []
+}

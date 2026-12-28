@@ -76,6 +76,16 @@ export async function runRecorded(projectType) {
   return readJson(response)
 }
 
+export async function extractImage(file) {
+  const form = new FormData()
+  form.append('file', file)
+  const response = await call('/api/extract-image', {
+    method: 'POST',
+    body: form,
+  })
+  return readJson(response)
+}
+
 export async function copyToClipboard(text) {
   if (navigator.clipboard && window.isSecureContext) {
     await navigator.clipboard.writeText(text)
