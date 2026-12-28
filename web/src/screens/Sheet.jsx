@@ -1532,7 +1532,7 @@ export default function Sheet({
 
       <header className="desk-bar">
         <div className="bar-top">
-          <a className="desk-brand" href="/" aria-label="BriefReady — back to home">
+          <a className="desk-brand" href="/">
             <span className="desk-word">BriefReady</span>
             <span className="desk-tag">the questions a client request never answered</span>
           </a>
