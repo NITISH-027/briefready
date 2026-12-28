@@ -2281,3 +2281,44 @@ html body .is-locked, html body .is-locked *{
   cursor: var(--br-cur) !important;
 }
 
+
+/* ── Landing scrollbar · variant C, "the eye" ───────────────────────────────
+   The bar is part of Momo: a cream thumb with the marker-amber cap at its top
+   and his single eye riding under it as the grip, on the deep-green track.
+   Landing only (body.is-landing), so the tool at /app keeps the platform bar.
+   Chrome, Safari and Edge draw it through ::-webkit-scrollbar. Firefox gets
+   the two colours and a thin bar only: no rounded ends, no cap, no eye.
+   The Firefox properties sit behind @supports because Chrome understands
+   scrollbar-color too, and when it does it drops the ::-webkit-scrollbar
+   styling and falls back to a plain system bar. */
+html:has(body.is-landing)::-webkit-scrollbar {
+  width: 10px;
+}
+
+html:has(body.is-landing)::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+
+html:has(body.is-landing)::-webkit-scrollbar-track {
+  background: var(--green-deep);
+}
+
+html:has(body.is-landing)::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background-color: var(--paper);
+  background-image: radial-gradient(2.6px 3.4px at 50% 27px, var(--ink) 96%, transparent 100%);
+  background-repeat: no-repeat;
+  box-shadow: inset 0 15px 0 0 var(--marker);
+}
+
+html:has(body.is-landing)::-webkit-scrollbar-corner {
+  background: var(--green-deep);
+}
+
+@supports (-moz-appearance: none) {
+  html:has(body.is-landing) {
+    scrollbar-color: var(--paper) var(--green-deep);
+    scrollbar-width: thin;
+  }
+}
