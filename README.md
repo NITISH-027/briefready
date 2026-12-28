@@ -1,5 +1,7 @@
 # BriefReady
 
+**Live demo:** https://briefready-fbpi.onrender.com/
+
 BriefReady checks a raw client message against a fixed project checklist before you quote or build. You get back every decision marked **Confirmed**, **Unclear**, or **Missing**, with the client's exact words attached to each answered line and one question for each open decision. Unlike tools that summarize what a client said, BriefReady uses deterministic code (`api/status_engine.py`) to decide every status and highlights what the client never said.
 
 Built for CodeWarriors India 2026.
