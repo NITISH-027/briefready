@@ -363,6 +363,13 @@
   flex-direction: column;
   align-items: stretch;
   gap: 7px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.desk-brand:focus-visible {
+  outline: 2px solid var(--sheet);
+  outline-offset: 4px;
 }
 
 /* The masthead: a serif wordmark, a hairline, and the promise in spaced caps.
