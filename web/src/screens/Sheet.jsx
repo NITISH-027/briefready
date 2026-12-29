@@ -1374,7 +1374,13 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
         <div className="perforation" aria-hidden="true" />
         <div className="slip-main">
           <span className="slip-badge">Copy slip</span>
-          <p className="slip-text">{slipText}</p>
+          {isGuardBlocked ? (
+            <p className="slip-text slip-text--waiting">
+              Waiting for the open decisions to be resolved.
+            </p>
+          ) : (
+            <p className="slip-text">{slipText}</p>
+          )}
         </div>
         <div className="slip-side">
           <div className="slip-keys">
@@ -1431,9 +1437,11 @@ function BriefSheet({ run, edits, sourceText, authorName, onGo, onCopy, copyStat
               The questions go out in {mailLinks.length} emails so no mail client cuts one short.
             </p>
           ) : null}
-          <p className="slip-count">
-            {slipCount.toLocaleString('en-GB')} / {slipMax.toLocaleString('en-GB')} characters
-          </p>
+          {!isGuardBlocked ? (
+            <p className="slip-count">
+              {slipCount.toLocaleString('en-GB')} / {slipMax.toLocaleString('en-GB')} characters
+            </p>
+          ) : null}
           {saveNote ? <p className="slip-note">{saveNote}</p> : null}
           {shareError ? <p className="slip-error">{shareError}</p> : null}
         </div>

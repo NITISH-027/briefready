@@ -30,6 +30,9 @@ def test_scope_guard_blocks_quote_until_overridden(base_url, desktop_page):
     assert page.get_by_role("button", name="Copy", exact=True).is_disabled()
     assert page.get_by_role("button", name="Print or save as PDF").is_disabled()
     assert page.get_by_role("button", name="Copy link").is_disabled()
+    # Slip body shows waiting state and hides character count while blocked
+    assert "waiting for the open decisions to be resolved." in page.locator(".slip-text").inner_text().lower()
+    assert page.locator(".slip-count").count() == 0
 
     # Override unlocks the quote cleanly so demos never dead-end
     page.get_by_role("button", name="Override & quote anyway").click()
@@ -37,3 +40,5 @@ def test_scope_guard_blocks_quote_until_overridden(base_url, desktop_page):
     assert not page.get_by_role("button", name="Copy", exact=True).is_disabled()
     assert not page.get_by_role("button", name="Print or save as PDF").is_disabled()
     assert not page.get_by_role("button", name="Copy link").is_disabled()
+    assert "waiting for the open decisions to be resolved." not in page.locator(".slip-text").inner_text().lower()
+    assert page.locator(".slip-count").count() == 1
