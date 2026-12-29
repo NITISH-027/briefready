@@ -442,7 +442,13 @@ export default function App() {
       confirmedCount: counts?.confirmed || 0,
       openCount: counts?.open || 0,
     })
-    setSaveNote(result.stored === 'supabase' ? 'Saved to your history' : 'Saved in this browser')
+    if (result.stored === 'supabase') {
+      setSaveNote('Saved to your history')
+    } else if (result.error) {
+      setSaveNote('Saved locally only (server save failed)')
+    } else {
+      setSaveNote('Saved in this browser')
+    }
     window.setTimeout(() => setSaveNote(null), 2600)
   }
 

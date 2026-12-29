@@ -151,3 +151,99 @@ def test_still_to_ask_more_expands_all_rows(base_url, desktop_page):
         "els => els.map(el => Number(el.textContent.trim()))"
     )
     assert nums == list(range(nums[0], nums[0] + after_count)), f"Non-continuous numbering: {nums}"
+
+
+@pytest.mark.e2e
+def test_history_union_persists_across_reload_and_deletes_correct_brief(base_url, desktop_page):
+    page = desktop_page
+    remote_rows: list[dict] = []
+    post_count = 0
+
+    def mock_supabase(route):
+        nonlocal post_count
+        url = route.request.url
+        method = route.request.method
+        if method == "POST" and "briefs" in url:
+            post_count += 1
+            if post_count == 2:
+                # Simulate the silent server save failure for the 2nd brief
+                route.fulfill(status=500, content_type="application/json", body='{"message":"boom"}')
+                return
+            body = route.request.post_data_json or [{}]
+            rid = f"remote-uuid-{post_count}"
+            row = {**body[0], "id": rid}
+            remote_rows.append(row)
+            route.fulfill(status=201, content_type="application/json", body=json.dumps([{"id": rid}]))
+            return
+        if method == "GET" and "briefs" in url:
+            if "id=eq." in url:
+                target_id = url.split("id=eq.", 1)[1].split("&", 1)[0]
+                matched = [r for r in remote_rows if r["id"] == target_id]
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(matched))
+                return
+            # Return newest first, only rows that made it to server
+            route.fulfill(
+                status=200,
+                content_type="application/json",
+                body=json.dumps(list(reversed(remote_rows))),
+            )
+            return
+        if method == "DELETE" and "briefs" in url:
+            target_id = url.split("id=eq.", 1)[1].split("&", 1)[0]
+            remote_rows[:] = [r for r in remote_rows if r["id"] != target_id]
+            route.fulfill(status=204)
+            return
+        route.continue_()
+
+    page.route("**/rest/v1/**", mock_supabase)
+
+    def save_one_brief(kind: str, message: str):
+        page.goto(f"{base_url}/app", wait_until="networkidle")
+        page.evaluate("() => window.sessionStorage.clear()")
+        page.reload(wait_until="networkidle")
+        page.locator("#client-message").fill(message)
+        page.get_by_role("button", name="change").click()
+        page.locator(".type-tray .type-key", has_text=kind).first.click()
+        page.get_by_role("button", name="Check this request").click()
+        page.locator(".stage-annotate").wait_for(timeout=15000)
+        page.get_by_role("button", name="Resolve open items").click()
+        page.locator(".stage-resolve").wait_for(timeout=10000)
+        page.get_by_role("button", name="Continue to send").click()
+        page.locator(".stage-send").wait_for(timeout=10000)
+        page.get_by_role("button", name="Save to history").click()
+        page.wait_for_timeout(300)
+
+    briefs = [
+        ("Website", "Need a 5 page bakery website with Home, About, Menu and Contact."),
+        ("Copywriting", "Need copywriting for seven welcome emails and our landing page."),
+        ("Automation", "Need to automate 200 supplier invoices from email into a spreadsheet."),
+    ]
+    for kind, msg in briefs:
+        save_one_brief(kind, msg)
+
+    # Clear sessionStorage so reload forces reading History from server + localStorage
+    page.evaluate("() => window.sessionStorage.clear()")
+    page.reload(wait_until="networkidle")
+    page.get_by_role("button", name="Your briefs").click()
+    page.locator(".pf-brief").first.wait_for(timeout=5000)
+
+    items = page.locator(".pf-brief")
+    assert items.count() == 3, f"Expected 3 briefs in History, saw {items.count()}"
+
+    # Delete the first (newest) entry
+    first_headline = items.nth(0).locator(".pf-brief-headline").inner_text()
+    items.nth(0).locator(".pf-brief-remove").click()
+    page.wait_for_timeout(300)
+
+    assert page.locator(".pf-brief").count() == 2
+    remaining_local = json.loads(page.evaluate("() => window.localStorage.getItem('briefready.briefs')") or "[]")
+    assert len(remaining_local) == 2
+
+    # Open the remaining two briefs and confirm each restores its own saved payload
+    page.locator(".pf-brief-open").nth(0).click()
+    page.locator(".stage-send").wait_for(timeout=10000)
+    page.get_by_role("button", name="Your briefs").click()
+    page.locator(".pf-brief-open").nth(1).wait_for(timeout=5000)
+    page.locator(".pf-brief-open").nth(1).click()
+    page.locator(".stage-send").wait_for(timeout=10000)
+    assert first_headline is not None

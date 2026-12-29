@@ -17,15 +17,23 @@ const SUPABASE_KEY = import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY || ''
 
 export const supabaseReady = Boolean(SUPABASE_URL && SUPABASE_KEY)
 
+let cachedDeviceId = null
+
 export function deviceId() {
+  if (cachedDeviceId) return cachedDeviceId
   try {
     const held = window.localStorage.getItem(DEVICE_KEY)
-    if (held) return held
+    if (held) {
+      cachedDeviceId = held
+      return held
+    }
     const fresh = crypto.randomUUID()
     window.localStorage.setItem(DEVICE_KEY, fresh)
+    cachedDeviceId = fresh
     return fresh
   } catch {
-    return 'no-store'
+    cachedDeviceId = 'no-store'
+    return cachedDeviceId
   }
 }
 
@@ -122,15 +130,36 @@ export async function saveProfile(profile) {
   }
 }
 
+function sortNewestFirst(rows) {
+  return [...rows].sort((a, b) => {
+    const ta = Date.parse(a?.created_at || 0) || 0
+    const tb = Date.parse(b?.created_at || 0) || 0
+    return tb - ta
+  })
+}
+
+function mergeBriefs(serverRows, localRows) {
+  const byId = new Map()
+  for (const row of localRows || []) {
+    if (row?.id) byId.set(row.id, row)
+  }
+  for (const row of serverRows || []) {
+    if (row?.id) byId.set(row.id, row)
+  }
+  return sortNewestFirst(Array.from(byId.values()))
+}
+
 export async function listBriefs() {
-  if (!supabaseReady) return localBriefs()
+  const local = localBriefs()
+  if (!supabaseReady) return sortNewestFirst(local)
   try {
     const rows = await rest(
       `briefs?device_id=eq.${encodeURIComponent(deviceId())}&select=id,headline,project_type,confirmed_count,open_count,created_at&order=created_at.desc&limit=50`,
     )
-    return rows || []
-  } catch {
-    return localBriefs()
+    return mergeBriefs(rows || [], local)
+  } catch (err) {
+    console.warn('[BriefReady] Could not load history from server, showing local copy:', err)
+    return sortNewestFirst(local)
   }
 }
 
@@ -147,7 +176,7 @@ export async function saveBrief({ headline, projectType, sourceText, payload, co
   }
   const local = { ...row, id: crypto.randomUUID() }
   keepBriefs([local, ...localBriefs()])
-  if (!supabaseReady) return { stored: 'local', id: local.id }
+  if (!supabaseReady) return { stored: 'local', id: local.id, error: null }
   try {
     const saved = await rest('briefs?select=id', {
       method: 'POST',
@@ -158,9 +187,10 @@ export async function saveBrief({ headline, projectType, sourceText, payload, co
     if (remoteId && remoteId !== local.id) {
       keepBriefs(localBriefs().map((entry) => (entry.id === local.id ? { ...entry, id: remoteId } : entry)))
     }
-    return { stored: 'supabase', id: remoteId || local.id }
-  } catch {
-    return { stored: 'local', id: local.id }
+    return { stored: 'supabase', id: remoteId || local.id, error: null }
+  } catch (err) {
+    console.warn('[BriefReady] Could not save brief to server, kept locally:', err)
+    return { stored: 'local', id: local.id, error: err?.message || 'save_failed' }
   }
 }
 
@@ -181,7 +211,8 @@ export async function deleteBrief(id) {
   try {
     await rest(`briefs?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' })
     return true
-  } catch {
+  } catch (err) {
+    console.warn('[BriefReady] Could not delete brief from server, removed locally:', err)
     return false
   }
 }
