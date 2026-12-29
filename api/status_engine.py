@@ -211,25 +211,41 @@ def _only_contact(text: str) -> bool:
 
 # A message can mention the work and still not be a request. A signature block
 # names the sender, their number and their site; none of it asks for anything.
-# So a very short message needs one of these words before it counts as a brief.
+# So a message needs at least one word naming an action or a deliverable before
+# it counts as a brief.
 _REQUEST_WORDS = {
     "need", "needs", "needed", "want", "wants", "wanted", "looking", "look",
-    "require", "requires", "required", "can", "could", "would", "please",
+    "require", "requires", "required",
     "build", "built", "make", "create", "design", "redesign", "develop",
-    "developing", "help", "quote", "hire", "interested", "planning", "hoping",
-    "asking", "venum", "vendum", "kudu", "kudunga", "chahiye", "chaiye",
+    "developing", "fix", "audit", "review", "write", "edit", "shoot", "film",
+    "analyze", "analyse", "automate", "launch", "migrate", "update", "maintain",
+    "optimize", "optimise", "improve", "translate", "convert", "setup", "install",
+    "integrate", "connect", "scrape", "brand", "rebrand", "print", "photograph",
+    "help", "quote", "hire", "interested", "planning", "hoping", "asking",
+    "venum", "vendum", "kudu", "kudunga", "chahiye", "chaiye",
     "kavali", "kavale", "bhavo",
-    # naming the thing is itself an ask when it is the only content
+    # deliverables
     "site", "website", "web", "page", "pages", "landing", "app", "mobile",
     "android", "ios", "store", "shop", "ecommerce", "commerce", "portfolio",
-    "blog", "dashboard", "bot", "tool", "portal", "redesign", "automation",
+    "blog", "dashboard", "bot", "tool", "portal", "automation", "video",
+    "logo", "branding", "deck", "slides", "presentation", "brochure", "flyer",
+    "poster", "photo", "photos", "photography", "report", "chart", "data",
+    "seo", "ranking", "rankings", "traffic", "copy", "content", "email",
+    "emails", "newsletter", "script", "workflow", "chatbot", "assistant",
+    "security", "speed", "performance", "maintenance", "plugin", "theme",
+    "wordpress", "shopify", "webflow", "figma", "prototype", "wireframe",
+    "ui", "ux", "screen", "screens", "feature", "api", "backend", "frontend",
 }
 
 
 # Greetings, thanks and signature furniture. They are removed before the
-# message is measured, so "hello sir, how are you?" cannot pass for a brief.
+# message is measured, so "hello sir, how are you?" or "hi hello vanakkam"
+# cannot pass for a brief.
 _PLEASANTRY = {
-    "hi", "hello", "hey", "dear", "sir", "madam", "ma'am", "thanks", "thank",
+    "hi", "hii", "hiii", "hello", "helo", "hey", "hiya", "yo", "sup", "wassup",
+    "vanakkam", "vanakam", "namaste", "namaskaram", "salaam", "salam",
+    "assalamualaikum", "hola", "bonjour", "konnichiwa", "bye", "goodbye",
+    "ok", "okay", "dear", "sir", "madam", "ma'am", "thanks", "thank",
     "regards", "regard", "sincerely", "best", "kindly", "greetings", "good",
     "morning", "afternoon", "evening", "how", "are", "you", "your", "yours",
     "is", "it", "going", "hope", "well", "doing", "fine", "founder", "ceo",
@@ -238,17 +254,23 @@ _PLEASANTRY = {
 }
 
 
-def has_request(text: str) -> bool:
-    """True when the message reads as an ask, not a greeting or a signature.
+_NON_ASCII_REQUEST_WORDS = (
+    "வேண்டும்", "இணையதளம்", "செயலி", "வடிவமைப்பு",
+    "चाहिए", "वेबसाइट", "ऐप",
+)
 
-    A long message is given the benefit of the doubt; a short one has to say
-    what it wants. Contact details are removed first, so a footer of numbers
-    and links cannot pass for a brief on its own.
+
+def has_request(text: str) -> bool:
+    """True when the message contains at least one action or deliverable word.
+
+    Decided locally with no model call. Contact details and greetings
+    (including non-English greetings like vanakkam and namaste) are stripped
+    first so a footer, pleasantry, or arbitrary string cannot pass for a brief.
     """
     rest = _strip_contacts(text or "")
-    words = [word for word in re.findall(r"[a-z']+", rest.lower()) if word not in _PLEASANTRY]
-    if len(words) >= 3:
+    if any(token in rest for token in _NON_ASCII_REQUEST_WORDS):
         return True
+    words = [word for word in re.findall(r"[a-z']+", rest.lower()) if word not in _PLEASANTRY]
     return any(word in _REQUEST_WORDS for word in words)
 
 

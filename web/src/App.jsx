@@ -254,12 +254,20 @@ export default function App() {
        busy set, so the guard is a ref and not state. Without it a double click
        spends two model calls and can walk a judge into the rate limit. */
     if (busyRef.current) return
+    const selectedType = typeTouched ? projectType : suggested
+    if (!selectedType) {
+      setError(
+        'There is no project request in this message. Paste what the client sent you, the message that asks for something to be built.',
+      )
+      document.getElementById('client-message')?.focus()
+      return
+    }
     busyRef.current = true
     setBusy(true)
     setError(null)
     setElapsed(0)
     try {
-      const data = await runCheck({ text, projectType })
+      const data = await runCheck({ text, projectType: selectedType })
       setProjectType(data.project_type)
       /* Nothing in the message was quoted, so there is no request to review.
          Stay on the paste screen and say so, instead of opening a sheet that
@@ -273,6 +281,7 @@ export default function App() {
           data.run?.no_request_message ||
             'There is no project request in this message. Paste what the client sent you, the message that asks for something to be built.',
         )
+        document.getElementById('client-message')?.focus()
         return
       }
       applyRun(data, text)

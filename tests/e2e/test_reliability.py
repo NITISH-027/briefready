@@ -104,6 +104,23 @@ def test_rate_limit_shows_retry_message():
 
 
 @pytest.mark.e2e
+def test_greeting_only_refuses_and_stays_on_paste(base_url, desktop_page):
+    page = desktop_page
+    page.goto(f"{base_url}/app", wait_until="networkidle")
+
+    textarea = page.locator("#client-message")
+    textarea.fill("hi hello vanakkam")
+    page.get_by_role("button", name="Check this request").click()
+
+    notice = page.locator(".paste-error")
+    notice.wait_for(timeout=5000)
+    assert "no project request" in notice.inner_text().lower()
+    assert page.locator(".stage-paste").is_visible()
+    assert page.locator(".stage-annotate").count() == 0
+    assert page.evaluate("() => document.activeElement?.id") == "client-message"
+
+
+@pytest.mark.e2e
 def test_missing_key_shows_clear_message(browser_instance):
     proc, url = start_server(
         8126,

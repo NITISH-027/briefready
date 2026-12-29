@@ -397,6 +397,38 @@ async def check(body: CheckRequest, request: Request) -> JSONResponse:
         chash=chash,
     )
 
+    if not status_engine.has_request(text):
+        return JSONResponse(content={
+            "project_type": checklist["id"],
+            "checklist": checklist_summary(checklist),
+            "run": {
+                "rows": [],
+                "shown": [],
+                "counts": {
+                    "total": 0,
+                    "confirmed": 0,
+                    "unclear": 0,
+                    "missing": 0,
+                    "settled": 0,
+                    "unsettled": 0,
+                },
+                "no_request": True,
+                "no_request_message": (
+                    "There is no project request in this message. Paste what the client sent you, "
+                    "the message that asks for something to be built."
+                ),
+                "model": None,
+                "temperature": temp,
+                "attempts": 0,
+                "latency_ms": 0,
+                "recorded": _recorded_mode(),
+                "cached": False,
+                "cache_key": cache_key[:12],
+            },
+            "checked_chars": len(body.text),
+            "max_paste_chars": MAX_PASTE_CHARS,
+        })
+
     if not _recorded_mode() and not bypass_cache:
         hit = cache.get(cache_key)
         if hit is not None:

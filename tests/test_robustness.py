@@ -81,7 +81,11 @@ def test_awkward_text_never_crashes_the_endpoint(fake_model, text):
     response = client.post("/api/check", json={"text": text[:main.MAX_PASTE_CHARS], "project_type": "website"})
     assert response.status_code == 200
     body = response.json()
-    assert body["run"]["counts"]["total"] == 20
+    if body["run"].get("no_request") and body["run"].get("model") is None:
+        assert body["run"]["rows"] == []
+        assert body["run"]["counts"]["total"] == 0
+    else:
+        assert body["run"]["counts"]["total"] == 20
 
 
 def test_malformed_json_is_a_422_not_a_crash(fake_model):

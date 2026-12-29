@@ -299,6 +299,35 @@ def test_a_thin_but_real_brief_is_not_refused(monkeypatch):
     assert body["run"]["no_request"] is False
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "hi hello vanakkam",
+        "namaste good morning sir",
+        "foo bar baz",
+        "one two three four",
+        "ok thanks bye",
+    ],
+)
+def test_greetings_and_arbitrary_words_refuse_without_calling_model(monkeypatch, text):
+    called = False
+
+    async def fail_generate(*args, **kwargs):
+        nonlocal called
+        called = True
+        raise AssertionError("model must not be called for non-request text")
+
+    monkeypatch.setattr(gemini, "generate", fail_generate)
+    resp = client.post("/api/check", json={"text": text, "project_type": "website"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert called is False
+    assert body["run"]["no_request"] is True
+    assert "no project request" in body["run"]["no_request_message"].lower()
+    assert body["run"]["rows"] == []
+    assert body["run"]["counts"]["total"] == 0
+
+
 def test_a_new_kind_of_work_runs_with_no_code_change(monkeypatch):
     """Pick a checklist that shipped as a data file and run a real brief through
     it. The engine, the endpoint and the response shape are all the same ones
