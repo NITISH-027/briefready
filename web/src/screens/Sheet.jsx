@@ -310,6 +310,7 @@ function Intake({
   error,
   onRetry,
   suggested,
+  kindChecking = false,
   picked,
   total,
   sections,
@@ -512,8 +513,13 @@ function Intake({
             {scopeLine}
           </p>
           <div className="paste-actions">
-            <button type="button" className="key-primary" onClick={onCheck} disabled={busy || imgBusy || !text.trim()}>
-              {busy ? `Checking ${elapsed}s` : 'Check this request'}
+            <button
+              type="button"
+              className="key-primary"
+              onClick={onCheck}
+              disabled={busy || imgBusy || kindChecking || !text.trim()}
+            >
+              {busy ? `Checking ${elapsed}s` : kindChecking ? 'Detecting kind…' : 'Check this request'}
             </button>
             <button
               type="button"
@@ -867,7 +873,7 @@ function LetterSheet({
       window.removeEventListener('resize', schedule)
       if (settle) window.clearTimeout(settle)
     }
-  }, [noteRows.length, mode, active, liftedId, edits, sourceText, rows])
+  }, [noteRows.length, visibleNotes.length, showAllNotes, mode, active, liftedId, edits, sourceText, rows])
 
   function commit(id) {
     const value = draft.trim()
@@ -1569,6 +1575,7 @@ export default function Sheet({
   elapsed,
   error,
   suggested,
+  kindChecking = false,
   picked,
   authorName,
   onAuthorChange,
@@ -1724,6 +1731,7 @@ export default function Sheet({
             error={error}
             onRetry={onRetry}
             suggested={suggested}
+            kindChecking={kindChecking}
             picked={picked}
             total={rows.length || checklists.find((entry) => entry.id === projectType)?.item_count || 20}
             sections={sections}

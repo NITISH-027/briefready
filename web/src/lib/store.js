@@ -154,7 +154,11 @@ export async function saveBrief({ headline, projectType, sourceText, payload, co
       headers: { Prefer: 'return=representation' },
       body: JSON.stringify([row]),
     })
-    return { stored: 'supabase', id: saved?.[0]?.id || local.id }
+    const remoteId = saved?.[0]?.id
+    if (remoteId && remoteId !== local.id) {
+      keepBriefs(localBriefs().map((entry) => (entry.id === local.id ? { ...entry, id: remoteId } : entry)))
+    }
+    return { stored: 'supabase', id: remoteId || local.id }
   } catch {
     return { stored: 'local', id: local.id }
   }

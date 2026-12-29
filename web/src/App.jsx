@@ -65,8 +65,20 @@ export default function App() {
 
   /* The refusal is about the message that was checked. The moment they start
      typing a different one, the mascot stands down and the notice goes. */
+  const [modelKind, setModelKind] = useState(null)
+  const [kindChecking, setKindChecking] = useState(false)
+  const lastClassified = useRef('')
+  const classifySeq = useRef(0)
+
   function changeText(next) {
+    const trimmed = (next || '').trim()
     setText(next)
+    if (trimmed !== lastClassified.current) {
+      classifySeq.current += 1
+      lastClassified.current = ''
+      setModelKind(null)
+      setKindChecking(trimmed.split(/\s+/).length >= 12)
+    }
     setError((current) =>
       current && /no project request/i.test(current) ? null : current,
     )
@@ -209,26 +221,54 @@ export default function App() {
     () => (typeTouched ? null : suggestProjectType(text, availableIds)),
     [text, availableIds, typeTouched],
   )
-  const [modelKind, setModelKind] = useState(null)
-  const lastClassified = useRef('')
   const suggested = typeTouched ? null : (modelKind || wordKind)
+  const displayProjectType = typeTouched ? projectType : (suggested || projectType)
 
   useEffect(() => {
-    if (typeTouched) return undefined
-    const trimmed = (text || '').trim()
-    if (trimmed.split(/\s+/).length < 12 || trimmed === lastClassified.current) {
-      if (!trimmed) setModelKind(null)
+    if (typeTouched) {
+      setKindChecking(false)
       return undefined
     }
+    const trimmed = (text || '').trim()
+    if (!trimmed) {
+      classifySeq.current += 1
+      lastClassified.current = ''
+      setModelKind(null)
+      setKindChecking(false)
+      return undefined
+    }
+    if (trimmed !== lastClassified.current) {
+      setModelKind(null)
+      lastClassified.current = ''
+    }
+    if (trimmed.split(/\s+/).length < 12) {
+      classifySeq.current += 1
+      setKindChecking(false)
+      return undefined
+    }
+    if (trimmed === lastClassified.current) {
+      setKindChecking(false)
+      return undefined
+    }
+    const seq = ++classifySeq.current
+    setKindChecking(true)
     const timer = setTimeout(() => {
       lastClassified.current = trimmed
       classifyRequest({ text: trimmed })
-        .then((data) => setModelKind(data?.kind || null))
+        .then((data) => {
+          if (seq !== classifySeq.current) return
+          setModelKind(data?.kind || null)
+          setKindChecking(false)
+        })
         .catch(() => {
+          if (seq !== classifySeq.current) return
+          setKindChecking(false)
           /* No model, no network: the word match already answered. */
         })
     }, 700)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+    }
   }, [text, typeTouched])
 
   useEffect(() => {
@@ -427,7 +467,7 @@ export default function App() {
       onReset={handleReset}
       text={text}
       onTextChange={changeText}
-      projectType={projectType}
+      projectType={displayProjectType}
       onProjectTypeChange={(id) => {
         setProjectType(id)
         setTypeTouched(true)
@@ -440,6 +480,7 @@ export default function App() {
       elapsed={elapsed}
       error={error}
       suggested={suggested}
+      kindChecking={kindChecking}
       picked={typeTouched}
       authorName={authorName}
       onAuthorChange={setAuthorName}
