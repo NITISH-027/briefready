@@ -2384,6 +2384,25 @@
   color: rgba(8, 8, 6, 0.45);
   font-style: italic;
 }
+.asked-more-btn {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.asked-more-btn:hover,
+.asked-more-btn:focus-visible {
+  color: rgba(8, 8, 6, 0.78);
+}
 
 /* "There is no project request in this message" is guidance, not a failure.
    It sits as a notice in the sheet: ruled, in ink, readable across a room. */

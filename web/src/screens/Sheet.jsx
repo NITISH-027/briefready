@@ -593,6 +593,7 @@ function LetterSheet({
 }) {
   const rows = run.rows
   const [showAllNotes, setShowAllNotes] = useState(false)
+  const [showAllAsked, setShowAllAsked] = useState(false)
   const noteRows = useMemo(() => rows.filter((row) => spansOf(row).length || row.anchor), [rows])
   /* On annotate the margins hold the first six and the rest sit behind a
      count, so a short letter is never stretched by a long list of notes.
@@ -873,7 +874,7 @@ function LetterSheet({
       window.removeEventListener('resize', schedule)
       if (settle) window.clearTimeout(settle)
     }
-  }, [noteRows.length, visibleNotes.length, showAllNotes, mode, active, liftedId, edits, sourceText, rows])
+  }, [noteRows.length, visibleNotes.length, showAllNotes, showAllAsked, mode, active, liftedId, edits, sourceText, rows])
 
   function commit(id) {
     const value = draft.trim()
@@ -959,18 +960,24 @@ function LetterSheet({
                     </span>
                   </div>
                   <ol className="asked-list" start={askedFrom + 1}>
-                    {notMentioned.slice(0, 12).map((row, index) => (
+                    {(showAllAsked ? notMentioned : notMentioned.slice(0, 12)).map((row, index) => (
                       <li key={row.id}>
                         <span className="asked-n">{askedFrom + index + 1}</span>
                         <span className="asked-name">{labelOf(row)}</span>
                         <span className="asked-lead" aria-hidden="true" />
                       </li>
                     ))}
-                    {notMentioned.length > 12 ? (
+                    {!showAllAsked && notMentioned.length > 12 ? (
                       <li className="asked-more">
-                        <span className="asked-n">…</span>
-                        <span className="asked-name">{notMentioned.length - 12} more</span>
-                        <span className="asked-lead" aria-hidden="true" />
+                        <button
+                          type="button"
+                          className="asked-more-btn"
+                          onClick={() => setShowAllAsked(true)}
+                        >
+                          <span className="asked-n">…</span>
+                          <span className="asked-name">{notMentioned.length - 12} more</span>
+                          <span className="asked-lead" aria-hidden="true" />
+                        </button>
                       </li>
                     ) : null}
                   </ol>

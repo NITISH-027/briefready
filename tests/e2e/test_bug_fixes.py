@@ -124,3 +124,30 @@ def test_delete_history_removes_local_storage_entry(base_url, desktop_page):
     after_raw = page.evaluate("() => window.localStorage.getItem('briefready.briefs')")
     after = json.loads(after_raw or "[]")
     assert len(after) == len(before) - 1
+
+
+@pytest.mark.e2e
+def test_still_to_ask_more_expands_all_rows(base_url, desktop_page):
+    page = desktop_page
+    page.goto(f"{base_url}/app", wait_until="networkidle")
+    page.get_by_role("button", name="see it on a real request.").click()
+    page.locator(".stage-annotate").wait_for(timeout=10000)
+
+    more_btn = page.locator(".asked-more-btn")
+    if more_btn.count() == 0:
+        pytest.skip("Recorded sample has 12 or fewer STILL TO ASK items.")
+
+    before_count = page.locator(".asked-list li:not(.asked-more)").count()
+    more_text = more_btn.inner_text().strip()
+    expected_extra = int("".join(ch for ch in more_text if ch.isdigit()))
+
+    more_btn.click()
+    assert page.locator(".asked-more-btn").count() == 0
+
+    after_count = page.locator(".asked-list li").count()
+    assert after_count == before_count + expected_extra
+
+    nums = page.locator(".asked-list .asked-n").evaluate_all(
+        "els => els.map(el => Number(el.textContent.trim()))"
+    )
+    assert nums == list(range(nums[0], nums[0] + after_count)), f"Non-continuous numbering: {nums}"
